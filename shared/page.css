@@ -122,4 +122,8 @@ html,body,[data-autoscroll-container]{overscroll-behavior-y:none!important}
   main[data-holds-transcript] #dock#dock{background:none!important;box-shadow:none!important;isolation:isolate;overflow:visible!important}
   #dock>:not([data-cds=Banner]),#dock :has([data-cds-part=composer-card]){background-color:transparent!important}
   main[data-holds-transcript] #dock::after{content:"";display:block;position:absolute;inset:0;z-index:-1;pointer-events:none;background:var(--cds-surface-1)}
+  /* a screen this small has no lines to spare, so words stay whole until just before the writing line */
+  html body main[data-holds-transcript] #dock::after{top:-12px!important;-webkit-mask:linear-gradient(transparent,#000 15px)!important;mask:linear-gradient(transparent,#000 15px)!important}
+  /* and the small print can be read over any picture */
+  #dock :is(p,span,a,small,button):not(:has(svg,img)):not([data-cds-part=composer-card] *){color:var(--dc-a)!important;text-shadow:0 0 2px var(--dc-page),0 0 7px var(--dc-page),0 0 14px var(--dc-page)}
 }

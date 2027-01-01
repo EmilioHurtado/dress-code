@@ -36,6 +36,8 @@ html:not(:has([data-chatgpt-composer])) #root::before,html:not(:has([data-chatgp
 }
 [data-streamed-home-composer] [data-composer-surface-variant]{background:none!important}
 [data-thread-scroll-footer]::after{top:-40px!important;background:linear-gradient(transparent,var(--dc-page) 46px)!important}
+@media (max-width:639px){[data-thread-scroll-footer]::after{background:var(--dc-page)!important}
+}
 [data-thread-scroll-footer][data-thread-scroll-footer] [data-composer-surface-variant]{background:none!important;box-shadow:none!important}
 main:has([data-turn-transcript]) [data-app-shell-main-pane]::before,main:has([data-turn-transcript]) [data-app-shell-main-pane]::after{content:"";visibility:visible;pointer-events:none;position:absolute;background-repeat:no-repeat}
 main:has([data-turn-transcript]) [data-app-shell-main-pane]::before{left:30px;bottom:34px;width:128px;height:128px;background:var(--dc-up-shade) 0 0/100% 100%,var(--dc-up-stone) 0 0/100% 100%;filter:brightness(.6);animation:dc-back 2.1s 1.25s cubic-bezier(.15,.6,.3,1) both}

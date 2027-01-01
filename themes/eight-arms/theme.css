@@ -42,6 +42,7 @@ fieldset[data-form=new] [data-cds-part=composer-card]{background:none!important}
 
 /* ---- a chat: words sink into the dark, and he keeps you company in the margin ---- */
 main[data-holds-transcript] #dock::after{top:-40px!important;background:linear-gradient(#10202e00,#0f1f2d 44px,#0d1b28)!important;mask-image:linear-gradient(90deg,transparent,#000 min(90px,5%),#000 calc(100% - min(90px,5%)),transparent)}
+@media (max-width:639px){main[data-holds-transcript] #dock::after{background:linear-gradient(#0f1f2d,#0d1b28)!important}}
 main[data-holds-transcript] #dock#dock [data-cds-part=composer-card]{background:none!important;box-shadow:none!important}
 [data-chat-content-end-edge]::before{content:"";visibility:visible;pointer-events:none;position:absolute;--dc-f:158px;right:8px;bottom:26px;width:var(--dc-f);height:152px;background:var(--dc-ea-rest) 0 0/1200% 100% no-repeat;animation:dc-settle 2.4s cubic-bezier(.2,.7,.3,1) both,dc-blink 15s 3s steps(1) infinite}
 @keyframes dc-settle{from{translate:0 -56vh;opacity:0}30%{opacity:1}to{translate:0 0}}

@@ -151,7 +151,7 @@ export function css(d) {
     out.push(`@media (max-width:639px){${HOME} #root::after{${size};left:${s.place === 'left' ? 0 : 'auto'}}${BUSY} ${one}{display:block;${size};left:${s.place === 'left' ? 0 : 'auto'};bottom:var(--dc-desk,146px);opacity:calc(var(--dc-seen)*var(--dc-room));animation:dc-room 1s linear both;animation-timeline:--dc-talk}}`); }
 
   if (s.place === 'bottom') { const one = s.busy ? '[data-stage]::after' : '#root::after', melt = 'linear-gradient(transparent,#000 34%,#000 78%,transparent)';
-    out.push(`@media (max-width:639px){html:has(main[data-holds-transcript]) :is(#root,[data-stage])::after{opacity:0;bottom:var(--dc-desk,146px);-webkit-mask:${melt};mask:${melt}}${BUSY} ${one}{opacity:calc(var(--dc-seen)*var(--dc-room));animation:dc-room 1s linear both;animation-timeline:--dc-talk}}`); }
+    out.push(`@media (max-width:639px){main[data-holds-transcript] #dock::after{background:var(--dc-page)!important}html:has(main[data-holds-transcript]) :is(#root,[data-stage])::after{opacity:0;bottom:var(--dc-desk,146px);-webkit-mask:${melt};mask:${melt}}${BUSY} ${one}{opacity:calc(var(--dc-seen)*var(--dc-room));animation:dc-room 1s linear both;animation-timeline:--dc-talk}}`); }
 
   // motion only when there is nothing to read, except breathing, which is slow enough to forget
   const alive = { breathe: ['dc-breathe 5.6s ease-in-out infinite alternate', '@keyframes dc-breathe{to{transform:scale(1.004,1.018)}}'], sway: ['dc-sway 7s ease-in-out infinite alternate', '@keyframes dc-sway{from{transform:rotate(-.7deg)}to{transform:rotate(.9deg)}}'], drift: ['dc-drift 70s ease-in-out infinite alternate', '@keyframes dc-drift{to{transform:scale(1.09) translate(-1.6%,-1%)}}'] }[s.life];

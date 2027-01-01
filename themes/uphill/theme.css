@@ -54,6 +54,7 @@ fieldset[data-form=new] [data-cds-part=composer-card]{background:none!important}
 
 /* ---- a chat: he looks at the stone. The stone does not look back ---- */
 main[data-holds-transcript] #dock::after{top:-40px!important;background:linear-gradient(transparent,var(--dc-page) 46px)!important}
+@media (max-width:639px){main[data-holds-transcript] #dock::after{background:var(--dc-page)!important}}
 main[data-holds-transcript] #dock#dock [data-cds-part=composer-card]{background:none!important;box-shadow:none!important}
 [data-chat-covered-edge]::before,[data-chat-content-end-edge]::before{content:"";visibility:visible;pointer-events:none;position:absolute;background-repeat:no-repeat}
 [data-chat-covered-edge]::before{left:30px;bottom:34px;width:128px;height:128px;background:var(--dc-up-shade) 0 0/100% 100%,var(--dc-up-stone) 0 0/100% 100%;filter:brightness(.6);animation:dc-back 2.1s 1.25s cubic-bezier(.15,.6,.3,1) both}
