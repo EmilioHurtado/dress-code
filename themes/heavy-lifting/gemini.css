@@ -6,6 +6,7 @@ html:has(body.theme-host){color-scheme:light;
 html{--dc-v:.0477vh;--dc-p:.0585vh;--dc-base:23vh;--dc-seen:0;--dc-go:paused;--dc-x:0vw;--dc-off:0vw;--dc-drop:4vh}
 html:has(.input-area-container.is-zero-state){--dc-seen:1;--dc-base:25.5vh;--dc-drop:0vh}
 html:has(.send-button.stop):not(:has(.conversation-container:last-of-type .markdown p)){--dc-seen:1;--dc-drop:0vh;--dc-go:running;--dc-x:-30vw;--dc-off:26vw}
+html:has(body.theme-host){--dc-body:var(--dc-hl-paper) 0 0/790px auto,var(--dc-sheet-tint,#fff);--dc-body-mix:multiply}
 html:has(body.theme-host) body{background:var(--dc-hl-paper) 0 0/790px auto,var(--dc-sheet-tint,#fff)!important;background-blend-mode:multiply!important}
 #app-root::after,chat-app::before,chat-app::after,main.chat-app::before{content:"";position:fixed;pointer-events:none;background-repeat:no-repeat;opacity:calc(var(--dc-seen)*var(--dc-room));transition:opacity .9s,translate 4.5s cubic-bezier(.45,0,.4,1),bottom 1.6s cubic-bezier(.4,0,.2,1)}
 #app-root::after{z-index:-8;left:0;right:0;bottom:calc(var(--dc-base) + 130*var(--dc-v) - var(--dc-drop));height:calc(834*var(--dc-v));background:var(--dc-hl-sky) 0 0/calc(1500*var(--dc-v)) 100% repeat-x;filter:var(--dc-lamp-sky,none)}

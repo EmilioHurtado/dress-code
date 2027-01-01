@@ -3,7 +3,7 @@
 html[data-mode]{color-scheme:light;
   --dc-page:#b9c1c2;--dc-panel:#aeb7b8;--dc-deep:#a4aeb0;--dc-q:#14191b;--dc-a:#20272a;--dc-mute:#434e52;--dc-head:#1f4a42;--dc-mark:#1f4a42;--dc-sheet:#aeb7b8;--dc-line:#89959a;
   --dc-read:Charter,"Bitstream Charter",Georgia,Cambria,serif;--dc-show:Charter,"Bitstream Charter",Georgia,Cambria,serif}
-html[data-mode] body{background:var(--dc-co-paper) 0 0/528px auto var(--dc-page)!important}
+html[data-mode]{--dc-body:var(--dc-co-paper) 0 0/528px auto var(--dc-page)}html[data-mode] body{background:var(--dc-co-paper) 0 0/528px auto var(--dc-page)!important}
 
 /* she takes the space beside the words, no more */
 html{--dc-side:0px;--dc-cat:clamp(100px,50vw - 412px - var(--dc-side),290px);--dc-up:0;--dc-right:max(14px,25vw - 206px - var(--dc-side)*.5 - var(--dc-cat)*.5)}

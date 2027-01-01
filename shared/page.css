@@ -225,3 +225,17 @@ html,body,[data-autoscroll-container]{overscroll-behavior-y:none!important}
   /* and the small print can be read over any picture */
   #dock :is(p,span,a,small,button):not(:has(svg,img)):not([data-cds-part=composer-card] *){color:var(--dc-a)!important;text-shadow:0 0 2px var(--dc-page),0 0 7px var(--dc-page),0 0 14px var(--dc-page)}
 }
+/* on a phone your projects are a list with a line between them, not a stack of boxes */
+@media (max-width:639px){
+  html[data-mode] main.dframe-content:not([data-layout=home],[data-holds-transcript]),html[data-mode] main.dframe-content:not([data-layout=home],[data-holds-transcript]) .sticky.top-0,html[data-mode] main.dframe-content:not([data-layout=home],[data-holds-transcript]) th[data-recents-day],html[data-mode] main.dframe-content:not([data-layout=home],[data-holds-transcript]) .cds-toolbar>[data-cds-part]{background:var(--dc-body,var(--dc-page))!important;background-blend-mode:var(--dc-body-mix,normal)!important}
+  main,main::after,main::before{outline:none!important;box-shadow:none!important}
+  html[data-mode]:has(main.dframe-content:not([data-layout=home],[data-holds-transcript])) body{background:var(--dc-body,var(--dc-page))!important;background-blend-mode:var(--dc-body-mix,normal)!important}
+  html[data-mode]:has(main.dframe-content:not([data-layout=home],[data-holds-transcript])) :is(#root,[data-engine],[data-stage],[data-column])::before,html[data-mode]:has(main.dframe-content:not([data-layout=home],[data-holds-transcript])) :is(#root,[data-engine],[data-stage],[data-column])::after{opacity:0!important}
+  html[data-mode]:has(main.dframe-content:not([data-layout=home],[data-holds-transcript])) #dock [data-cds=Banner]{translate:0 -6px}
+  html[data-mode] main.dframe-content:not([data-layout=home],[data-holds-transcript]) .sticky.top-0 [data-ground=ground],html[data-mode] main.dframe-content:not([data-layout=home],[data-holds-transcript]) .sticky.top-0 [data-ground=ground]::before{background:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+  .one-row-grid{gap:0!important}
+  .one-row-card,.one-row-card .cds-card-body{background:none!important;box-shadow:none!important;border-radius:0!important}
+  .one-row-card::before,.one-row-card::after,.one-row-card .cds-card-body::before,.one-row-card .cds-card-body::after{background:none!important;box-shadow:none!important;border-color:transparent!important}
+  .one-row-card{border-bottom:1px solid color-mix(in srgb,var(--dc-line) 60%,transparent)!important}
+  .one-row-card .cds-card-body{padding-inline:2px!important}
+}

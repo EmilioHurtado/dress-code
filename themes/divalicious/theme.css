@@ -6,7 +6,7 @@ html[data-mode]{color-scheme:dark;
   --dc-read:Charter,"Bitstream Charter",Georgia,Cambria,serif;--dc-show:Didot,"Bodoni 72","Bodoni MT","Playfair Display",Georgia,serif}
 /* home is the green room */
 html[data-mode]:has(:is(main[data-layout=home]:not([data-holds-transcript]),[data-code-composer-column=landing])){--dc-page:#2b3016;--dc-panel:#3b4120;--dc-deep:#1f2310;--dc-mute:#b9b48c;--dc-line:#7d7d3f}
-html[data-mode] body{background:var(--dc-dv-nap) 0 0/192px,var(--dc-dv-velvet) 0 0/100% 100% no-repeat,var(--dc-page)!important}
+html[data-mode]{--dc-body:var(--dc-dv-nap) 0 0/192px,var(--dc-page)}html[data-mode] body{background:var(--dc-dv-nap) 0 0/192px,var(--dc-dv-velvet) 0 0/100% 100% no-repeat,var(--dc-page)!important}
 .cds-message-bubble{font-family:var(--dc-read)!important;font-size:21px!important}
 article .standard-markdown :is(h1,h2,h3,h4){font-family:var(--dc-read)!important}
 

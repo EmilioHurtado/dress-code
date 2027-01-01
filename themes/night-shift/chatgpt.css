@@ -6,6 +6,7 @@ html.chatgpt-theme{color-scheme:light;
 html{--dc-v:.0477vh;--dc-p:.0585vh;--dc-base:23vh;--dc-seen:0;--dc-go:paused;--dc-x:0vw;--dc-off:0vw;--dc-drop:4vh}
 html:has([data-streamed-home-composer]){--dc-seen:1;--dc-base:25.5vh;--dc-drop:0vh}
 html:has([data-talvt-turn-state=in_progress]):not(:has([data-talvt-turn-state=in_progress] [data-response-body])){--dc-seen:1;--dc-drop:0vh;--dc-go:running;--dc-x:-30vw;--dc-off:26vw}
+html.chatgpt-theme{--dc-body:var(--dc-hl-paper) 0 0/790px auto,var(--dc-sheet-tint,#fff);--dc-body-mix:multiply}
 html.chatgpt-theme body{background:var(--dc-hl-paper) 0 0/790px auto,var(--dc-sheet-tint,#fff)!important;background-blend-mode:multiply!important}
 #root::after,#root>div::before,#root>div::after,main::before{content:"";position:fixed;pointer-events:none;background-repeat:no-repeat;opacity:calc(var(--dc-seen)*var(--dc-room));transition:opacity .9s,translate 4.5s cubic-bezier(.45,0,.4,1),bottom 1.6s cubic-bezier(.4,0,.2,1)}
 #root::after{z-index:-8;left:0;right:0;bottom:calc(var(--dc-base) + 130*var(--dc-v) - var(--dc-drop));height:calc(834*var(--dc-v));background:var(--dc-hl-sky) 0 0/calc(1500*var(--dc-v)) 100% repeat-x;filter:var(--dc-lamp-sky,none)}
@@ -60,6 +61,7 @@ html[data-conversation-stream-protocol]{color-scheme:light;
 html{--dc-v:.0477vh;--dc-p:.0585vh;--dc-base:23vh;--dc-seen:0;--dc-go:paused;--dc-x:0vw;--dc-off:0vw;--dc-drop:4vh}
 html:has([data-default-home][data-new-conversation]){--dc-seen:1;--dc-base:25.5vh;--dc-drop:0vh}
 html:has([data-message-role=assistant][data-message-streaming]):not(:has([data-message-role=assistant][data-message-streaming][data-assistant-content-started])){--dc-seen:1;--dc-drop:0vh;--dc-go:running;--dc-x:-30vw;--dc-off:26vw}
+html[data-conversation-stream-protocol]{--dc-body:var(--dc-hl-paper) 0 0/790px auto,var(--dc-sheet-tint,#fff);--dc-body-mix:multiply}
 html[data-conversation-stream-protocol] body{background:var(--dc-hl-paper) 0 0/790px auto,var(--dc-sheet-tint,#fff)!important;background-blend-mode:multiply!important}
 #web-mobile-root::after,[data-testid=ds-document-layout]::before,[data-testid=ds-document-layout]::after,main[data-slot=conversation]::before{content:"";position:fixed;pointer-events:none;background-repeat:no-repeat;opacity:calc(var(--dc-seen)*var(--dc-room));transition:opacity .9s,translate 4.5s cubic-bezier(.45,0,.4,1),bottom 1.6s cubic-bezier(.4,0,.2,1)}
 #web-mobile-root::after{z-index:-8;left:0;right:0;bottom:calc(var(--dc-base) + 130*var(--dc-v) - var(--dc-drop));height:calc(834*var(--dc-v));background:var(--dc-hl-sky) 0 0/calc(1500*var(--dc-v)) 100% repeat-x;filter:var(--dc-lamp-sky,none)}

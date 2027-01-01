@@ -2,6 +2,7 @@
 html:has(body.theme-host){color-scheme:dark;
   --dc-page:#2c0910;--dc-panel:#44121a;--dc-deep:#1f060a;--dc-q:#fff0c9;--dc-a:#f2e3c7;--dc-mute:#c9a088;--dc-head:#eac262;--dc-mark:#b98a35;--dc-sheet:#44121a;--dc-line:#a87a35;--dc-code-tint:#1f060a;
   --dc-read:Charter,"Bitstream Charter",Georgia,Cambria,serif;--dc-show:Didot,"Bodoni 72","Bodoni MT","Playfair Display",Georgia,serif}
+html:has(body.theme-host){--dc-body:var(--dc-ym-velvet) 0 0/256px,#2c0910}
 html:has(body.theme-host) body{background:var(--dc-ym-velvet) 0 0/256px,#2c0910!important}
 .user-query-bubble-with-background{font-family:var(--dc-read)!important;font-size:21px!important}
 message-content .markdown :is(h1,h2,h3,h4){font-family:var(--dc-read)!important}

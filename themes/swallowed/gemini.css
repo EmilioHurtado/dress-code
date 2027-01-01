@@ -14,8 +14,10 @@ html:has(.input-area-container.is-zero-state) #app-root::before{opacity:1}
 @media (min-width:1001px){.zero-state-container h1{max-width:min(430px,34vw)}
 .input-area-container.is-zero-state{translate:-11vw 26vh}
 }
-@media (max-width:1000px){#app-root::before{--dc-dh:min(84vh,122vw);left:calc(50vw - var(--dc-dh)*.5);top:17vh}
+@media (max-width:1000px){#app-root::before{--dc-dh:min(84vh - 6vh*var(--dc-fist,0),122vw - 9vw*var(--dc-fist,0));left:calc(50vw - var(--dc-dh)*.5);top:calc(17vh + 4.5vh*var(--dc-fist,0))}
 .zero-state-container .top-section-container{translate:0 -17vh}
+}
+@media (max-width:639px){#app-root::before{left:calc(50vw - var(--dc-dh)*.3846)}
 }
 @media (max-width:639px){[data-quiet-greeting]{translate:0 calc(29vh + 28px)!important}
 [data-quiet-greeting] .zero-state-container h1{text-align:center!important}
@@ -50,7 +52,7 @@ chat-app.side-nav-open bard-sidenav{background:#1e1213f5!important}
 html[data-dc-film]{--dc-sw-yawn:none;--dc-sw-fall:none}
 html[data-dc-film] #app-root::before{opacity:0!important;transition:none}
 [data-dc-act]{position:fixed;pointer-events:none;object-fit:cover;opacity:0}
-[data-dc-act=home]{z-index:-9;--dc-dh:min(84vh,122vw);left:calc(50vw - var(--dc-dh)*.3846);top:17vh;width:calc(var(--dc-dh)*.7692);height:var(--dc-dh);transition:opacity .7s;-webkit-mask:linear-gradient(90deg,transparent 1%,#000 12% 88%,transparent 99%),linear-gradient(transparent 1%,#000 9% 62%,#0005 86%,transparent);-webkit-mask-composite:source-in;mask:linear-gradient(90deg,transparent 1%,#000 12% 88%,transparent 99%) intersect,linear-gradient(transparent 1%,#000 9% 62%,#0005 86%,transparent)}
+[data-dc-act=home]{z-index:-9;--dc-dh:min(84vh - 6vh*var(--dc-fist,0),122vw - 9vw*var(--dc-fist,0));left:calc(50vw - var(--dc-dh)*.3846);top:calc(17vh + 4.5vh*var(--dc-fist,0));width:calc(var(--dc-dh)*.7692);height:var(--dc-dh);transition:opacity .7s;-webkit-mask:linear-gradient(90deg,transparent 1%,#000 12% 88%,transparent 99%),linear-gradient(transparent 1%,#000 9% 62%,#0005 86%,transparent);-webkit-mask-composite:source-in;mask:linear-gradient(90deg,transparent 1%,#000 12% 88%,transparent 99%) intersect,linear-gradient(transparent 1%,#000 9% 62%,#0005 86%,transparent)}
 [data-dc-act=home][data-on]{opacity:1}
 [data-dc-act=busy]{z-index:-8;inset:0;width:100%;height:100%;transition:opacity .25s .3s}
 html:has(.send-button.stop) [data-dc-act=busy][data-on]{opacity:calc(var(--dc-in)*var(--dc-room));animation:dc-room 1s linear both;animation-timeline:--dc-talk}

@@ -3,6 +3,7 @@ html:has(body.theme-host){color-scheme:dark;
   --dc-page:#300b18;--dc-panel:#451625;--dc-deep:#22060f;--dc-q:#f7eed8;--dc-a:#ebdfc8;--dc-mute:#bba191;--dc-head:#cdc674;--dc-mark:#8f8b36;--dc-sheet:#451625;--dc-line:#7a4a4c;--dc-code-tint:#22060f;
   --dc-read:Charter,"Bitstream Charter",Georgia,Cambria,serif;--dc-show:Didot,"Bodoni 72","Bodoni MT","Playfair Display",Georgia,serif}
 html:has(body.theme-host):has(.input-area-container.is-zero-state){--dc-page:#2b3016;--dc-panel:#3b4120;--dc-deep:#1f2310;--dc-mute:#b9b48c;--dc-line:#7d7d3f}
+html:has(body.theme-host){--dc-body:var(--dc-dv-nap) 0 0/192px,var(--dc-page)}
 html:has(body.theme-host) body{background:var(--dc-dv-nap) 0 0/192px,var(--dc-dv-velvet) 0 0/100% 100% no-repeat,var(--dc-page)!important}
 .user-query-bubble-with-background{font-family:var(--dc-read)!important;font-size:21px!important}
 message-content .markdown :is(h1,h2,h3,h4){font-family:var(--dc-read)!important}

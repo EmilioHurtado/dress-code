@@ -2,6 +2,7 @@
 html.chatgpt-theme{color-scheme:dark;
   --dc-page:#2d3b33;--dc-panel:#35453c;--dc-deep:#25312a;--dc-q:#f0f0dd;--dc-a:#dde0cc;--dc-mute:#a3b09c;--dc-head:#b3cf98;--dc-mark:#7f9f69;--dc-sheet:#35453c;--dc-line:#53665a;--dc-code-tint:#1c2720;
   --dc-read:Charter,"Bitstream Charter",Georgia,Cambria,serif;--dc-show:Charter,"Bitstream Charter",Georgia,Cambria,serif}
+html.chatgpt-theme{--dc-body:var(--dc-fn-paper) 0 0/528px auto var(--dc-page)}
 html.chatgpt-theme body{background:var(--dc-fn-paper) 0 0/528px auto var(--dc-page)!important}
 html{--dc-wall:calc((100vw - 850px)*.93 - 2*var(--dc-side,0px))}
 html:has([data-streamed-home-composer]){--dc-wall:calc(100vw - 760px - 2*var(--dc-side,0px))}
@@ -25,6 +26,7 @@ html:has([data-talvt-turn-state=in_progress]):not(:has([data-talvt-turn-state=in
 html[data-conversation-stream-protocol]{color-scheme:dark;
   --dc-page:#2d3b33;--dc-panel:#35453c;--dc-deep:#25312a;--dc-q:#f0f0dd;--dc-a:#dde0cc;--dc-mute:#a3b09c;--dc-head:#b3cf98;--dc-mark:#7f9f69;--dc-sheet:#35453c;--dc-line:#53665a;--dc-code-tint:#1c2720;
   --dc-read:Charter,"Bitstream Charter",Georgia,Cambria,serif;--dc-show:Charter,"Bitstream Charter",Georgia,Cambria,serif}
+html[data-conversation-stream-protocol]{--dc-body:var(--dc-fn-paper) 0 0/528px auto var(--dc-page)}
 html[data-conversation-stream-protocol] body{background:var(--dc-fn-paper) 0 0/528px auto var(--dc-page)!important}
 html{--dc-wall:calc((100vw - 850px)*.93 - 2*var(--dc-side,0px))}
 html:has([data-default-home][data-new-conversation]){--dc-wall:calc(100vw - 760px - 2*var(--dc-side,0px))}

@@ -4,7 +4,8 @@ html.chatgpt-theme{color-scheme:light;
   --dc-read:Charter,"Bitstream Charter",Georgia,Cambria,serif;--dc-show:Charter,"Bitstream Charter",Georgia,Cambria,serif;--dc-lamp:#7a3f0000;--dc-dusk:#6b431a1f}
 html[data-theme=dark]{--dc-page:#d7be99;--dc-panel:#ccb28c;--dc-deep:#bfa57e;--dc-q:#150e07;--dc-a:#1f170e;--dc-mute:#4d3f2b;--dc-head:#0f4470;--dc-mark:#0f4470;--dc-sheet:#ccb28c;--dc-line:#85704c;--dc-code-tint:#c8ad86;--dc-lamp:#9a5a0a3d;--dc-dusk:#4a2a0c4d}
 html.chatgpt-theme body{background:linear-gradient(90deg,var(--dc-dusk),transparent calc(50% - min(420px,42%)) calc(50% + min(420px,42%)),var(--dc-dusk)) fixed,linear-gradient(var(--dc-lamp),var(--dc-lamp)),var(--dc-vl-skin) 0 0/540px auto,var(--dc-page)!important}
-@media (max-width:1000px){html.chatgpt-theme body{background:linear-gradient(var(--dc-lamp),var(--dc-lamp)),var(--dc-vl-skin) 0 0/540px auto,var(--dc-page)!important}
+@media (max-width:1000px){html.chatgpt-theme{--dc-body:linear-gradient(var(--dc-lamp),var(--dc-lamp)),var(--dc-vl-skin) 0 0/540px auto,var(--dc-page)}
+html.chatgpt-theme body{background:linear-gradient(var(--dc-lamp),var(--dc-lamp)),var(--dc-vl-skin) 0 0/540px auto,var(--dc-page)!important}
 }
 [data-user-message-bubble]{font-family:var(--dc-read)!important;font-size:21px!important;line-height:1.45!important;font-weight:700!important}
 [data-response-body]{font-size:21px;line-height:1.52;font-kerning:normal;text-rendering:optimizeLegibility;hyphens:manual}
@@ -36,7 +37,8 @@ html[data-conversation-stream-protocol]{color-scheme:light;
   --dc-page:#eadec6;--dc-panel:#e1d3b7;--dc-deep:#d8c8a9;--dc-q:#1c1712;--dc-a:#29231c;--dc-mute:#63574a;--dc-head:#1f5583;--dc-mark:#1f5583;--dc-sheet:#e1d3b7;--dc-line:#9c8c70;--dc-code:#2b2620;--dc-code-tint:#dccfb3;
   --dc-read:Charter,"Bitstream Charter",Georgia,Cambria,serif;--dc-show:Charter,"Bitstream Charter",Georgia,Cambria,serif;--dc-lamp:#7a3f0000;--dc-dusk:#6b431a1f}
 html[data-conversation-stream-protocol] body{background:linear-gradient(90deg,var(--dc-dusk),transparent calc(50% - min(420px,42%)) calc(50% + min(420px,42%)),var(--dc-dusk)) fixed,linear-gradient(var(--dc-lamp),var(--dc-lamp)),var(--dc-vl-skin) 0 0/540px auto,var(--dc-page)!important}
-@media (max-width:1000px){html[data-conversation-stream-protocol] body{background:linear-gradient(var(--dc-lamp),var(--dc-lamp)),var(--dc-vl-skin) 0 0/540px auto,var(--dc-page)!important}
+@media (max-width:1000px){html[data-conversation-stream-protocol]{--dc-body:linear-gradient(var(--dc-lamp),var(--dc-lamp)),var(--dc-vl-skin) 0 0/540px auto,var(--dc-page)}
+html[data-conversation-stream-protocol] body{background:linear-gradient(var(--dc-lamp),var(--dc-lamp)),var(--dc-vl-skin) 0 0/540px auto,var(--dc-page)!important}
 }
 #web-mobile-root::before,[data-testid=ds-document-layout]::before{content:"";position:fixed;pointer-events:none;background-repeat:no-repeat}
 #web-mobile-root::before{z-index:-8;bottom:0;right:max(18px,(50vw - 366px)*.5 - 15.5vh);width:31vh;height:70.2vh;background:var(--dc-vl-sprig) 50% 100%/contain no-repeat;opacity:0;transition:opacity .8s}
