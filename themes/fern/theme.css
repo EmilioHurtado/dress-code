@@ -1,0 +1,24 @@
+/* Fern. For long evenings. Nothing moves.
+   Haeckel drew this staghorn fern in 1904. It hangs on the right wall, printed in ink on a dark green page, and stays out of the words. */
+html[data-mode]{color-scheme:dark;
+  --dc-page:#2d3b33;--dc-panel:#35453c;--dc-deep:#25312a;--dc-q:#f0f0dd;--dc-a:#dde0cc;--dc-mute:#a3b09c;--dc-head:#b3cf98;--dc-mark:#7f9f69;--dc-sheet:#35453c;--dc-line:#53665a;--dc-code-tint:#1c2720;
+  --dc-read:Charter,"Bitstream Charter",Georgia,Cambria,serif;--dc-show:Charter,"Bitstream Charter",Georgia,Cambria,serif}
+html[data-mode] body{background:var(--dc-fn-paper) 0 0/528px auto var(--dc-page)!important}
+main span[style*="background-image"][style*="claude-ai/v2/assets"]{filter:hue-rotate(60deg) saturate(.6) brightness(1.15)}
+/* as big as the space beside the words allows, and half of it is past the edge */
+html{--dc-wall:calc((100vw - 850px)*.93 - 2*var(--dc-side,0px))}
+html:has(main[data-layout=home]:not([data-holds-transcript])){--dc-wall:calc(100vw - 760px - 2*var(--dc-side,0px))}
+#root::after{content:"";--dc-w:min(94vh,var(--dc-wall));position:fixed;z-index:-8;pointer-events:none;top:5vh;right:calc(var(--dc-w)*-.46);width:var(--dc-w);aspect-ratio:900/965;background:var(--dc-fn-fern) 0 0/100% 100% no-repeat}
+/* an open sidebar moves the words over, and the fern makes room */
+html:has(nav[aria-label=Sidebar]:not([data-closed],[data-cut-down],[data-cut-down] *)){--dc-side:118px}
+@media (max-width:1040px){html:has(main[data-holds-transcript]) #root::after{display:none}}@media (max-width:940px){#root::after{display:none}}
+@media (max-width:1240px){html:has(nav[aria-label=Sidebar]:not([data-closed],[data-cut-down],[data-cut-down] *)) #root::after{display:none}}
+/* a phone has a wall too, between the greeting and the line */
+@media (max-width:639px){html:has(main[data-layout=home]:not([data-holds-transcript])) #root::after{display:block;--dc-w:88vw;top:auto;bottom:158px;right:-34vw}}
+:root:has([data-pane-split]) #root::after{display:none}
+[data-greeting-line]{font-weight:400!important}
+
+#dock::before,main[data-layout=home]:not([data-holds-transcript]) #dock::after{background:none!important}
+main[data-holds-transcript] #dock::after{top:-30px!important;background:var(--dc-fn-paper) 0 0/528px auto var(--dc-page)!important;-webkit-mask:linear-gradient(transparent,#000 34px),linear-gradient(90deg,transparent calc(50% - 410px),#000 calc(50% - 382px),#000 calc(50% + 382px),transparent calc(50% + 410px));-webkit-mask-composite:source-in;mask:linear-gradient(transparent,#000 34px) intersect,linear-gradient(90deg,transparent calc(50% - 410px),#000 calc(50% - 382px),#000 calc(50% + 382px),transparent calc(50% + 410px))}
+main[data-holds-transcript] #dock#dock [data-cds-part=composer-card],fieldset[data-form=new] [data-cds-part=composer-card]{background:none!important;box-shadow:none!important}
+nav[aria-label=Sidebar]:not([data-closed],[data-cut-down],[data-cut-down] *){background:color-mix(in srgb,var(--dc-panel) 96%,transparent)!important}

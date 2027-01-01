@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The gallery: themes for Claude, and the people behind them</title>
+<meta name="description" content="Every Dress Code theme, with who made it, the picture it came from, who keeps the original, and who it asks you to help.">
+<meta property="og:title" content="The Dress Code gallery"><meta property="og:description" content="Themes for Claude and ChatGPT, and the people behind them."><meta property="og:image" content="https://emiliohurtado.github.io/dress-code/site/art/share.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icons/48.png">
+<link rel="stylesheet" href="site/style.css">
+<link rel="stylesheet" href="site/wall.css">
+<link rel="stylesheet" href="site/gallery.css">
+<body class="wall">
+<header><a class="mark" href="index.html"><img src="icons/128.png" alt="" width="30" height="30">Dress Code</a><nav aria-label="Page"><a href="make.html">Make a theme</a><a href="index.html#install">Get Dress Code</a></nav></header>
+<div class="open"><h1>The gallery</h1><p>Every theme here started with something a person made. The label tells you who, where the original lives, and who the maker would like you to help. Click a picture to try it on.</p></div>
+<fieldset class="rack"><legend>Which ones to show</legend>
+  <label><input type="radio" name="show" value="all" checked><span>Everything</span></label><label><input type="radio" name="show" value="calm"><span>To read with</span></label><label><input type="radio" name="show" value="alive"><span>To watch</span></label><label><input type="radio" name="show" value="light"><span>Light</span></label><label><input type="radio" name="show" value="dark"><span>Dark</span></label></fieldset>
+<main id="room" aria-live="polite"></main>
+<section class="yours"><div><h2>There’s room for yours</h2><p>Bring a photo you took, your grandmother’s embroidery, your own drawing, or a painting that has been out of copyright for a century. The theme maker mixes the colors from it, and Share it sends it here. A person looks at every theme before it goes up.</p></div><p><a class="door" href="make.html">Make a theme</a></p></section>
+<footer><p>Unofficial: Dress Code is not made or endorsed by Anthropic or OpenAI. The links on the labels go straight to the museums, libraries and causes they name. Dress Code takes nothing and tracks nothing.</p></footer>
+<dialog id="step" aria-label="A stand-in chat wearing the theme"><iframe title="A stand-in chat wearing the theme"></iframe><button type="button">Step back out</button></dialog>
+<script type="module" src="site/gallery.js"></script>
+<script type="module" src="site/share.js"></script>
+</html>

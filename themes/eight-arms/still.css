@@ -1,0 +1,2 @@
+/* Eight Arms, holding still. Written by tools/port.mjs. */
+:is(#root,[data-engine],[data-stage],[data-column],[data-chat-content-end-edge])::before,[data-stage]::after{animation:none!important;transition:none!important}[data-stage]::before,[data-stage]::after{opacity:0!important}

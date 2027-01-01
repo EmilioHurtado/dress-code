@@ -1,0 +1,124 @@
+/* The page every theme can start from: your question is the headline, the answer is the page under it.
+   It has no colors or fonts of its own. A theme sets --dc-read --dc-show --dc-q --dc-a --dc-mute --dc-head --dc-mark --dc-sheet --dc-line --dc-code. */
+
+
+/* the back and forth */
+article[data-perf-row=human]{padding-top:44px}
+[data-cds=UserMessage]{margin-inline:4px 0!important;align-items:flex-start!important;max-width:100%!important}
+.cds-message-bubble{background:none!important;padding:0!important;border-radius:0!important;max-width:100%!important;color:var(--dc-q);font:600 21px/1.45 var(--dc-show)!important;letter-spacing:-.006em;text-wrap:pretty!important}
+.cds-message-bubble :is(p,div){font:inherit!important;letter-spacing:inherit}
+.cds-message-bubble:has(p + p + p),.cds-message-bubble:has(pre){font-size:18.5px!important;line-height:1.5!important}
+
+/* the page */
+article .standard-markdown{font-family:var(--dc-read)!important;font-size:19px;line-height:1.62;color:var(--dc-a)}
+article .standard-markdown :is(p,li){font-family:inherit!important;font-size:inherit!important;line-height:inherit!important;color:inherit;text-wrap:pretty!important}
+article .standard-markdown strong{color:var(--dc-q);font-weight:700}
+article .standard-markdown :is(h1,h2,h3,h4){font-family:var(--dc-show)!important;color:var(--dc-q)!important;font-weight:700!important;font-size:22px!important;line-height:1.3!important;letter-spacing:-.005em}
+article .standard-markdown h1{font-size:26px!important}
+article .standard-markdown li::marker{color:var(--dc-mute)}
+article .standard-markdown a{color:inherit!important;text-decoration-color:var(--dc-mute)!important;text-underline-offset:3px}
+article .standard-markdown table{font-size:16px;line-height:1.5}
+article [class~="group/copy"]:has(pre){background:var(--dc-code)!important;border-color:transparent!important;border-radius:6px}
+article pre,article pre>code{color:#ebdbb2!important;font-size:14.5px}
+
+/* everything stays bright, always */
+/* the work log reads like a footnote */
+[data-cds=TurnStatus] .cds-row-label,[data-cds=TurnStatus] .cds-row-label *{font-size:13px!important;color:var(--dc-mute)!important}
+[data-cds=TurnStatus]:hover .cds-row-label *{color:var(--dc-a)!important}
+
+/* green means one thing: something is happening */
+/* new words arrive warm and cool down */
+@keyframes dc-warm{from{color:var(--dc-mark)}}
+article[data-perf-row-streaming=true] .standard-markdown>*{animation:dc-warm 1.6s ease-out}
+
+#dock [data-cds=Banner][data-cds]{background:var(--cds-surface-1)!important;box-shadow:none!important}
+/* writing: no box, just your words at reading size on a line that lights up under them */
+[data-cds-part=composer-card]{background:var(--cds-surface-1)!important;border-radius:0!important;box-shadow:none!important;outline:0!important;border-color:transparent!important;padding-block:8px 10px!important}
+/* in a chat, the page fades out softly as it passes under the line */
+main[data-holds-transcript] #dock:not(:has(.ground-next)) [data-cds-part=composer-card]{box-shadow:0 -14px 16px 2px var(--cds-surface-1)!important}
+[data-testid=chat-input]{font:400 18px/1.5 var(--dc-read)!important;color:var(--dc-q);caret-color:var(--dc-head)}
+[data-testid=chat-input] p{font:inherit!important;letter-spacing:inherit}
+[data-testid=chat-input][data-doc-empty=true]{font-style:italic!important}
+[data-cds-part=composer-card]::after{content:"";position:absolute;inset:auto 0 0;height:2px;pointer-events:none;background:linear-gradient(90deg,var(--dc-mark),var(--dc-head)) 0 0/0 100% no-repeat var(--dc-line);transition:background-size .7s cubic-bezier(.2,.7,.2,1)}
+/* The line sits right under your words. When there isn't room for everything on one row Claude puts its buttons on a row below, and that row comes after the line */
+@supports (top:anchor(bottom)){
+[data-cds-part=composer-card]{anchor-scope:--dc-words}
+[data-cds-part=composer-card] [data-cds=ChatComposerEditor]{anchor-name:--dc-words}
+[data-cds-part=composer-card]::after{bottom:auto!important;top:min(calc(100% - 2px),calc(anchor(--dc-words bottom,calc(100% - 9px)) + 7px))}
+}
+[data-cds-part=composer-card]:focus-within::after{background-size:12% 100%}
+[data-autoscroll-container]{scrollbar-width:thin;scrollbar-color:#80766666 transparent}
+/* no divider lines */
+.kf-side,.kf-side::before,[data-guest-side],.kf-column.border-e,.kf-upright-line,main header,main header::before,main header::after{border-color:transparent!important}
+/* you closed the sidebar and Claude has only trimmed it so far: its corner shouldn't still look open */
+html[data-mode] nav[aria-label=Sidebar]:is([data-cut-down],[data-cut-down] *) .kf-top{background:none!important}
+/* running head */
+main header button[aria-label*="rename"]{font:italic 400 16px/1.3 var(--dc-read)!important}
+main header button[aria-label*="rename"] *{font:inherit!important}
+/* the sidebar is a contents page */
+nav[aria-label=Sidebar] :is(.kr-name,.kp-label,.kf-word,.cds-fade-words){font:400 16px/1.35 var(--dc-read)!important}
+nav[aria-label=Sidebar] .kf-item[data-current]{background:none!important}
+nav[aria-label=Sidebar] .kf-item[data-current] :is(.kr-name,.kp-label){font-weight:700!important;color:var(--dc-q)!important}
+[data-greeting-line]{font-family:var(--dc-show)!important;font-size:clamp(34px,3.6vw,54px)!important;letter-spacing:-.025em;color:var(--dc-q)}
+html[data-mode] [data-new-page-greeting-spark][data-new-page-greeting-spark] svg,html[data-mode] [data-new-page-greeting-spark][data-new-page-greeting-spark] svg path{fill:var(--dc-mark)!important}
+
+/* chat names wrap to two lines instead of being cut off */
+nav[aria-label=Sidebar] [data-dressable] .kf-item{height:auto!important;min-height:33px}
+nav[aria-label=Sidebar] [data-dressable] .kr-link{height:auto!important;min-height:33px;align-items:flex-start!important;padding-block:6px!important;white-space:normal!important}
+nav[aria-label=Sidebar] [data-dressable] .kf-word{overflow:visible!important;white-space:normal!important}
+nav[aria-label=Sidebar] [data-dressable] .kr-name{display:-webkit-box!important;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden!important;white-space:normal!important;-webkit-mask:none!important;mask:none!important;line-height:1.3!important}
+/* a green dot is running, a pale one has news. Neither moves */
+nav[aria-label=Sidebar] .kp-breath{animation:none!important;opacity:1!important;color:var(--dc-head)!important;scale:1.7}
+nav[aria-label=Sidebar] .kp-breath *{animation:none!important;opacity:1!important;fill:var(--dc-head)!important}
+nav[aria-label=Sidebar] [data-dressable]:has(.kp-mark):not(:has(.kp-working)) :is(.kr-name,.kp-mark){color:var(--dc-q)!important}
+
+/* home: the greeting starts where the writing line starts */
+main[data-layout=home]:not([data-holds-transcript]) [data-greets]>*{width:100%!important;max-width:656px;margin-inline:auto!important;padding-inline-start:16px;box-sizing:border-box}
+main[data-layout=home]:not([data-holds-transcript]) [data-greets] div{text-align:start!important}
+[data-greeting-seat]{justify-content:flex-start!important}
+fieldset[data-form=new] [data-cds=ChatComposerEditor],fieldset[data-form=new] [data-cds=ChatComposerEditor]>*{min-height:36px!important}
+
+/* the scroll button waits in the margin, off the words */
+@media (min-width:1100px){#root:not(:has([data-pane-split])) button[aria-label="Scroll to bottom"]{translate:412px 0}}
+
+/* one left edge and one right edge for the question, the answer and the line you write on */
+article .standard-markdown>:is(p,ul,ol,h1,h2,h3,h4,h5,blockquote){padding-inline-end:4px!important}
+[data-cds-part=composer-card]::after{inset-inline:20px!important}
+fieldset[data-form=new] [data-cds-part=composer-card]::after{inset-inline:16px!important}
+@media (min-width:900px){
+#root:not(:has([data-pane-split])) fieldset[data-form=reply] [data-field]{padding-inline-start:12px!important}
+#root:not(:has([data-pane-split])) fieldset[data-form=reply] div:has(>button[aria-label^="Add files"]){transform:translateX(-36px)}
+}
+/* Code tab: the same reading page */
+[data-cds=AssistantMessage] [data-cds=Prose]{font-family:var(--dc-read)!important;font-size:18px!important;line-height:1.6!important;color:var(--dc-a)}
+[data-cds=AssistantMessage] [data-cds=Prose] :is(p,li){font-family:inherit!important;font-size:inherit!important;line-height:inherit!important}
+[data-testid=code-prompt-input]{font:400 17px/1.5 var(--dc-read)!important}
+/* Code tab side panels: warm, not blue */
+html[data-mode=dark][data-mode] [data-pane-root][data-code-theme-ground]{--cds-surface-0:#1d2021!important;--cds-surface-1:#242322!important;--cds-surface-panel:#242322!important;--cds-page-bg:#242322!important;--pane-tabs-ground:#242322!important;background-color:#242322!important}
+/* background tasks: each agent is a leaf. Bright is growing, deep is done, outline is still to come */
+html[data-mode] [data-task-piece]{background:var(--dc-sheet)!important}
+[data-task-piece] [data-cds=Separator]{background:transparent!important}
+[data-task-piece] .text-body-medium{font:400 16px/1.45 var(--dc-read)!important;color:var(--dc-q)!important}
+[data-task-piece] .text-footnote{font-size:13.5px}
+[data-workflow-phase] button .text-start{font:400 15px/1.3 var(--dc-read)!important;color:var(--dc-a)}
+span:has(>.epitaxy-agent-cell){grid-template-columns:repeat(auto-fill,10px)!important;gap:4px!important;height:auto!important}
+.epitaxy-agent-cell{width:10px!important;height:10px!important;border-radius:0 75% 0 75%!important;animation:none!important;opacity:1!important}
+.epitaxy-agent-cell--running{background:var(--dc-head)!important}
+.epitaxy-agent-cell--done{background:var(--dc-mark)!important}
+
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important}}
+
+/* send: a plain green arrow, same size and place as the other icons */
+[data-cds-part=composer-card] button:is([aria-label="Send message"],.cds-btn[aria-label=Send]):not(:disabled){background:none!important;box-shadow:none!important}
+[data-cds-part=composer-card] button.cds-btn[aria-label=Send]:not(:disabled) .cds-btn-paint{background:none!important;box-shadow:none!important}
+[data-cds-part=composer-card] button:is([aria-label="Send message"],.cds-btn[aria-label=Send]):not(:disabled),[data-cds-part=composer-card] button:is([aria-label="Send message"],.cds-btn[aria-label=Send]):not(:disabled) *{color:var(--dc-head)!important}
+[data-cds-part=composer-card] button:is([aria-label="Send message"],.cds-btn[aria-label=Send]):not(:disabled):hover{background:var(--cds-fill-ghost-hover)!important}
+
+/* the chat stops where it ends. Without this the whole page slides on a little, writing line and all, and you see what is under it */
+html,body,[data-autoscroll-container]{overscroll-behavior-y:none!important}
+/* on a phone the writing line stands on a plain box. Take the box away, and let the theme fade the words out as it does on a computer */
+@media (max-width:639px){
+  main[data-holds-transcript] #dock#dock{background:none!important;box-shadow:none!important;isolation:isolate;overflow:visible!important}
+  #dock>:not([data-cds=Banner]),#dock :has([data-cds-part=composer-card]){background-color:transparent!important}
+  main[data-holds-transcript] #dock::after{content:"";display:block;position:absolute;inset:0;z-index:-1;pointer-events:none;background:var(--cds-surface-1)}
+}

@@ -1,0 +1,169 @@
+/* Quiet Page. Warm grey, moss green, Charter. */
+:root{--dc-read:Charter,Georgia,"Iowan Old Style",serif;--dc-show:"Iowan Old Style","Hoefler Text",Georgia,serif}
+html[data-mode=dark]{--dc-page:#282828;--dc-panel:#32302f;--dc-deep:#1d2021;--dc-q:#fbf1c7;--dc-a:#ebdbb2;--dc-mute:#a89984;--dc-head:#a9b665;--dc-mark:#74893f;--dc-sheet:#32302f;--dc-line:#504945;--dc-code:#1d2021}
+html[data-mode=light]{--dc-page:#faf6ea;--dc-panel:#f1ead8;--dc-deep:#e9e0ca;--dc-q:#1f1206;--dc-a:#2c1d0e;--dc-mute:#7a5f3c;--dc-head:#427b58;--dc-mark:#2f6b4a;--dc-sheet:#fffcf3;--dc-line:#d9c79c;--dc-code:#282828}
+/* green everywhere the Gruvbox base used orange */
+html[data-mode=dark][data-mode],html[data-mode=dark][data-mode] :is(.cds-root,[data-mode],[data-theme]){--cds-clay:#74893f!important;--cds-clay-emphasized:#5a6b30!important;--cds-fill-brand:#74893f!important;--cds-fill-brand-hover:#a9b665!important;--cds-fill-brand-icon-only:#74893f!important;--cds-fill-accent:#74893f!important;--cds-fill-accent-hover:#a9b665!important;--cds-fill-dot:#8a9a4b!important;--cds-role-accent-fill:#74893f!important;--cds-role-accent-fill-hover:#a9b665!important}
+/* the thinking dots are a picture, so they are tinted */
+main span[style*="background-image"][style*="claude-ai/v2/assets"]{filter:hue-rotate(55deg) saturate(.6) brightness(1.1)}
+
+/* Gruvbox Dark for claude.ai. Only applies while Claude is in dark mode. */
+
+html[data-mode="dark"],
+html[data-mode="dark"] :is(.cds-root, [data-mode="dark"], [data-theme]) {
+  /* Surfaces */
+  --cds-page-bg: #282828 !important;
+  --cds-surface-0: #1d2021 !important;
+  --cds-surface-1: #282828 !important;
+  --cds-surface-2: #32302f !important;
+  --cds-surface-3: #3c3836 !important;
+  --cds-surface-panel: #32302f !important;
+  --cds-surface-popover: #3c3836 !important;
+  --cds-surface-sidebar: #1d2021 !important;
+  --cds-tooltip-bg: #504945 !important;
+  --cds-tooltip-fg: #fbf1c7 !important;
+  --cds-role-tooltip-bg: #1d2021 !important;
+  --cds-role-tooltip-fg: #ebdbb2 !important;
+  --cds-bg-editor-canvas: #282828 !important;
+  --cds-editor-toolbar-fill: #1d2021 !important;
+  --cds-picture-tile-paper: #282828 !important;
+
+  /* Text */
+  --cds-text-primary: #ebdbb2 !important;
+  --cds-text-secondary: #bdae93 !important;
+  --cds-text-muted: #bdae93 !important;
+  --cds-text-placeholder: #b3a48c !important;
+  --cds-text-disabled: #7c6f64 !important;
+  --cds-text-accent: #83a598 !important;
+  --cds-text-danger: #fd7f70 !important;
+  --cds-text-success: #b8bb26 !important;
+  --cds-text-warning: #fabd2f !important;
+  --cds-text-pro: #d3869b !important;
+  --cds-wash-ink: #ebdbb2 !important;
+  --cds-solid-primary: #ebdbb2 !important;
+  --cds-solid-secondary: #d5c4a1 !important;
+  --cds-solid-muted: #a89984 !important;
+  --cds-chat-composer-link: #83a598 !important;
+  --cds-chat-composer-link-hover: #8ec07c !important;
+
+  /* Borders */
+  --cds-border: #ebdbb214 !important;
+  --cds-border-line: #504945 !important;
+  --cds-border-line-muted: #45403d !important;
+  --cds-border-strong: #665c54 !important;
+  --cds-border-stronger: #7c6f64 !important;
+  --cds-ring-color: #ebdbb214 !important;
+  --cds-composer-ring: #504945 !important;
+
+  /* Accent (orange) and buttons */
+  --cds-clay: #fe8019 !important;
+  --cds-clay-emphasized: #d65d0e !important;
+  --cds-fill-brand: #fe8019 !important;
+  --cds-fill-brand-hover: #fabd2f !important;
+  --cds-fill-brand-icon-only: #fe8019 !important;
+  --cds-on-brand: #282828 !important;
+  --cds-fill-accent: #fe8019 !important;
+  --cds-fill-accent-hover: #fabd2f !important;
+  --cds-fill-dot: #fe8019 !important;
+  --cds-on-accent: #282828 !important;
+  --cds-role-accent-fill: #fe8019 !important;
+  --cds-role-accent-fill-hover: #fabd2f !important;
+  --cds-role-accent-on: #282828 !important;
+  --cds-fill-primary: #ebdbb2 !important;
+  --cds-fill-primary-hover: #d5c4a1 !important;
+  --cds-on-primary: #282828 !important;
+
+  /* Fills */
+  --cds-bg-neutral: #ebdbb20d !important;
+  --cds-bg-neutral-hover: #ebdbb214 !important;
+  --cds-bg-user-message: #3c3836 !important;
+  --cds-fill-card: #ebdbb20a !important;
+  --cds-fill-card-hover: #ebdbb212 !important;
+  --cds-fill-control: #ebdbb21a !important;
+  --cds-fill-control-hover: #ebdbb233 !important;
+  --cds-fill-field: #ebdbb20d !important;
+  --cds-fill-ghost-hover: #ebdbb214 !important;
+  --cds-fill-ghost-selected: #ebdbb226 !important;
+  --cds-fill-button-ghost-hover: #ebdbb214 !important;
+  --cds-fill-secondary: #ebdbb226 !important;
+  --cds-fill-secondary-hover: #ebdbb238 !important;
+
+  /* Status */
+  --cds-fill-danger: #cc241d !important;
+  --cds-fill-danger-hover: #9d0006 !important;
+  --cds-on-danger: #fbf1c7 !important;
+  --cds-fill-success: #98971a !important;
+  --cds-fill-success-hover: #b8bb26 !important;
+  --cds-on-success: #1d2021 !important;
+  --cds-fill-warning: #fabd2f !important;
+  --cds-fill-warning-hover: #d79921 !important;
+  --cds-on-warning: #282828 !important;
+  --cds-fill-pro: #d3869b !important;
+  --cds-fill-pro-hover: #b16286 !important;
+  --cds-on-pro: #1d2021 !important;
+
+  /* Git and diffs */
+  --cds-text-diff-added: #b8bb26 !important;
+  --cds-text-git-added: #b8bb26 !important;
+  --cds-text-git-removed: #fb4934 !important;
+  --cds-text-git-closed: #fb4934 !important;
+  --cds-text-git-modified: #fabd2f !important;
+  --cds-text-git-conflicting: #fe8019 !important;
+  --cds-text-git-merged: #d3869b !important;
+  --cds-text-git-draft: #a89984 !important;
+  --cds-fill-git-added: #b8bb26 !important;
+  --cds-fill-git-modified: #fabd2f !important;
+  --cds-fill-git-removed: #fb4934 !important;
+  --cds-bg-git-added: #b8bb2633 !important;
+  --cds-bg-git-removed: #fb493433 !important;
+  --cds-bg-git-modified: #fabd2f33 !important;
+
+  /* Tints */
+  --cds-text-tint-aqua: #8ec07c !important;
+  --cds-text-tint-blue: #83a598 !important;
+  --cds-text-tint-green: #b8bb26 !important;
+  --cds-text-tint-magenta: #d3869b !important;
+  --cds-text-tint-orange: #fe8019 !important;
+  --cds-text-tint-red: #fd7f70 !important;
+  --cds-text-tint-violet: #d3869b !important;
+  --cds-text-tint-yellow: #fabd2f !important;
+
+  /* Neutral ramp */
+  --cds-neutral-0: #1d2021 !important;
+  --cds-neutral-10: #1d2021 !important;
+  --cds-neutral-20: #1d2021 !important;
+  --cds-neutral-30: #1d2021 !important;
+  --cds-neutral-40: #212424 !important;
+  --cds-neutral-50: #242525 !important;
+  --cds-neutral-60: #262727 !important;
+  --cds-neutral-70: #282828 !important;
+  --cds-neutral-80: #2b2a29 !important;
+  --cds-neutral-90: #2e2d2c !important;
+  --cds-neutral-100: #32302f !important;
+  --cds-neutral-150: #3c3836 !important;
+  --cds-neutral-200: #504945 !important;
+  --cds-neutral-250: #5a524c !important;
+  --cds-neutral-300: #665c54 !important;
+  --cds-neutral-350: #7c6f64 !important;
+  --cds-neutral-400: #877a6c !important;
+  --cds-neutral-450: #928374 !important;
+  --cds-neutral-500: #9d8e7c !important;
+  --cds-neutral-550: #a89984 !important;
+  --cds-neutral-600: #b3a48c !important;
+  --cds-neutral-650: #bdae93 !important;
+  --cds-neutral-700: #d5c4a1 !important;
+  --cds-neutral-750: #e0cfa9 !important;
+  --cds-neutral-800: #ebdbb2 !important;
+  --cds-neutral-850: #f2e6be !important;
+  --cds-neutral-900: #fbf1c7 !important;
+}
+
+/* Code blocks: base text only, syntax colors stay as Claude sets them */
+html[data-mode="dark"] pre,
+html[data-mode="dark"] pre > code { color: #ebdbb2 !important; }
+
+/* Home screen logo (its color is fixed, not a variable) */
+html[data-mode="dark"] [class*="greeting-spark-gap"] svg,
+html[data-mode="dark"] [class*="greeting-spark-gap"] svg path { fill: #fe8019 !important; }
+
+html[data-mode="dark"] ::selection { background: #665c54; color: #fbf1c7; }

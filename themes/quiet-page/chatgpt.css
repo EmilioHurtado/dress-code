@@ -1,0 +1,5 @@
+/* Quiet Page, for ChatGPT. Written by tools/port.mjs from the theme's own rules. Change those, not this. */
+:root{--dc-read:Charter,Georgia,"Iowan Old Style",serif;--dc-show:"Iowan Old Style","Hoefler Text",Georgia,serif}
+html[data-theme=dark]{--dc-page:#282828;--dc-panel:#32302f;--dc-deep:#1d2021;--dc-q:#fbf1c7;--dc-a:#ebdbb2;--dc-mute:#a89984;--dc-head:#a9b665;--dc-mark:#74893f;--dc-sheet:#32302f;--dc-line:#504945;--dc-code:#1d2021}
+html[data-theme=light]{--dc-page:#faf6ea;--dc-panel:#f1ead8;--dc-deep:#e9e0ca;--dc-q:#1f1206;--dc-a:#2c1d0e;--dc-mute:#7a5f3c;--dc-head:#427b58;--dc-mark:#2f6b4a;--dc-sheet:#fffcf3;--dc-line:#d9c79c;--dc-code:#282828}
+html[data-theme=dark]{--cds-clay:#74893f!important;--cds-clay-emphasized:#5a6b30!important;--cds-fill-brand:#74893f!important;--cds-fill-brand-hover:#a9b665!important;--cds-fill-brand-icon-only:#74893f!important;--cds-fill-accent:#74893f!important;--cds-fill-accent-hover:#a9b665!important;--cds-fill-dot:#8a9a4b!important;--cds-role-accent-fill:#74893f!important;--cds-role-accent-fill-hover:#a9b665!important}

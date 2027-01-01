@@ -1,0 +1,5 @@
+inbox/
+box/
+gallery/inbox-*.json
+.DS_Store
+__pycache__/

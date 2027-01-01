@@ -1,0 +1,41 @@
+/* Quiet: at rest you see only words. Move to an edge and its tools appear, in their usual places.
+   Fades only, so nothing shifts. Never on touch screens. The menu has a switch for it. */
+@media (hover:hover){
+nav[aria-label=Sidebar]:is([data-closed],[data-cut-down],[data-cut-down] *) :is(.knr-pair,.kp-root,.kf-foot-rows>*,.kf-me,.ko-line,.kf-under-line,.kn-line),
+nav[aria-label=Sidebar]:is([data-cut-down],[data-cut-down] *) :is(.kf-list,.kf-rows,.kn-root,.kf-foot),
+main header :is(button,a):not(h2 *),
+main fieldset[data-form]>[data-touch-size],
+main fieldset[data-form] :is(button[aria-label^="Add files"],button[aria-label=Dictate],button[aria-label="Use voice mode"]),
+.kohlrabi-below-cue,
+.epitaxy-titlebar-end,
+div:has(>[data-cds-part=composer-card]) :is([data-touch-size],.cds-composer-leading,button[aria-label*=ictat]){opacity:0;transition:opacity .35s ease .25s}
+
+nav[aria-label=Sidebar]:is(:hover,:has(:is(a,button):focus-visible,[aria-haspopup][aria-expanded=true])) :is(.kf-list,.kf-rows,.kn-root,.kf-foot,.knr-pair,.kp-root,.kf-foot-rows>*,.kf-me,.ko-line,.kf-under-line,.kn-line),
+main header:is(:hover,:has(:is(a,button):focus-visible,[aria-expanded=true])) :is(button,a):not(h2 *),
+:is(#dock[data-chat-input-conversation],fieldset[data-form]):is(:hover,:has(:is(a,button):focus-visible,[aria-expanded=true])) :is([data-touch-size],button[aria-label^="Add files"],button[aria-label=Dictate],button[aria-label="Use voice mode"]),
+.kohlrabi-below-cue:is(:hover,:focus-visible,:has(:focus-visible)),
+.epitaxy-titlebar:is(:hover,:has(:is(a,button):focus-visible,[aria-expanded=true])) .epitaxy-titlebar-end,
+div:has(>[data-cds-part=composer-card]):is(:hover,:has(:is(a,button):focus-visible,[aria-expanded=true])) :is([data-touch-size],.cds-composer-leading,button[aria-label*=ictat]){opacity:1;transition:opacity .1s}
+}
+
+@media (hover:hover){
+/* the Recents icon rests too; its dot moves to the sidebar button, so you still see that something is going on */
+nav[aria-label=Sidebar]:is([data-closed],[data-cut-down],[data-cut-down] *):not(:hover):not(:has(:is(a,button):focus-visible,[aria-haspopup][aria-expanded=true])) .kn-history{opacity:0;transition:opacity .35s ease .25s}
+nav[aria-label=Sidebar]:is([data-closed],[data-cut-down],[data-cut-down] *) .kf-top::after{content:"";position:absolute;left:32px;top:12px;width:7px;height:7px;border-radius:50%;background:var(--dc-head);opacity:0;pointer-events:none}
+nav[aria-label=Sidebar]:is([data-closed],[data-cut-down],[data-cut-down] *):not(:hover):has(.kn-history .cds-btn-dot [data-cds]) .kf-top::after{opacity:1}
+/* copy, read aloud and the rest show when the mouse is on that answer */
+article:not(:hover):not(:has(:is(a,button):focus-visible,[aria-expanded=true])) [data-cds][data-reveal].cds-message-actions{opacity:0!important}
+}
+/* text slips softly under the title instead of being sliced */
+main[data-holds-transcript]>header::before,[data-stage] header[data-heads-rows]::before{height:64px!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;background:linear-gradient(var(--cds-surface-1) 70%,transparent)!important;pointer-events:none}
+/* your pictures start at the same left edge as your words */
+article[data-perf-row=human] div[data-find-omitted]:has(img){justify-content:flex-start!important;align-items:flex-start!important}
+
+/* the title rests too, and returns when the mouse goes to the top */
+@media (hover:hover){
+main header h2,.epitaxy-titlebar .cds-toolbar-lead{opacity:0;transition:opacity .35s ease .25s}
+main header:is(:hover,:has(:is(a,button):focus-visible,[aria-expanded=true])) h2,.epitaxy-titlebar:is(:hover,:has(:is(a,button):focus-visible,[aria-expanded=true])) .cds-toolbar-lead{opacity:1;transition:opacity .1s}
+}
+/* Code tab: no line left behind when its title rests */
+.epitaxy-titlebar:not(:hover) .cds-toolbar{--cds-border:transparent!important;--cds-border-line:transparent!important;--cds-border-line-muted:transparent!important;--cds-border-strong:transparent!important}
+.epitaxy-titlebar:not(:hover) .cds-toolbar,.epitaxy-titlebar:not(:hover) .cds-toolbar::before,.epitaxy-titlebar:not(:hover) .cds-toolbar::after{border-color:transparent!important}

@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en" data-mode="dark" class="cds-root">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>A stand-in chat wearing a Dress Code theme</title>
+<!-- A stand-in chat. It has no AI in it and sends nothing anywhere. The theme on top is the real theme, straight from ../themes. -->
+<style>
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;font:15px sans-serif;overflow:hidden;background:var(--cds-surface-1)}
+#root,[data-engine],[data-stage],[data-column],main{height:100vh}
+[data-stage],[data-column]{display:flex}[data-column]{flex:1;min-width:0}
+main{position:relative;contain:layout;flex:1;min-width:0}
+[data-greets]{position:absolute;inset-inline:0;top:28vh;height:67px;display:flex;align-items:flex-end}
+[data-greets]>div,form{width:min(656px,100% - 44px);margin:0 auto}
+[data-greeting-line]{line-height:52px}
+#dock::after{content:"";position:absolute;inset:0;z-index:-1;background:var(--cds-surface-1)}
+main:not([data-holds-transcript]) #dock{position:absolute;inset-inline:0;top:18.6vh;height:75vh;padding-top:21.4vh}
+main[data-holds-transcript] #dock{position:sticky;z-index:5;bottom:0;height:128px}
+fieldset{border:0;padding:0;margin:0;min-width:0}
+main[data-holds-transcript] form{width:min(768px,100% - 28px);padding-top:26px}
+[data-cds-part=composer-card]{position:relative;display:flex;align-items:center;gap:8px;padding:8px 10px}
+[data-testid=chat-input]{flex:1;min-width:0;min-height:36px;border:0;outline:0;background:none;padding:4px}
+[data-testid=chat-input]::placeholder{color:inherit;opacity:.8}
+button{flex:none;display:flex;align-items:center;gap:6px;height:36px;padding:0 4px 0 10px;border:0;border-radius:6px;background:none;color:var(--dc-head);font:400 18px/1 var(--dc-read);cursor:pointer}
+button svg{width:22px;height:22px}
+button:focus-visible{outline:2px solid var(--dc-head);outline-offset:2px}
+button:disabled{opacity:.45;cursor:default}
+[data-autoscroll-container]{position:absolute;inset:0;overflow-y:auto}
+[data-turns]{min-height:calc(100% - 128px);padding:2vh 0 40px}
+[data-turns]>div{width:min(736px,100% - 44px);margin:0 auto}
+article[data-perf-row=assistant]{padding-top:14px}
+.standard-markdown p{margin:0 0 .85em}.wait{padding:10px 4px;color:var(--dc-mute);font:italic 17px var(--dc-read)}
+.standard-markdown>[hidden]{display:none}
+/* on a phone the writing line is at the bottom, as it is on the real one */
+@media (max-width:639px){main:not([data-holds-transcript]) #dock{top:auto;bottom:0;height:132px;padding-top:6px}[data-greets]{top:17vh}}
+[data-chat-covered-edge],[data-chat-content-end-edge]{visibility:hidden;pointer-events:none;position:absolute;inset-inline:0;bottom:0;height:128px}
+</style>
+<body><div id="root"><div data-engine="hub"><div data-stage><div data-column></div></div></div></div>
+<script type="module" src="try.js"></script>
+</html>

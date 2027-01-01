@@ -1,0 +1,86 @@
+# Someone sends a theme through the form. This checks it, photographs it and replies.
+# When a person adds the label "add to gallery", the copy that was checked goes up. Nothing goes up without that label.
+name: Themes people send
+on:
+  issues:
+    types: [opened, edited, labeled]
+permissions: {}
+
+jobs:
+  look:
+    if: github.event.action != 'labeled' && contains(github.event.issue.body, '### Your theme file')
+    runs-on: ubuntu-latest
+    concurrency: { group: 'look-${{ github.event.issue.number }}', cancel-in-progress: true }
+    permissions: { contents: write, issues: write }
+    env:
+      GH_TOKEN: ${{ github.token }}
+      REPO: ${{ github.repository }}
+      NUMBER: ${{ github.event.issue.number }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - id: read
+        env:
+          BODY: ${{ github.event.issue.body }}
+        run: node tools/gallery/inbox.mjs read
+      - name: Photograph it
+        if: steps.read.outputs.ok == 'yes'
+        run: |
+          python3 -m http.server 8099 >/dev/null 2>&1 &
+          sleep 1
+          for show in home thinking reading; do
+            google-chrome --headless=new --no-sandbox --hide-scrollbars --window-size=1360,850 --virtual-time-budget=8000 \
+              --screenshot="$PWD/inbox/$NUMBER-$show.png" "http://localhost:8099/site/try.html?dress=inbox-$NUMBER&show=$show"
+          done
+      - name: Keep the copy that was checked, away from the site
+        if: steps.read.outputs.ok == 'yes'
+        run: |
+          git config user.name "dress-code gallery"
+          git config user.email "actions@users.noreply.github.com"
+          if git fetch -q origin inbox; then git worktree add -q -B inbox box origin/inbox; else git worktree add -q --orphan -b inbox box; fi
+          cp inbox/"$NUMBER"* box/
+          cd box && git add -A && git commit -q --allow-empty -m "Post $NUMBER"
+          for try in 1 2 3 4 5; do git push -q origin inbox && break; sleep "$try"; git pull -q --rebase origin inbox; done
+          sha=$(git rev-parse HEAD); base="https://raw.githubusercontent.com/$REPO/$sha/$NUMBER"
+          printf '| Home | Thinking | Reading |\n| --- | --- | --- |\n| ![Home](%s-home.png) | ![Thinking](%s-thinking.png) | ![Reading](%s-reading.png) |\n' "$base" "$base" "$base" > ../inbox/images.md
+          cd .. && sed -i -e '/^IMAGES$/{r inbox/images.md' -e 'd}' inbox/reply.md
+      - run: |
+          gh label create theme --color 8c2f39 --description "A theme for the gallery" --repo "$REPO" 2>/dev/null || true
+          gh label create "add to gallery" --color 2c5145 --description "Looked at. Put it up." --repo "$REPO" 2>/dev/null || true
+          gh issue edit "$NUMBER" --add-label theme --repo "$REPO"
+          gh issue comment "$NUMBER" --body-file inbox/reply.md --repo "$REPO"
+
+  hang:
+    if: github.event.action == 'labeled' && github.event.label.name == 'add to gallery'
+    runs-on: ubuntu-latest
+    permissions: { contents: write, issues: write, pages: write }
+    env:
+      GH_TOKEN: ${{ github.token }}
+      REPO: ${{ github.repository }}
+      NUMBER: ${{ github.event.issue.number }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - id: accept
+        run: |
+          git config user.name "dress-code gallery"
+          git config user.email "actions@users.noreply.github.com"
+          up=no
+          for try in 1 2 3 4 5; do   # someone else's theme may be going up at the same moment
+            git fetch -q origin inbox "$GITHUB_REF_NAME" && git reset -q --hard "origin/$GITHUB_REF_NAME"
+            mkdir -p inbox && git show "origin/inbox:$NUMBER.json" > "inbox/$NUMBER.json"
+            node tools/gallery/inbox.mjs accept
+            node tools/gallery/index.mjs
+            bash tools/cards.sh && node tools/pages.mjs   # a page of its own, and the picture a link to it shows
+            id=$(sed -n 's/^id=//p' "$GITHUB_OUTPUT" | tail -1)
+            git add gallery wear sitemap.xml && git commit -q --allow-empty -m "Add a theme from post $NUMBER"
+            if git push -q origin "HEAD:$GITHUB_REF_NAME"; then up=yes; break; fi
+            sleep "$try"
+          done
+          [ "$up" = yes ]
+          # a push made here doesn't rebuild the website by itself
+          gh api -X POST "repos/$REPO/pages/builds" >/dev/null || true
+          gh issue comment "$NUMBER" --repo "$REPO" --body "It's in [the gallery](https://emiliohurtado.github.io/dress-code/gallery.html). It also has a page of its own, for showing people: https://emiliohurtado.github.io/dress-code/wear/$id/ Give both a few minutes to show up. Thank you for making it."
+          gh issue close "$NUMBER" --repo "$REPO"

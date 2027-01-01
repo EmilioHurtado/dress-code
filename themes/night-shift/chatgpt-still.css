@@ -1,0 +1,2 @@
+/* Night Shift, holding still. Written by tools/port.mjs. */
+#root>div::before,main::before,main:has([data-turn-transcript]) [data-app-shell-main-pane]::before,#root::after,#root>div::after{animation:none!important;transition:none!important}

@@ -1,0 +1,2 @@
+/* Uphill, holding still. Written by tools/port.mjs. */
+:is(#root,[data-stage],[data-column],[data-chat-covered-edge],[data-chat-content-end-edge])::before,:is(#root,[data-stage])::after{animation:none!important;transition:none!important}

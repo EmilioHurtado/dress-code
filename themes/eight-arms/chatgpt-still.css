@@ -1,0 +1,3 @@
+/* Eight Arms, holding still. Written by tools/port.mjs. */
+#root::before,body::before,#root>div::before,main::before,main:has([data-turn-transcript]) [data-app-shell-main-pane]::after,#root>div::after{animation:none!important;transition:none!important}
+#root>div::before,#root>div::after{opacity:0!important}

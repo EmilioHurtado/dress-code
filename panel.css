@@ -1,0 +1,12 @@
+@font-face{font-family:Fell;src:url(site/fonts/fell-normal.woff2) format("woff2")}
+@font-face{font-family:Fell;font-style:italic;src:url(site/fonts/fell-italic.woff2) format("woff2")}
+*{box-sizing:border-box}
+body{margin:0;font:18px/1.42 Fell,"Iowan Old Style",Georgia,serif;-webkit-font-smoothing:antialiased;font-synthesis:none;min-height:100vh}
+header{position:sticky;top:0;z-index:3;padding:16px 20px 13px;background:var(--page);border-bottom:1px solid var(--line)}
+h1{margin:0;font-size:34px;line-height:1;letter-spacing:-.018em}
+header p{margin:6px 0 0;text-wrap:pretty}
+header .acts{display:flex;gap:18px}header .acts :is(label,a){color:var(--ink);cursor:pointer;text-decoration:underline;text-decoration-color:var(--mark);text-decoration-thickness:1px;text-underline-offset:4px}header .acts :is(label,a):hover{color:var(--mark)}
+header input{position:absolute;opacity:0;width:1px;height:1px}header label:has(:focus-visible),header a:focus-visible{outline:2px solid var(--ink);outline-offset:4px;border-radius:2px}
+#room{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:46px 34px;padding:28px 20px 70px;align-items:start}
+#room h2.of{grid-column:1/-1;margin:0 0 -26px;font-weight:400;font-size:21px;color:var(--soft)}
+.label{margin-top:14px;font-size:16px}.label h3{font-size:22px}

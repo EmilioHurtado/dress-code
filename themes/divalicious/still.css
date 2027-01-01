@@ -1,0 +1,2 @@
+/* Divalicious, holding still. Written by tools/port.mjs. */
+:is(#root,[data-engine],[data-stage],[data-column])::before,#root::after{animation:none!important;transition:none!important}[data-stage]::before{transform:translateX(-34%) rotate(-9deg)}[data-column]::before{transform:translate(40%,5%) rotate(12deg)}

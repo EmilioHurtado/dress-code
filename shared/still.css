@@ -1,0 +1,7 @@
+/* Animations off. The theme stays, and holds still: every picture is where it would be, and nothing moves by itself.
+   Goes on last, with themes/<id>/still.css after it when a theme wants to choose its own pose. Claude's own little signs that it is working still move. */
+:is(html,body,#root,[data-engine],[data-stage],[data-column],#dock,[data-cds-part=composer-card],[data-chat-covered-edge],[data-chat-content-end-edge],[data-greets],article .standard-markdown>*):is(html *,html),
+html :is(body,#root,[data-engine],[data-stage],[data-column],#dock,[data-cds-part=composer-card],[data-chat-covered-edge],[data-chat-content-end-edge])::before,
+html :is(body,#root,[data-engine],[data-stage],[data-column],#dock,[data-cds-part=composer-card],[data-chat-covered-edge],[data-chat-content-end-edge])::after,html::before,html::after{animation:none!important;transition:none!important}
+/* pictures still make room for your words */
+@supports (animation-timeline:--dc-talk){html:has(main[data-holds-transcript] #dock[data-busy=true]) :is(#root,[data-engine],[data-stage],[data-column])::before,html:has(main[data-holds-transcript] #dock[data-busy=true]) :is(#root,[data-engine],[data-stage],[data-column])::after{animation:dc-room 1s linear both!important;animation-timeline:--dc-talk!important}}

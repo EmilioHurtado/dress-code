@@ -1,0 +1,74 @@
+/* Your Majesty. Every question deserves an entrance.
+   Ask something and Louis XIV struts across your screen in his own red heels, with trumpets, gold lilies and far too much curtain. When the answer comes everybody leaves, except two cherubs, who are not impressed.
+   The king and his curtains are Hyacinthe Rigaud's, 1701. The cherubs are Raphael's, about 1513. The trumpet angel is Fra Angelico's, 1433. */
+html[data-mode]{color-scheme:dark;
+  --dc-page:#2c0910;--dc-panel:#44121a;--dc-deep:#1f060a;--dc-q:#fff0c9;--dc-a:#f2e3c7;--dc-mute:#c9a088;--dc-head:#eac262;--dc-mark:#b98a35;--dc-sheet:#44121a;--dc-line:#a87a35;--dc-code-tint:#1f060a;
+  --dc-read:Charter,"Bitstream Charter",Georgia,Cambria,serif;--dc-show:Didot,"Bodoni 72","Bodoni MT","Playfair Display",Georgia,serif}
+html[data-mode] body{background:var(--dc-ym-velvet) 0 0/256px,#2c0910!important}
+main span[style*="background-image"][style*="claude-ai/v2/assets"]{filter:hue-rotate(20deg) saturate(1.1) brightness(1.1)}
+.cds-message-bubble{font-family:var(--dc-read)!important;font-size:21px!important}
+article .standard-markdown :is(h1,h2,h3,h4){font-family:var(--dc-read)!important}
+
+/* ---- the stage ---- */
+html{--dc-foot:0px;--dc-seen:0;--dc-room-r:max(0px,50vw - 430px);
+  --dc-cw:min(38vw,56vh);          /* a curtain */
+  --dc-ch:min(27vh,250px);         /* the cherubs */
+  --dc-kh:min(56vh,560px)}         /* the king */
+@media (max-width:639px){html{--dc-foot:128px;--dc-cw:31vw;--dc-ch:min(17vh,33vw);--dc-kh:46vh}}
+#root::before,#root::after,[data-engine=hub]::before,[data-engine=hub]::after,[data-stage]::before,[data-stage]::after,[data-column]::before,[data-column]::after{content:"";position:fixed;pointer-events:none;background-repeat:no-repeat}
+
+/* the curtains, one on each side. They draw back to the margins once there is something to read */
+[data-engine=hub]::before,[data-engine=hub]::after{z-index:-7;top:0;right:0;width:var(--dc-cw);aspect-ratio:656/947;background:var(--dc-ym-curtain) 0 0/100% 100%;transition:width 1.3s cubic-bezier(.5,0,.15,1)}
+[data-engine=hub]::after{right:auto;left:0;transform:scaleX(-1)}
+html:has(main[data-holds-transcript]) [data-engine=hub]::before,html:has(main[data-holds-transcript]) [data-engine=hub]::after{width:min(var(--dc-cw)*.62,var(--dc-room-r)*.86)}
+@media (max-width:1100px){html:has(main[data-holds-transcript]) [data-engine=hub]::before,html:has(main[data-holds-transcript]) [data-engine=hub]::after{width:0}}
+
+/* the cherubs lean on the bottom of your window and look up at what you are writing. In a chat they move over, one to each side */
+[data-column]::before{z-index:-3;left:0;right:0;bottom:var(--dc-foot);height:var(--dc-ch);--dc-gap:calc(var(--dc-ch)*.08);
+  background:var(--dc-ym-cherub-l) calc(50vw - var(--dc-ch)*1.34 - var(--dc-gap)) 100%/auto 100% no-repeat,var(--dc-ym-cherub-r) calc(50vw - var(--dc-ch)*.12 + var(--dc-gap)) 100%/auto 79% no-repeat;transition:background-position 1.3s cubic-bezier(.5,0,.15,1),opacity .6s}
+html:has(main[data-holds-transcript]) [data-column]::before{--dc-ch:min(21vh,190px,calc(var(--dc-room-r)*.8));bottom:0;background-position:calc(var(--dc-room-r)*.5 - var(--dc-ch)*.61) 100%,calc(100vw - var(--dc-room-r)*.5 - var(--dc-ch)*.56) 100%}
+
+/* ---- thinking: the entrance ---- */
+html:has(main[data-holds-transcript] #dock[data-busy=true]):not(:has(article[data-perf-row-streaming=true] .standard-markdown)){--dc-seen:1}
+html:has(main[data-holds-transcript] #dock[data-busy=true]):not(:has(article[data-perf-row-streaming=true] .standard-markdown)) [data-engine=hub]::before,html:has(main[data-holds-transcript] #dock[data-busy=true]):not(:has(article[data-perf-row-streaming=true] .standard-markdown)) [data-engine=hub]::after{width:var(--dc-cw)}
+#root::before,[data-stage]::before,[data-stage]::after,[data-column]::after{opacity:calc(var(--dc-seen)*var(--dc-room));transition:opacity .5s}
+/* glory */
+#root::before{--dc-d:134vmax;z-index:-9;left:calc(50vw - var(--dc-d)/2);top:calc(100vh - 92px - var(--dc-d)/2);width:var(--dc-d);height:var(--dc-d);border-radius:50%;
+  background:radial-gradient(circle closest-side,#ffdf8a80,#eeb04a47 32%,#cf7f2224 68%,transparent);-webkit-mask:repeating-conic-gradient(#0000 0,#000 1.4deg 2.6deg,#0000 5deg 8deg,#000a 9.5deg 10.5deg,#0000 12deg 15deg,#000 17.5deg 20deg,#0000 23deg 25deg,#0008 26deg 27deg,#0000 28.5deg 30deg);mask:repeating-conic-gradient(#0000 0,#000 1.4deg 2.6deg,#0000 5deg 8deg,#000a 9.5deg 10.5deg,#0000 12deg 15deg,#000 17.5deg 20deg,#0000 23deg 25deg,#0008 26deg 27deg,#0000 28.5deg 30deg)}
+/* the king. Twelve steps, one under another, and the floor moves under him at the speed of his heels */
+[data-stage]::before{z-index:-5;--dc-kw:calc(var(--dc-kh)*.666);left:0;bottom:calc(var(--dc-foot) + 118px);width:var(--dc-kw);height:var(--dc-kh);background:var(--dc-ym-kings) 0 0/100% 1200%}
+@media (max-width:1100px){[data-column]::after{-webkit-mask:linear-gradient(90deg,#000 10%,#0000 26% 74%,#000 90%);mask:linear-gradient(90deg,#000 10%,#0000 26% 74%,#000 90%);background-size:420px}}
+@media (max-width:639px){#root::before{--dc-d:116vmax}[data-stage]::before{bottom:calc(var(--dc-foot) + 12px)}}
+/* trumpets, one on each side */
+[data-stage]::after{z-index:-6;left:0;right:0;bottom:-3vh;height:min(64vh,600px);--dc-aw:calc(min(64vh,600px)*.348);background:var(--dc-ym-angel-l) 3vw 100%/auto 100% no-repeat,var(--dc-ym-angel-r) calc(100vw - 3vw - var(--dc-aw)) 100%/auto 100% no-repeat}
+@media (max-width:1100px){[data-stage]::after{height:50vh;--dc-aw:calc(50vh*.348);bottom:96px}}
+@media (max-width:639px){[data-stage]::after{height:33vh;--dc-aw:calc(33vh*.348);bottom:calc(var(--dc-foot) - 2vh);background-position:-3vw 100%,calc(103vw - var(--dc-aw)) 100%}}
+/* and lilies, off his own robe */
+[data-column]::after{z-index:-4;inset:-720px 0 0;background:var(--dc-ym-lilies) 0 0/720px repeat;-webkit-mask:linear-gradient(90deg,#000 calc(50% - 520px),#0000 calc(50% - 400px) calc(50% + 400px),#000 calc(50% + 520px));mask:linear-gradient(90deg,#000 calc(50% - 520px),#0000 calc(50% - 400px) calc(50% + 400px),#000 calc(50% + 520px))}
+
+html:has(main[data-holds-transcript] #dock[data-busy=true]) #root::before{animation:dc-glory 90s linear infinite,dc-room 1s linear both;animation-timeline:auto,--dc-talk}
+html:has(main[data-holds-transcript] #dock[data-busy=true]) [data-stage]::before{animation:dc-step 1.15s steps(12) infinite,dc-strut 15s linear infinite,dc-room 1s linear both;animation-timeline:auto,auto,--dc-talk}
+html:has(main[data-holds-transcript] #dock[data-busy=true]) [data-stage]::after{animation:dc-pop 1.1s cubic-bezier(.3,1.5,.5,1) both,dc-toot 1.15s 1.1s ease-in-out infinite,dc-room 1s linear both;animation-timeline:auto,auto,--dc-talk}
+html:has(main[data-holds-transcript] #dock[data-busy=true]) [data-column]::after{animation:dc-lilies 9s linear infinite,dc-room 1s linear both;animation-timeline:auto,--dc-talk}
+@keyframes dc-glory{to{transform:rotate(360deg)}}
+@keyframes dc-step{to{background-position:0 109.0909%}}
+@keyframes dc-strut{0%{transform:translateX(calc(100vw - var(--dc-kw)*.55))}46%{transform:translateX(calc(var(--dc-kw)*-1))}50%{transform:translateX(calc(var(--dc-kw)*-1)) scaleX(1)}50.01%{transform:translateX(calc(var(--dc-kw)*-1)) scaleX(-1)}96%{transform:translateX(100vw) scaleX(-1)}99.99%{transform:translateX(100vw) scaleX(-1)}100%{transform:translateX(100vw)}}
+@keyframes dc-pop{from{transform:translateY(105%)}to{transform:none}}
+@keyframes dc-toot{0%,100%{transform:none}35%{transform:translateY(-3.5%)}}
+@keyframes dc-lilies{to{transform:translateY(720px)}}
+html:not(:has(main[data-layout=home])) :is([data-stage],[data-column])::before{display:none}
+
+/* ---- home ---- */
+[data-greeting-line]{font-weight:400!important;letter-spacing:-.02em!important}
+/* the spark is his crown */
+html[data-mode] [data-new-page-greeting-spark][data-new-page-greeting-spark] svg{background:var(--dc-ym-crown) 50% 50%/contain no-repeat;scale:1.7;transform-origin:50% 70%}html[data-mode] [data-new-page-greeting-spark][data-new-page-greeting-spark] svg path{fill:none!important}
+[data-cds-part=composer-card]::after{background-color:var(--dc-line)!important}
+
+/* ---- a chat ---- */
+#dock::before,main[data-layout=home]:not([data-holds-transcript]) #dock::after{background:none!important}
+main[data-holds-transcript] #dock::after{top:-30px!important;background:var(--dc-ym-velvet) 0 0/256px,var(--dc-page)!important;-webkit-mask:linear-gradient(transparent,#000 34px),linear-gradient(90deg,transparent calc(50% - 410px),#000 calc(50% - 382px),#000 calc(50% + 382px),transparent calc(50% + 410px));-webkit-mask-composite:source-in;mask:linear-gradient(transparent,#000 34px) intersect,linear-gradient(90deg,transparent calc(50% - 410px),#000 calc(50% - 382px),#000 calc(50% + 382px),transparent calc(50% + 410px))}
+main[data-holds-transcript] #dock#dock [data-cds-part=composer-card],fieldset[data-form=new] [data-cds-part=composer-card]{background:none!important;box-shadow:none!important}
+nav[aria-label=Sidebar]:not([data-closed],[data-cut-down],[data-cut-down] *){background:#2a090ff5!important}
+@media (max-width:1100px){html:has(main[data-holds-transcript]) [data-column]::before{opacity:0}}
+:root:has([data-pane-split]) [data-column]::before,:root:has([data-pane-split]) [data-engine=hub]::before{display:none}
+@media (prefers-reduced-motion:reduce){:is(#root,[data-engine],[data-stage],[data-column])::before,:is([data-engine],[data-stage],[data-column])::after{animation:none!important;transition:none!important}[data-stage]::before{transform:translateX(calc(50vw - 50%))}}

@@ -1,0 +1,57 @@
+/* The theme maker wears whatever is on it. --page and the rest follow the theme as you make it. */
+.bench{--page:#263234;--ink:#f3efe0;--text:#d9dbd1;--soft:#98a5a3;--mark:#d8c593;--line:#4a595a;--face:Charter,Georgia,serif;display:grid;grid-template-columns:minmax(340px,408px) minmax(0,1fr);height:100vh;background:var(--page);color:var(--text);font:16px/1.45 var(--face);transition:background .4s,color .4s}
+#tools{overflow-y:auto;padding:0 26px;scrollbar-width:thin;scrollbar-color:var(--line) transparent;border-right:1px solid var(--line)}
+#tools header{padding:16px 0 6px;font-size:17px}.mark{font-size:18px}
+#tools section{padding:26px 0 4px}
+#tools h1{font-size:33px;line-height:1.08;letter-spacing:-.018em;margin:0 0 18px;text-wrap:balance}
+#tools h2{font-size:24px;line-height:1.15;letter-spacing:-.01em;margin-bottom:12px}
+.lead{margin:-8px 0 16px;color:var(--text);text-wrap:pretty}
+#tools h3{font-size:18px;font-weight:600;margin:26px 0 0;color:var(--ink)}
+#tools .note{color:var(--soft);font-size:14.5px;margin:10px 0 0;text-wrap:pretty}
+fieldset{border:0;margin:0;padding:0;min-width:0}legend{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+#tools input[type=radio],#tools input[type=file]{position:absolute;opacity:0;width:1px;height:1px}
+
+#shelf{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}
+#shelf label{display:block;aspect-ratio:1;cursor:pointer}
+#shelf img{width:100%;height:100%;object-fit:cover;transition:transform .3s}
+#shelf label:hover img{transform:scale(1.035)}
+#shelf :checked+img{outline:3px solid var(--mark);outline-offset:2px}
+
+.button,#tools button{display:inline-block;font:inherit;line-height:1.25;color:var(--page);background:var(--ink);border:0;border-radius:3px;padding:9px 14px;cursor:pointer;position:relative}
+.button:hover,#tools button:hover{background:var(--mark)}
+#tools .quiet{background:none;color:var(--ink);padding-inline:0;text-decoration:underline;text-decoration-color:var(--mark);text-decoration-thickness:1px;text-underline-offset:4px}
+#tools .quiet:hover{color:var(--mark)}
+.tools{display:flex;flex-wrap:wrap;gap:4px 20px;align-items:center;margin-top:14px!important}
+
+.show input{position:absolute;opacity:0;width:1px;height:1px}
+.words{display:flex;flex-wrap:wrap;gap:4px 18px}.words label,.show label{cursor:pointer;color:var(--soft)}.words span,.show span{display:block;border-bottom:2px solid transparent;padding-bottom:2px}
+:is(.words,.show) label:hover{color:var(--ink)}:is(.words,.show) :checked+span{color:var(--ink);border-color:var(--mark)}
+.focus{position:relative;margin-top:16px;width:max-content;max-width:100%;cursor:crosshair;touch-action:none}.focus img{max-height:190px;width:auto;max-width:100%}
+.focus i{position:absolute;width:26px;height:26px;margin:-13px 0 0 -13px;border:2px solid #fff;border-radius:50%;box-shadow:0 0 0 1px #0008,inset 0 0 0 1px #0008;pointer-events:none}
+.slide{display:grid;grid-template-columns:76px 1fr;align-items:center;margin-top:12px}.slide input,.tick input{accent-color:var(--mark)}
+.tick{display:flex;gap:10px;margin-top:14px;cursor:pointer}.tick input{width:17px;height:17px;margin:3px 0 0;flex:none}.tick small{display:block;color:var(--soft);font-size:14px}
+.paints{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:16px}.paints input{display:block;width:100%;height:46px;padding:0;border:1px solid var(--line);background:none;cursor:pointer}.paints ::-webkit-color-swatch-wrapper{padding:0}.paints ::-webkit-color-swatch{border:0}.paints span{display:block;font-size:14px;color:var(--soft);margin-top:4px}
+.faces{display:grid;grid-template-columns:1fr 1fr;gap:2px 16px;margin-top:20px}.faces label{cursor:pointer;font-size:19px;color:var(--soft)}.faces span{border-bottom:2px solid transparent;display:inline-block}.faces label:hover{color:var(--ink)}.faces :checked+span{color:var(--ink);border-color:var(--mark)}
+.line{display:block;margin-top:13px;color:var(--soft);font-size:14.5px}
+.line :is(input,textarea){display:block;width:100%;margin-top:2px;padding:5px 0 6px;font:17px/1.4 var(--face);color:var(--ink);background:none;border:0;border-bottom:1px solid var(--line);border-radius:0;resize:vertical}
+.line :is(input,textarea):focus{outline:0;border-color:var(--mark);box-shadow:0 1px 0 var(--mark)}.line ::placeholder{color:var(--soft);opacity:.75}
+.line:has(:disabled){opacity:.45}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:0 18px}.two:has(#s-year){grid-template-columns:90px 1fr}
+/* what you do with it stays in reach the whole time */
+#tools{padding-bottom:0}
+#tools footer{position:sticky;bottom:0;z-index:2;margin:34px -26px 0;padding:14px 26px 18px;display:flex;flex-wrap:wrap;gap:10px 12px;align-items:center;background:var(--page);border-top:1px solid var(--line);color:var(--text)}
+#said{flex:1 0 100%;margin:0;text-wrap:pretty}#said:empty{display:none}#said.bad{color:var(--ink)}
+#tools footer button:not(.quiet){font-size:18px;padding:11px 19px 12px}
+#tools .second{background:none;color:var(--ink);box-shadow:inset 0 0 0 1px var(--soft)}#tools .second:hover{background:none;box-shadow:inset 0 0 0 1px var(--mark);color:var(--mark)}
+#tools footer.app #save{order:3;background:none;color:var(--soft);padding-inline:4px;font-size:16px;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}#tools footer.app #save:hover{color:var(--ink)}
+[hidden]{display:none!important}
+.line.missing{color:var(--mark)}.line.missing input{border-color:var(--mark)}
+#send{width:min(31em,92vw);border:1px solid var(--line);background:var(--page);color:var(--text);padding:28px 32px 26px;font:17px/1.5 var(--face)}#send::backdrop{background:#0009}
+#send h2{font-size:29px;color:var(--ink);margin:0}#send ol{margin:16px 0 20px;padding-left:1.2em}#send li{margin-top:9px;padding-left:4px}#send li::marker{color:var(--mark)}#send b{color:var(--ink);overflow-wrap:anywhere}#send .note{color:var(--soft);font-size:15px;margin:20px 0 0}
+#send button{font:inherit;background:none;border:0;color:var(--ink);cursor:pointer;text-decoration:underline;text-decoration-color:var(--mark);text-underline-offset:4px}#send .button{text-decoration:none}
+:is(.button,.words label,.show label,.faces label,#shelf label):has(:focus-visible),#tools :is(button,.focus,a):focus-visible{outline:2px solid var(--ink);outline-offset:4px}
+
+#stage{position:relative;overflow:hidden}#stage iframe{border:0;display:block;transform-origin:0 0;position:absolute;left:0;top:0}
+.show{position:absolute;right:26px;top:14px;display:flex;gap:18px;font-size:16px;z-index:2}
+@media (max-width:820px){.bench{display:flex;flex-direction:column-reverse;height:auto}#stage{position:sticky;top:0;height:46vh;z-index:3;border-bottom:1px solid var(--line)}#tools{border:0;overflow:visible}}
+@media (prefers-reduced-motion:reduce){.bench,#shelf img{transition:none}}

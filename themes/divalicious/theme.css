@@ -1,0 +1,61 @@
+/* Divalicious. Green on the outside and burgundy on the inside, like a fig.
+   It starts in a green velvet room with a burgundy door. Ask something and you walk through it. While Claude thinks, the fig comes open.
+   The orchids are Haeckel's and Giltsch's, 1904. The fig is Elsie Lower's, 1910; its name was Royal Black. */
+@property --dc-page{syntax:"<color>";inherits:true;initial-value:#300b18}
+html[data-mode]{color-scheme:dark;
+  --dc-page:#300b18;--dc-panel:#451625;--dc-deep:#22060f;--dc-q:#f7eed8;--dc-a:#ebdfc8;--dc-mute:#bba191;--dc-head:#cdc674;--dc-mark:#8f8b36;--dc-sheet:#451625;--dc-line:#7a4a4c;--dc-code-tint:#22060f;
+  --dc-read:Charter,"Bitstream Charter",Georgia,Cambria,serif;--dc-show:Didot,"Bodoni 72","Bodoni MT","Playfair Display",Georgia,serif;transition:--dc-page 1.2s}
+/* home is the green room */
+html[data-mode]:has(main[data-layout=home]:not([data-holds-transcript])){--dc-page:#2b3016;--dc-panel:#3b4120;--dc-deep:#1f2310;--dc-mute:#b9b48c;--dc-line:#7d7d3f}
+html[data-mode] body{background:var(--dc-dv-nap) 0 0/192px,var(--dc-dv-velvet) 0 0/100% 100% no-repeat,#2b3016!important}
+main span[style*="background-image"][style*="claude-ai/v2/assets"]{filter:hue-rotate(38deg) saturate(.7) brightness(1.2)}
+.cds-message-bubble{font-family:var(--dc-read)!important;font-size:21px!important}
+article .standard-markdown :is(h1,h2,h3,h4){font-family:var(--dc-read)!important}
+
+/* ---- the door. Its arch is as wide as the wall beside the words, and in a chat it is as wide as everything ---- */
+html{--dc-side:0px;--dc-top:9vh;--dc-foot:0px;--dc-shift:clamp(0px,50vw - 420px,12vw);--dc-right:max(28px,4.5vw);--dc-arch:clamp(210px,50vw - 380px + var(--dc-shift) - var(--dc-right) - var(--dc-side),58vh);
+  --dc-door:inset(var(--dc-top) var(--dc-right) 0 calc(100vw - var(--dc-right) - var(--dc-arch)) round 50vw 50vw 0 0);--dc-hall:inset(calc(var(--dc-top) + 15px) calc(var(--dc-right) + 15px) 0 calc(100vw - var(--dc-right) - var(--dc-arch) + 15px) round 50vw 50vw 0 0);
+  --dc-seen:0;--dc-bw:min(var(--dc-arch)*1.2,(100vh - var(--dc-top) - var(--dc-foot))*.55);--dc-room-r:max(0px,50vw - 424px - var(--dc-side))}
+/* a narrower window has room for the door under the words, and a phone between the greeting and the writing line */
+@media (max-width:1000px){html{--dc-top:52vh;--dc-arch:min(38vw,34vh)}}
+@media (max-width:639px){html{--dc-top:40vh;--dc-foot:132px;--dc-arch:min(68vw,44vh);--dc-right:calc(50vw - var(--dc-arch)*.5)}}
+html:has(nav[aria-label=Sidebar]:not([data-closed],[data-cut-down],[data-cut-down] *)){--dc-side:90px}
+#root::before,[data-engine=hub]::before,#root::after,[data-stage]::before,[data-column]::before{content:"";position:fixed;pointer-events:none;background-repeat:no-repeat}
+#root::before,[data-engine=hub]::before{inset:0;transition:clip-path 1.25s cubic-bezier(.6,0,.2,1)}
+/* the frame: old lacquer, with the light coming from the left */
+#root::before{z-index:-9;clip-path:var(--dc-door);background:linear-gradient(90deg,#8d3a4b,#5c1428 38%,#3d0b1a 70%,#6b2234) calc(100% - var(--dc-right)) 0/var(--dc-arch) 100% no-repeat,#300b18}
+/* the hall */
+[data-engine=hub]::before{z-index:-8;clip-path:var(--dc-hall);background:var(--dc-dv-nap) 0 0/192px repeat,#300b18}
+html:has(main[data-holds-transcript]) #root::before,html:has(main[data-holds-transcript]) [data-engine=hub]::before,html:not(:has(main[data-layout=home])) :is(#root,[data-engine=hub])::before{clip-path:inset(0 0 0 0 round 0px 0px 0 0)}
+/* the orchids stand in the doorway, and keep to the margin once you are through it */
+#root::after{z-index:-7;bottom:var(--dc-foot);right:calc(var(--dc-right) + var(--dc-arch)*.5 - var(--dc-bw)*.5);width:var(--dc-bw);aspect-ratio:1000/1421;background:var(--dc-dv-orchids) 0 0/100% 100%;transform-origin:62% 100%;transition:right 1.25s cubic-bezier(.6,0,.2,1),opacity 1s,width 1.25s cubic-bezier(.6,0,.2,1)}
+html:has(main[data-holds-transcript]) #root::after{--dc-bw:min(96vh,1300px)*.7038;width:calc(var(--dc-bw));right:calc(var(--dc-room-r) - var(--dc-bw));bottom:0;opacity:.72}
+html:has(main[data-holds-transcript] #dock[data-busy=true]):not(:has(article[data-perf-row-streaming=true] .standard-markdown)) #root::after{opacity:1}
+html:not(:has(main[data-layout=home])) #root::after{display:none}
+
+/* ---- thinking: the fig ---- */
+html:has(main[data-holds-transcript] #dock[data-busy=true]):not(:has(article[data-perf-row-streaming=true] .standard-markdown)){--dc-seen:1}
+[data-stage]::before,[data-column]::before{--dc-f:min(31vh,320px,40vw);left:calc(50% - var(--dc-f)*.5);bottom:26vh;width:calc(var(--dc-f)*.921);height:var(--dc-f);background:var(--dc-dv-fig) 0 0/100% 100%;opacity:calc(var(--dc-seen)*var(--dc-room));transition:opacity .7s;transform-origin:50% 92%}
+[data-stage]::before{z-index:-6}[data-column]::before{z-index:-5;background-image:var(--dc-dv-half);transform-origin:50% 96%}
+/* one fig, and then you see that it was two. Half of it leans out, stays a while, and goes back in */
+html:has(main[data-holds-transcript] #dock[data-busy=true]) [data-stage]::before{animation:dc-whole 8s cubic-bezier(.6,0,.25,1) infinite,dc-room 1s linear both;animation-timeline:auto,--dc-talk}
+html:has(main[data-holds-transcript] #dock[data-busy=true]) [data-column]::before{animation:dc-open 8s cubic-bezier(.6,0,.25,1) infinite,dc-room 1s linear both;animation-timeline:auto,--dc-talk}
+@keyframes dc-whole{0%,10%{transform:none}40%,72%{transform:translateX(-34%) rotate(-9deg)}98%,100%{transform:none}}
+@keyframes dc-open{0%,10%{transform:none;clip-path:inset(0 0 0 100%)}26%{clip-path:inset(0 0 0 0)}40%,72%{transform:translate(40%,5%) rotate(12deg);clip-path:inset(0 0 0 0)}84%{clip-path:inset(0 0 0 0)}98%,100%{transform:none;clip-path:inset(0 0 0 100%)}}
+html:not(:has(main[data-layout=home])) :is([data-stage],[data-column])::before{display:none}
+
+/* ---- home ---- */
+@media (min-width:640px){main[data-layout=home]:not([data-holds-transcript]) [data-greets],main[data-layout=home]:not([data-holds-transcript]) form:has(>fieldset[data-form=new]){translate:calc(var(--dc-shift)*-1) 0}}
+[data-greeting-line]{font-weight:400!important;letter-spacing:-.02em!important}
+/* the spark is a fig */
+html[data-mode] [data-new-page-greeting-spark][data-new-page-greeting-spark] svg{background:var(--dc-dv-half) 50% 50%/contain no-repeat;scale:1.25}html[data-mode] [data-new-page-greeting-spark][data-new-page-greeting-spark] svg path{fill:none!important}
+[data-cds-part=composer-card]::after{background-color:var(--dc-line)!important}
+
+/* ---- a chat ---- */
+#dock::before,main[data-layout=home]:not([data-holds-transcript]) #dock::after{background:none!important}
+main[data-holds-transcript] #dock::after{top:-30px!important;background:var(--dc-dv-nap) 0 0/192px,var(--dc-page)!important;-webkit-mask:linear-gradient(transparent,#000 34px),linear-gradient(90deg,transparent calc(50% - 410px),#000 calc(50% - 382px),#000 calc(50% + 382px),transparent calc(50% + 410px));-webkit-mask-composite:source-in;mask:linear-gradient(transparent,#000 34px) intersect,linear-gradient(90deg,transparent calc(50% - 410px),#000 calc(50% - 382px),#000 calc(50% + 382px),transparent calc(50% + 410px))}
+main[data-holds-transcript] #dock#dock [data-cds-part=composer-card],fieldset[data-form=new] [data-cds-part=composer-card]{background:none!important;box-shadow:none!important}
+nav[aria-label=Sidebar]:not([data-closed],[data-cut-down],[data-cut-down] *){background:#262b13f5!important}
+@media (max-width:1040px){html:has(main[data-holds-transcript]) #root::after{display:none}}
+:root:has([data-pane-split]) #root::after{display:none}
+@media (prefers-reduced-motion:reduce){:is(#root,[data-engine],[data-stage],[data-column])::before,#root::after{animation:none!important;transition:none!important}[data-stage]::before{transform:translateX(-34%) rotate(-9deg)}[data-column]::before{transform:translate(40%,5%) rotate(12deg)}}

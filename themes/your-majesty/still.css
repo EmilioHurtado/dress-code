@@ -1,0 +1,2 @@
+/* Your Majesty, holding still. Written by tools/port.mjs. */
+:is(#root,[data-engine],[data-stage],[data-column])::before,:is([data-engine],[data-stage],[data-column])::after{animation:none!important;transition:none!important}[data-stage]::before{transform:translateX(calc(50vw - 50%))}

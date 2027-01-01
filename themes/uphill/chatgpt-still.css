@@ -1,0 +1,2 @@
+/* Uphill, holding still. Written by tools/port.mjs. */
+#root::before,#root>div::before,main::before,main:has([data-turn-transcript]) [data-app-shell-main-pane]::before,main:has([data-turn-transcript]) [data-app-shell-main-pane]::after,#root::after,#root>div::after{animation:none!important;transition:none!important}

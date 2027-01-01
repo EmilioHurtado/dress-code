@@ -1,0 +1,77 @@
+/* The reading page, for ChatGPT. It does here what colors.css, page.css and picture.css do on Claude.
+   A theme's own rules are translated by port.js and come after this. */
+html.chatgpt-theme[class],html.chatgpt-theme[class] [data-theme]{
+--codex-base-surface:var(--dc-page)!important;--app-color-background-surface:var(--dc-page)!important;--app-color-background-surface-under:var(--dc-page)!important;--color-background-panel:var(--dc-page)!important;--color-token-main-surface-primary:var(--dc-page)!important;--color-token-bg-primary:var(--dc-page)!important;--color-token-side-bar-background:var(--dc-deep)!important;
+--color-token-bg-secondary:var(--dc-panel)!important;--color-token-bg-tertiary:color-mix(in srgb,var(--dc-panel) 88%,var(--dc-a))!important;--app-color-background-elevated-primary:var(--dc-panel)!important;--app-color-background-elevated-primary-opaque:var(--dc-panel)!important;--app-color-background-elevated-secondary:color-mix(in srgb,var(--dc-panel) 90%,var(--dc-a))!important;--app-color-background-elevated-secondary-opaque:color-mix(in srgb,var(--dc-panel) 90%,var(--dc-a))!important;--app-color-background-card:var(--dc-panel)!important;--app-color-background-control:var(--dc-panel)!important;--color-token-dropdown-background:var(--dc-panel)!important;--app-color-background-application-menu:var(--dc-panel)!important;--color-token-interactive-bg-secondary-selected:color-mix(in srgb,var(--dc-a) 14%,transparent)!important;
+--color-token-foreground:var(--dc-a)!important;--color-token-text-primary:var(--dc-a)!important;--color-token-text-secondary:var(--dc-mute)!important;--color-token-text-tertiary:var(--dc-mute)!important;--color-token-description-foreground:var(--dc-mute)!important;--color-token-dropdown-foreground:var(--dc-a)!important;--app-color-text-foreground:var(--dc-a)!important;--app-color-text-foreground-secondary:var(--dc-mute)!important;--app-color-text-foreground-tertiary:var(--dc-mute)!important;--app-color-text-secondary:var(--dc-mute)!important;--app-color-text-button-secondary:var(--dc-a)!important;--app-color-text-button-tertiary:var(--dc-mute)!important;--app-color-foreground-application-menu:var(--dc-a)!important;--app-color-text-accent:var(--dc-head)!important;
+--app-color-border:var(--dc-line)!important;--color-token-border:var(--dc-line)!important;--color-token-border-default:var(--dc-line)!important;--color-token-border-heavy:color-mix(in srgb,var(--dc-line) 80%,var(--dc-a))!important;--color-token-border-light:color-mix(in srgb,var(--dc-line) 50%,transparent)!important;--app-color-border-heavy:var(--dc-line)!important;--app-color-border-light:color-mix(in srgb,var(--dc-line) 50%,transparent)!important;
+--app-color-background-button-primary:var(--dc-a)!important;--app-color-background-button-primary-hover:var(--dc-q)!important;--app-color-background-button-primary-active:var(--dc-q)!important;--app-color-text-button-primary:var(--dc-deep)!important;--app-color-background-button-secondary:color-mix(in srgb,var(--dc-a) 10%,transparent)!important;--app-color-background-button-secondary-hover:color-mix(in srgb,var(--dc-a) 16%,transparent)!important;--app-color-background-button-tertiary-hover:color-mix(in srgb,var(--dc-a) 9%,transparent)!important;--color-token-list-hover-background:color-mix(in srgb,var(--dc-a) 8%,transparent)!important;--color-background-user-message:transparent!important;--color-text-user-message:var(--dc-q)!important}
+html.chatgpt-theme[class] body{color:var(--dc-a)!important}
+html.chatgpt-theme body{background:var(--dc-page)!important}
+html.chatgpt-theme[class] ::selection{background:color-mix(in srgb,var(--dc-mark) 45%,var(--dc-page));color:var(--dc-q)}
+
+/* nothing flat between the picture and you */
+html.chatgpt-theme[class]{background:none!important}
+html.chatgpt-theme[class] :is(#root,#root>div,#root>div>div,main,main>div,main>header,[data-app-shell-main-pane],[data-app-shell-pane-frame],[data-thread-composer-backdrop],[data-composer-body],[data-composer-trailing-controls],[data-app-shell-fade]){background:none!important}
+html.chatgpt-theme[class] main{isolation:auto!important;z-index:auto!important}
+html.chatgpt-theme[class] #root>div:not([data-app-shell-sidebar-open=true]) :is(aside.app-shell-left-panel,aside.app-shell-left-panel nav){background:none!important;border-color:transparent!important;box-shadow:none!important}
+html.chatgpt-theme[class] aside.app-shell-left-panel{border-color:transparent!important}
+[data-thread-composer-backdrop]::before,[data-thread-composer-backdrop]::after{background:none!important}
+
+/* your question is the headline */
+[data-user-message-bubble]{background:none!important;border:0!important;outline:0!important;box-shadow:none!important;padding:0!important;border-radius:0!important;max-width:100%!important;width:100%!important}
+[data-virtualized-turn] :has(>[data-user-message-bubble]){align-items:flex-start!important;width:100%}
+[data-user-message-bubble],[data-user-message-bubble] div{font:600 21px/1.45 var(--dc-show)!important;letter-spacing:-.006em;color:var(--dc-q)!important;text-wrap:pretty}
+/* the answer is the page under it */
+[data-response-body]{font-family:var(--dc-read)!important;font-size:19px;line-height:1.62;color:var(--dc-a)}
+[data-response-body] :is(td,th):not(pre *){font-family:var(--dc-read)!important}
+[data-response-body] :is(p,li,blockquote):not(pre *){font-family:var(--dc-read)!important;font-size:19px!important;line-height:1.62!important;color:inherit;letter-spacing:inherit!important;text-wrap:pretty}
+[data-response-body] :is(strong,b):not(pre *){color:var(--dc-q);font-weight:700;font-family:var(--dc-read)!important}
+[data-response-body] :is(h1,h2,h3,h4){font-family:var(--dc-show)!important;color:var(--dc-q)!important;font-weight:700!important;font-size:22px!important;line-height:1.3!important;letter-spacing:-.005em!important}
+[data-response-body] h1{font-size:26px!important}
+[data-response-body] li::marker{color:var(--dc-mute)}
+[data-response-body] a{color:inherit!important;text-decoration:underline;text-decoration-color:var(--dc-mute)!important;text-underline-offset:3px}
+
+[data-user-message-bubble]>svg{display:none!important}
+/* code keeps ChatGPT's own colors, so its background follows ChatGPT's mode and not the theme */
+html.chatgpt-theme[data-theme=dark]{--dc-code:color-mix(in srgb,var(--dc-code-tint,#14161a) 30%,#17181a)}html.chatgpt-theme[data-theme=light]{--dc-code:color-mix(in srgb,var(--dc-code-tint,#fff) 14%,#fbf8f1);--dc-code-ink:#2a2622}
+[data-code-block]{background:var(--dc-code)!important;border-color:transparent!important;border-radius:6px!important;color:var(--dc-code-ink,#ece4d4)}
+
+/* the line you write on */
+[data-composer-surface-variant]{position:relative!important;background:none!important;border:0!important;outline:0!important;box-shadow:none!important;border-radius:0!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+[data-composer-surface-variant]::before{display:none!important}
+[data-composer-surface-variant]::after{content:""!important;position:absolute!important;inset:auto 14px 0!important;height:2px!important;pointer-events:none;border:0!important;background:linear-gradient(90deg,var(--dc-mark),var(--dc-head)) 0 0/0 100% no-repeat var(--dc-line);transition:background-size .7s cubic-bezier(.2,.7,.2,1)}
+[data-composer-surface-variant]:focus-within::after{background-size:12% 100%}
+[data-chatgpt-composer] .ProseMirror,[data-chatgpt-composer] .ProseMirror p{font:400 18px/1.5 var(--dc-read)!important;color:var(--dc-q);caret-color:var(--dc-head)}
+[data-chatgpt-composer] .ProseMirror [data-placeholder]::before{font-style:italic;color:var(--dc-mute)!important}
+[data-composer-body]{box-shadow:none!important;border:0!important}
+/* when ChatGPT puts its buttons on a row of their own, that row comes after the line */
+@supports (top:anchor(bottom)){[data-composer-surface-variant]{anchor-scope:--dc-words}[data-composer-surface-variant] .ProseMirror{anchor-name:--dc-words}[data-composer-surface-variant]::after{bottom:auto!important;top:min(calc(100% - 2px),calc(anchor(--dc-words bottom,calc(100% - 9px)) + 9px))!important}}
+button[data-composer-primary-action]:not(:disabled){background:none!important;color:var(--dc-head)!important;box-shadow:none!important}
+button[data-composer-primary-action]:not(:disabled):hover{background:color-mix(in srgb,var(--dc-a) 10%,transparent)!important}
+/* words go out before they reach it */
+[data-thread-scroll-footer]{isolation:isolate;width:auto!important;margin-inline:9px}
+[data-thread-scroll-footer]::after{content:"";display:block;position:absolute!important;inset:-26px 0 0;z-index:-1;height:auto!important;pointer-events:none;background:linear-gradient(transparent,var(--dc-page) 30px)}
+[data-app-action-timeline-scroll]{scrollbar-width:thin;scrollbar-color:#80766666 transparent;-webkit-mask-image:linear-gradient(transparent 34px,#000 76px);mask-image:linear-gradient(transparent 34px,#000 76px)}
+[data-anchor-first-row] :is(h1,h2){font-family:var(--dc-show)!important;font-size:clamp(32px,3.6vw,52px)!important;line-height:1.1!important;letter-spacing:-.025em;color:var(--dc-q)!important}
+
+/* home: the greeting starts where the line starts */
+[data-streamed-home-composer] form{width:100%!important;max-width:656px;margin-inline:auto!important}
+[data-anchor-first-row] :has(>*>:is(h1,h2)){width:min(100%,656px)!important;max-width:none!important;margin-inline:auto!important;padding-inline:0!important}
+[data-anchor-first-row] :has(>:is(h1,h2)){width:100%!important;max-width:none!important;padding-inline:0!important;text-align:start!important}
+[data-anchor-first-row] :is(h1,h2),[data-anchor-first-row] :is(h1,h2) *{text-align:start!important}
+/* the pictures need the room its suggestions take */
+[data-home-below-composer] section{display:none}
+
+/* the art gives way to words. See picture.css, it is the same idea */
+@property --dc-room{syntax:"<number>";inherits:false;initial-value:1}
+html{timeline-scope:--dc-talk}
+:nth-last-child(1 of [data-virtualized-turn]) [data-user-message-bubble]{view-timeline:--dc-talk block}
+@keyframes dc-room{0%,58%{--dc-room:0}72%,100%{--dc-room:1}}
+@supports (animation-timeline:--dc-talk){html:has([data-talvt-turn-state=in_progress]) :is(body,#root,#root>div,main)::before,html:has([data-talvt-turn-state=in_progress]) :is(body,#root,#root>div,main)::after{--dc-room:0}}
+html:has([data-talvt-turn-state=in_progress]):not(:has([data-talvt-turn-state=in_progress] [data-response-body])) [data-virtualized-turn]{text-shadow:0 0 2px var(--dc-page),0 0 5px var(--dc-page),0 0 10px var(--dc-page),0 0 18px var(--dc-page)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important}}
+/* the small ones in the margins stand in front of that fade */
+[data-app-shell-main-pane]::before,[data-app-shell-main-pane]::after,[data-app-shell-focus-area]::before{z-index:21}
+/* the chat stops where it ends, and the writing line stays where it is */
+html,body,[data-app-action-timeline-scroll]{overscroll-behavior-y:none!important}

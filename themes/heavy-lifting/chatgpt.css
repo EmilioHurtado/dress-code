@@ -1,0 +1,49 @@
+/* Heavy Lifting, for ChatGPT. Written by tools/port.mjs from the theme's own rules. Change those, not this. */
+html.chatgpt-theme{color-scheme:light;
+  --dc-page:#f1e6d3;--dc-panel:#e8dbc4;--dc-deep:#ddcdb1;--dc-q:#1b1512;--dc-a:#2f2823;--dc-mute:#6d5f52;--dc-head:#94351f;--dc-mark:#7a2b1a;--dc-sheet:#e8dbc4;--dc-line:#bba98d;
+  --dc-read:Charter,"Bitstream Charter",Georgia,Cambria,serif;--dc-show:"Bodoni 72 Oldstyle","Bodoni 72","Bodoni MT",Didot,"Hoefler Text",Georgia,serif}
+[data-user-message-bubble]{font-size:22.5px!important}
+html{--dc-v:.0477vh;--dc-p:.0585vh;--dc-base:23vh;--dc-seen:0;--dc-go:paused;--dc-x:0vw;--dc-off:0vw;--dc-drop:4vh}
+html:has([data-streamed-home-composer]){--dc-seen:1;--dc-base:25.5vh;--dc-drop:0vh}
+html:has([data-talvt-turn-state=in_progress]):not(:has([data-talvt-turn-state=in_progress] [data-response-body])){--dc-seen:1;--dc-drop:0vh;--dc-go:running;--dc-x:-30vw;--dc-off:26vw}
+html.chatgpt-theme body{background:var(--dc-hl-paper) 0 0/790px auto,var(--dc-sheet-tint,#fff)!important;background-blend-mode:multiply!important}
+#root::after,#root>div::before,#root>div::after,main::before{content:"";position:fixed;pointer-events:none;background-repeat:no-repeat;opacity:calc(var(--dc-seen)*var(--dc-room));transition:opacity .9s,translate 4.5s cubic-bezier(.45,0,.4,1),bottom 1.6s cubic-bezier(.4,0,.2,1)}
+#root::after{z-index:-8;left:0;right:0;bottom:calc(var(--dc-base) + 130*var(--dc-v) - var(--dc-drop));height:calc(834*var(--dc-v));background:var(--dc-hl-sky) 0 0/calc(1500*var(--dc-v)) 100% repeat-x;filter:var(--dc-lamp-sky,none)}
+#root>div::before{z-index:-7;left:0;width:calc(100vw + 900*var(--dc-v));height:calc(166*var(--dc-v));bottom:calc(var(--dc-base) - var(--dc-drop));background:var(--dc-hl-ground) 0 0/calc(900*var(--dc-v)) 100% repeat-x;animation:dc-road 9.4s linear infinite var(--dc-go),dc-room 1s linear both;animation-timeline:auto,--dc-talk;filter:var(--dc-lamp-sky,none)}
+@keyframes dc-road{to{transform:translate3d(calc(-900*var(--dc-v)),0,0)}}
+#root>div::after{z-index:-6;right:0;width:calc(275*var(--dc-p));height:calc(720*var(--dc-p));bottom:calc(var(--dc-base) + 62*var(--dc-p) - var(--dc-drop));background:var(--dc-hl-other) 0 0/100% 100%;translate:var(--dc-off) 0;transition-timing-function:ease,ease-in,ease;filter:var(--dc-lamp-far,none)}
+main::before{--dc-f:calc(525*var(--dc-p));z-index:-5;right:calc(65*var(--dc-p));width:var(--dc-f);height:calc(930*var(--dc-p));bottom:calc(var(--dc-base) - 2*var(--dc-p) - var(--dc-drop));background:var(--dc-hl-stand) 0 0/1200% 100%;translate:var(--dc-x) 0;animation:dc-tremble 2.6s steps(12) infinite;filter:var(--dc-lamp,none)}
+html:has([data-talvt-turn-state=in_progress]) main::before{background:var(--dc-hl-walk) 0 0/1600% 100%;animation:dc-trudge 1.42s steps(16) infinite,dc-room 1s linear both;animation-timeline:auto,--dc-talk}
+html:has([data-talvt-turn-state=in_progress]) #root::after,html:has([data-talvt-turn-state=in_progress]) #root>div::after{animation:dc-room 1s linear both;animation-timeline:--dc-talk}
+@keyframes dc-tremble{to{background-position:calc(var(--dc-f)*-12) 0}}
+@keyframes dc-trudge{to{background-position:calc(var(--dc-f)*-16) 0}}
+html:not(:has([data-chatgpt-composer])) #root>div::before,html:not(:has([data-chatgpt-composer])) main::before,html:not(:has([data-chatgpt-composer])) #root::after,html:not(:has([data-chatgpt-composer])) #root>div::after{display:none}
+@media (min-width:640px){main:has([data-streamed-home-composer]) [data-anchor-first-row] :has(>*>:is(h1,h2)){translate:0 -13.5vh}
+}
+@media (min-width:640px){[data-streamed-home-composer]{translate:0 36vh}
+}
+[data-anchor-first-row] :is(h1,h2){font-weight:400!important;letter-spacing:-.015em!important}
+[data-streamed-home-composer] [data-composer-surface-variant]{background:none!important}
+[data-thread-scroll-footer]::after{top:-26px!important;background:var(--dc-hl-paper) 0 0/790px auto,var(--dc-sheet-tint,#fff)!important;background-blend-mode:multiply!important;mask-image:linear-gradient(transparent,#000 30px)}
+[data-thread-scroll-footer][data-thread-scroll-footer] [data-composer-surface-variant]{background:none!important;box-shadow:none!important}
+main:has([data-turn-transcript]) [data-app-shell-main-pane]::before{content:"";visibility:visible;pointer-events:none;position:absolute;background-repeat:no-repeat}
+main:has([data-turn-transcript]) [data-app-shell-main-pane]::before{--dc-f:104px;left:34px;bottom:30px;width:var(--dc-f);height:184px;background:var(--dc-hl-stand) 0 0/1200% 100%;animation:dc-walkin 2.6s cubic-bezier(.3,.5,.4,1) both,dc-tremble 2.6s 2.6s steps(12) 3;filter:var(--dc-lamp-rest,none)}
+html:has([data-talvt-turn-state=in_progress]) main:has([data-turn-transcript]) [data-app-shell-main-pane]::before{background:var(--dc-hl-walk) 0 0/1600% 100%;animation:dc-walkin 2.6s cubic-bezier(.3,.5,.4,1) both,dc-trudge 1.42s steps(16) infinite}
+@keyframes dc-walkin{from{translate:-190px 0}to{translate:0 0}}
+html:has([data-talvt-turn-state=in_progress]):not(:has([data-talvt-turn-state=in_progress] [data-response-body])) main:has([data-turn-transcript]) [data-app-shell-main-pane]::before{opacity:0;animation:none}
+@media (max-width:1150px){main:has([data-turn-transcript]) [data-app-shell-main-pane]::before{display:none}
+}
+[data-app-shell-sidebar-open=true] aside.app-shell-left-panel{background:color-mix(in srgb,var(--dc-panel) 96%,transparent)!important}
+[data-app-action-timeline-scroll]{scrollbar-color:#8a786066 transparent}
+@media (max-height:620px){html{--dc-v:.04vh;--dc-p:.049vh}
+html:has([data-streamed-home-composer]){--dc-base:32vh}
+html:has([data-talvt-turn-state=in_progress]):not(:has([data-talvt-turn-state=in_progress] [data-response-body])){--dc-base:30vh}
+}
+@media (max-height:620px) and (min-width:640px){[data-streamed-home-composer]{translate:0 30vh}
+}
+@media (max-width:639px){html{--dc-v:.034vh;--dc-p:.0425vh}
+html:has([data-streamed-home-composer]){--dc-base:23vh}
+html:has([data-talvt-turn-state=in_progress]):not(:has([data-talvt-turn-state=in_progress] [data-response-body])){--dc-base:26vh;--dc-x:-20vw}
+}
+@media (prefers-reduced-motion:reduce){#root>div::before,main::before,main:has([data-turn-transcript]) [data-app-shell-main-pane]::before,#root::after,#root>div::after{animation:none!important;transition:none!important}
+}

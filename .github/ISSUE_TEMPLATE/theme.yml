@@ -1,0 +1,31 @@
+name: Share a theme
+description: Put your theme in the gallery, where everyone with Dress Code can wear it.
+title: "Theme: "
+labels: [theme]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        No theme yet? [Make one](https://emiliohurtado.github.io/dress-code/make.html) and press **Share it**. That saves the file you need here.
+  - type: upload
+    id: file
+    attributes:
+      label: Your theme file
+      description: It ends in .json and it is in your downloads.
+    validations:
+      required: true
+      accept: ".json"
+  - type: textarea
+    id: words
+    attributes:
+      label: Anything you want to say about it?
+      description: Where the picture is from, what it means to you, how you made it. You can skip this.
+  - type: checkboxes
+    id: yes
+    attributes:
+      label: Two things
+      options:
+        - label: I made the picture, or it is out of copyright, or the person who made it said yes.
+          required: true
+        - label: People can wear, change and share my theme as long as my name stays on it. ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/))
+          required: true

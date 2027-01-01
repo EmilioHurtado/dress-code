@@ -1,0 +1,2 @@
+/* Night Road, holding still. Written by tools/port.mjs. */
+html{--dc-go:paused!important}:is(#root,[data-engine],[data-stage],[data-column],[data-chat-covered-edge],[data-chat-content-end-edge])::before,:is(#root,[data-stage],[data-column],#dock,[data-chat-content-end-edge])::after{animation:none!important;transition:none!important}

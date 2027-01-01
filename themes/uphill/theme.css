@@ -1,0 +1,72 @@
+/* Uphill. You ask, and Sisyphus puts his shoulder to the stone. When your answer arrives he has reached the top, and the stone rolls back down.
+   Then you ask again. Every mark is Gustave Dore's, 1861. Styling and pictures only. */
+html[data-mode]{color-scheme:dark;
+  --dc-page:#232527;--dc-panel:#2e3133;--dc-deep:#191a1c;--dc-q:#ece7da;--dc-a:#d0cdc2;--dc-mute:#969791;--dc-head:#a9bda6;--dc-mark:#728a74;--dc-sheet:#2e3133;--dc-line:#4a4e4e;--dc-code-tint:#191a1c;
+  --dc-read:Charter,"Bitstream Charter",Georgia,Cambria,serif;--dc-show:"Big Caslon","Libre Caslon Text",Baskerville,"Hoefler Text",Georgia,serif}
+main span[style*="background-image"][style*="claude-ai/v2/assets"]{filter:hue-rotate(70deg) saturate(.35) brightness(1.15)}
+.cds-message-bubble{font-size:21.5px!important}
+
+/* ---- the engraving. 1s is one of its dots. He stands at --dc-x --dc-y, on a slope of 20 degrees ---- */
+html{--dc-s:.108vh;--dc-x:calc(100vw - 650*var(--dc-s));--dc-y:27vh;--dc-seen:0;--dc-go:paused;--dc-late:.95s;--dc-heave:2.1s}
+/* home: the foot of the hill */
+html:has(main[data-layout=home]:not([data-holds-transcript])){--dc-x:calc(100vw - 380*var(--dc-s));--dc-y:11.5vh;--dc-seen:1;--dc-late:0s}
+/* thinking: up */
+html:has(main[data-holds-transcript] #dock[data-busy=true]):not(:has(article[data-perf-row-streaming=true] .standard-markdown)){--dc-seen:1;--dc-go:running;--dc-late:0s}
+
+html[data-mode] body{background:#232527!important}
+#root::before,#root::after,[data-engine=hub]::before,[data-stage]::before,[data-stage]::after,[data-column]::before{content:"";position:fixed;pointer-events:none;background-repeat:no-repeat;opacity:calc(var(--dc-seen)*var(--dc-room));
+  transition:opacity .8s var(--dc-late),left 3.4s cubic-bezier(.5,0,.2,1),bottom 3.4s cubic-bezier(.5,0,.2,1)}
+/* a sky ruled by hand, line by line */
+#root::before{z-index:-9;inset:0;background:var(--dc-up-sky) 0 0/calc(440*var(--dc-s)) auto repeat;filter:brightness(.42);opacity:calc(var(--dc-seen)*.62);mask-image:linear-gradient(200deg,#000 20%,transparent 78%)}
+/* the hill. There is still some money lying about */
+#root::after{z-index:-8;left:calc(var(--dc-x) - 110vw);bottom:calc(var(--dc-y) - 282*var(--dc-s));width:calc(210vw + 924*var(--dc-s));height:calc(294*var(--dc-s));transform-origin:110vw calc(12*var(--dc-s));rotate:-20deg;background:var(--dc-up-hill) 0 0/calc(924*var(--dc-s)) 100% repeat-x;filter:brightness(.44)}
+/* the page closes over the foot of the hill, right to the edge of the window */
+html:has(main[data-holds-transcript]) [data-column]::after{content:"";position:fixed;pointer-events:none;z-index:-3;right:0;bottom:0;width:30px;height:150px;background:linear-gradient(transparent,var(--dc-page) 46px);mask-image:linear-gradient(90deg,transparent,#000 60%)}
+/* under the hill is only more hill */
+[data-engine=hub]::before{z-index:-9;left:calc(var(--dc-x) - 110vw);bottom:calc(var(--dc-y) - 282*var(--dc-s) - 120vh);width:210vw;height:calc(120vh + 170*var(--dc-s));transform-origin:110vw calc(-112*var(--dc-s));rotate:-20deg;background:var(--dc-page)}
+/* the stone turns, its shadow does not */
+[data-stage]::before,[data-stage]::after{z-index:-6;left:calc(var(--dc-x) + 228*var(--dc-s));bottom:calc(var(--dc-y) + 123*var(--dc-s));width:calc(321*var(--dc-s));height:calc(321*var(--dc-s));background:var(--dc-up-stone) 0 0/100% 100%;filter:brightness(.66)}
+[data-stage]::after{z-index:-5;background-image:var(--dc-up-shade);filter:brightness(.8)}
+/* and him */
+[data-column]::before{--dc-f:calc(340*var(--dc-s));z-index:-4;left:calc(var(--dc-x) - 52*var(--dc-s));bottom:calc(var(--dc-y) - 60*var(--dc-s));width:var(--dc-f);height:calc(460*var(--dc-s));transform-origin:calc(52*var(--dc-s)) calc(400*var(--dc-s));rotate:4.1deg;background:var(--dc-up-rest) 0 0/1200% 100%;filter:brightness(.76);animation:dc-breathe 4.4s steps(12) infinite}
+@keyframes dc-breathe{to{background-position:calc(var(--dc-f)*-12) 0}}@keyframes dc-push{to{background-position:calc(var(--dc-f)*-24) 0}}
+
+/* one heave, then another. The hill, the stone and his feet all keep the same time */
+html:has(main[data-holds-transcript]) #root::after{animation:dc-climb calc(var(--dc-heave)*22) cubic-bezier(.45,.05,.55,.95) infinite var(--dc-go),dc-room 1s linear both;animation-timeline:auto,--dc-talk}
+html:has(main[data-holds-transcript]) [data-stage]::before{animation:dc-turn calc(var(--dc-heave)*20) cubic-bezier(.45,.05,.55,.95) infinite var(--dc-go),dc-room 1s linear both;animation-timeline:auto,--dc-talk}
+html:has(main[data-holds-transcript]) [data-stage]::after{animation:dc-room 1s linear both;animation-timeline:--dc-talk}
+html:has(main[data-holds-transcript]) [data-column]::before{background:var(--dc-up-go) 0 0/2400% 100%;animation:dc-push var(--dc-heave) steps(24) infinite var(--dc-go),dc-room 1s linear both;animation-timeline:auto,--dc-talk}
+@keyframes dc-climb{0%{transform:translateX(calc(0*var(--dc-s)))}4.545%{transform:translateX(calc(-42*var(--dc-s)))}9.091%{transform:translateX(calc(-84*var(--dc-s)))}13.64%{transform:translateX(calc(-126*var(--dc-s)))}18.18%{transform:translateX(calc(-168*var(--dc-s)))}22.73%{transform:translateX(calc(-210*var(--dc-s)))}27.27%{transform:translateX(calc(-252*var(--dc-s)))}31.82%{transform:translateX(calc(-294*var(--dc-s)))}36.36%{transform:translateX(calc(-336*var(--dc-s)))}40.91%{transform:translateX(calc(-378*var(--dc-s)))}45.45%{transform:translateX(calc(-420*var(--dc-s)))}50%{transform:translateX(calc(-462*var(--dc-s)))}54.55%{transform:translateX(calc(-504*var(--dc-s)))}59.09%{transform:translateX(calc(-546*var(--dc-s)))}63.64%{transform:translateX(calc(-588*var(--dc-s)))}68.18%{transform:translateX(calc(-630*var(--dc-s)))}72.73%{transform:translateX(calc(-672*var(--dc-s)))}77.27%{transform:translateX(calc(-714*var(--dc-s)))}81.82%{transform:translateX(calc(-756*var(--dc-s)))}86.36%{transform:translateX(calc(-798*var(--dc-s)))}90.91%{transform:translateX(calc(-840*var(--dc-s)))}95.45%{transform:translateX(calc(-882*var(--dc-s)))}100%{transform:translateX(calc(-924*var(--dc-s)))}}
+@keyframes dc-turn{0%{transform:rotate(0deg)}5%{transform:rotate(18deg)}10%{transform:rotate(36deg)}15%{transform:rotate(54deg)}20%{transform:rotate(72deg)}25%{transform:rotate(90deg)}30%{transform:rotate(108deg)}35%{transform:rotate(126deg)}40%{transform:rotate(144deg)}45%{transform:rotate(162deg)}50%{transform:rotate(180deg)}55%{transform:rotate(198deg)}60%{transform:rotate(216deg)}65%{transform:rotate(234deg)}70%{transform:rotate(252deg)}75%{transform:rotate(270deg)}80%{transform:rotate(288deg)}85%{transform:rotate(306deg)}90%{transform:rotate(324deg)}95%{transform:rotate(342deg)}100%{transform:rotate(360deg)}}
+
+/* your answer is here. There it goes */
+html:has(article[data-perf-row-streaming=true] .standard-markdown) [data-stage]::before,html:has(main[data-holds-transcript]):not(:has(#dock[data-busy=true])) [data-stage]::before{translate:-118vh 43vh;rotate:-760deg;transition:translate 1.2s cubic-bezier(.6,0,.9,.55),rotate 1.2s cubic-bezier(.6,0,.9,.55),opacity .1s 1.15s}
+html:has(article[data-perf-row-streaming=true] .standard-markdown) [data-stage]::after,html:has(main[data-holds-transcript]):not(:has(#dock[data-busy=true])) [data-stage]::after{translate:-118vh 43vh;transition:translate 1.2s cubic-bezier(.6,0,.9,.55),opacity .1s 1.15s}
+html:not(:has(main[data-layout=home])) :is(#root,[data-stage],[data-column],[data-engine=hub])::before,html:not(:has(main[data-layout=home])) :is(#root,[data-stage])::after{display:none}
+
+/* ---- home ---- */
+@media (min-width:640px){main[data-layout=home]:not([data-holds-transcript]) [data-greets]{translate:0 -9vh}}
+@media (min-width:640px){main[data-layout=home]:not([data-holds-transcript]) form:has(>fieldset[data-form=new]){translate:0 23vh}}
+[data-greeting-line]{font-weight:400!important;letter-spacing:-.012em!important}
+main[data-layout=home]:not([data-holds-transcript]) [data-greeting-line]{max-width:min(520px,44vw)}
+fieldset[data-form=new] [data-cds-part=composer-card]{background:none!important}
+#dock::before,main[data-layout=home]:not([data-holds-transcript]) #dock::after{background:none!important}
+
+/* ---- a chat: he looks at the stone. The stone does not look back ---- */
+main[data-holds-transcript] #dock::after{top:-40px!important;background:linear-gradient(transparent,var(--dc-page) 46px)!important}
+main[data-holds-transcript] #dock#dock [data-cds-part=composer-card]{background:none!important;box-shadow:none!important}
+[data-chat-covered-edge]::before,[data-chat-content-end-edge]::before{content:"";visibility:visible;pointer-events:none;position:absolute;background-repeat:no-repeat}
+[data-chat-covered-edge]::before{left:30px;bottom:34px;width:128px;height:128px;background:var(--dc-up-shade) 0 0/100% 100%,var(--dc-up-stone) 0 0/100% 100%;filter:brightness(.6);animation:dc-back 2.1s 1.25s cubic-bezier(.15,.6,.3,1) both}
+@keyframes dc-back{from{translate:190px -74px;rotate:330deg;opacity:0}22%{opacity:1}to{translate:0 0;rotate:0deg}}
+[data-chat-content-end-edge]::before{right:14px;bottom:30px;width:138px;height:150px;background:var(--dc-up-thinker) 0 0/100% 100%;scale:-1 1;filter:brightness(.68);animation:dc-sit 1.6s 2.3s both}
+@keyframes dc-sit{from{opacity:0}}
+html:has(#dock[data-busy=true]):not(:has(article[data-perf-row-streaming=true] .standard-markdown)) :is([data-chat-covered-edge],[data-chat-content-end-edge])::before{opacity:0;animation:none}
+@media (max-width:1150px){:is([data-chat-covered-edge],[data-chat-content-end-edge])::before{display:none}}
+:root:has([data-pane-split]) :is([data-chat-covered-edge],[data-chat-content-end-edge])::before{display:none}
+
+nav[aria-label=Sidebar]:not([data-closed],[data-cut-down],[data-cut-down] *){background:#1c1e20f4!important}
+@media (max-height:620px){html{--dc-s:.092vh}html:has(main[data-layout=home]:not([data-holds-transcript])){--dc-y:18vh}}
+@media (max-height:620px) and (min-width:640px){main[data-layout=home]:not([data-holds-transcript]) form:has(>fieldset[data-form=new]){translate:0 22vh}}
+/* a phone: a smaller hill, and the line to write on stays clear of it */
+@media (max-width:639px){html{--dc-s:.062vh;--dc-x:calc(100vw - 600*var(--dc-s))}html:has(main[data-layout=home]:not([data-holds-transcript])){--dc-x:calc(100vw - 470*var(--dc-s));--dc-y:27vh}html:has(main[data-holds-transcript] #dock[data-busy=true]):not(:has(article[data-perf-row-streaming=true] .standard-markdown)){--dc-y:31vh}}
+@media (prefers-reduced-motion:reduce){:is(#root,[data-stage],[data-column],[data-chat-covered-edge],[data-chat-content-end-edge])::before,:is(#root,[data-stage])::after{animation:none!important;transition:none!important}}

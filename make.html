@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Make a theme for Claude</title>
+<meta name="description" content="Pick a picture and Claude wears it. Free, no code, nothing is uploaded.">
+<link rel="icon" href="icons/48.png">
+<link rel="stylesheet" href="site/style.css">
+<link rel="stylesheet" href="site/make.css">
+<body class="bench">
+<form id="tools" autocomplete="off">
+  <header><a class="mark" href="index.html"><img src="icons/128.png" alt="" width="28" height="28">Dress Code</a><a id="gallery" href="gallery.html">Gallery</a></header>
+
+  <section><h1>Make a theme</h1>
+    <p class="lead">Pick a picture and you have one. Everything further down is there if you want it.</p>
+    <fieldset id="shelf"><legend>Pictures you can use</legend></fieldset>
+    <p class="tools"><label class="button">Use my own picture<input type="file" id="own" accept="image/*"></label><label class="button quiet">Open a theme file<input type="file" id="open" accept=".json,application/json"></label></p>
+    <p class="note">These are all out of copyright. Your own picture stays on your computer.</p></section>
+
+  <section><h2>Where does it go?</h2>
+    <fieldset class="words" id="place"><legend>Where the picture goes</legend></fieldset>
+    <div class="focus" id="focus" role="slider" tabindex="0" aria-label="The part that matters most. Use the arrow keys to move it." aria-valuetext="middle"><img alt=""><i></i></div>
+    <p class="note" id="focusnote">Click the part that matters most.</p>
+    <label class="slide"><span>Size</span><input type="range" id="size" min=".2" max="1" step=".01"></label>
+    <label class="slide"><span>Strength</span><input type="range" id="strength" min=".1" max="1" step=".01"></label>
+    <label class="tick"><input type="checkbox" id="cut"><span>Take the paper away<small>For drawings and prints on plain paper.</small></span></label></section>
+
+  <section><h2>What does it do?</h2>
+    <fieldset class="words" id="life"><legend>How the picture moves</legend></fieldset>
+    <label class="tick"><input type="checkbox" id="quiet"><span>Step back when there are words to read</span></label>
+    <p class="tools"><label class="button quiet">Add a second picture for while Claude thinks<input type="file" id="busy" accept="image/*"></label><button type="button" class="quiet" id="nobusy" hidden>Take it off</button></p></section>
+
+  <section><h2>Colors and letters</h2>
+    <fieldset class="words" id="mode"><legend>Light or dark</legend><label><input type="radio" name="mode" value="dark"><span>Dark</span></label><label><input type="radio" name="mode" value="light"><span>Light</span></label></fieldset>
+    <div class="paints"><label><input type="color" id="page"><span>Page</span></label><label><input type="color" id="text"><span>Words</span></label><label><input type="color" id="quietc"><span>Small print</span></label><label><input type="color" id="accent"><span>Accent</span></label></div>
+    <p class="tools"><button type="button" class="quiet" id="again">Mix them from the picture again</button></p>
+    <fieldset class="faces" id="font"><legend>The typeface</legend></fieldset></section>
+
+  <section id="label"><h2>The label</h2>
+    <p class="note">You need this to share your theme. Skip it if the theme is just for you.</p>
+    <h3>Who made the picture?</h3>
+    <label class="tick"><input type="checkbox" id="ownart"><span>I did</span></label>
+    <label class="line">Artist<input id="s-artist" maxlength="90"></label><label class="line">Title<input id="s-title" maxlength="140"></label>
+    <div class="two"><label class="line">Year<input id="s-year" maxlength="30"></label><label class="line">Who keeps it<input id="s-keeper" maxlength="90" placeholder="A museum, a library, you"></label></div>
+    <label class="line">Link to the original<input id="s-link" type="url" placeholder="https://"></label>
+
+    <h3>Who should it help?</h3>
+    <p class="note">If you like, one link of your choice goes on the label.</p>
+    <label class="line">Name<input id="c-name" maxlength="90" placeholder="The museum, a cause, a friend’s shop"></label><label class="line">Link<input id="c-link" type="url" placeholder="https://"></label>
+    <h3>Your theme</h3>
+    <label class="line">Name of the theme<input id="name" maxlength="40"></label><label class="line">One line about it<input id="line" maxlength="140"></label>
+    <div class="two"><label class="line">Your name<input id="by" maxlength="60"></label><label class="line">Your link<input id="bylink" type="url" placeholder="https://"></label></div>
+    <label class="line">How did you make it?<textarea id="making" rows="4" maxlength="1200" placeholder="So the next person can learn from it"></textarea></label></section>
+
+  <footer><p id="said" role="status"></p>
+    <button type="button" id="wear" hidden>Put it on Claude</button><button type="button" id="see" class="quiet" hidden>See it in Claude</button><button type="button" id="save">Save the file</button><button type="button" id="share" class="second">Share it</button></footer>
+</form>
+<main id="stage"><iframe src="site/try.html?live" title="A stand-in chat wearing your theme"></iframe>
+  <fieldset class="show"><legend>What to look at</legend><label><input type="radio" name="show" value="home" checked><span>Home</span></label><label><input type="radio" name="show" value="thinking"><span>Thinking</span></label><label><input type="radio" name="show" value="reading"><span>Reading</span></label></fieldset></main>
+<dialog id="send" aria-labelledby="almost"><h2 id="almost">Almost there</h2>
+  <ol><li>Your theme is in your downloads. The file is called <b id="filename"></b></li>
+    <li>Open the form and drop that file in. You need a free GitHub account.</li>
+    <li>Press the green button. A robot checks the file and shows you how it looks. Then a person takes a look and puts it in the gallery.</li></ol>
+  <p class="tools"><a class="button" id="form" target="_blank" rel="noopener">Open the form</a><button type="button" class="quiet" id="back">Back to my theme</button></p>
+  <p class="note">No GitHub? Send the file to a friend. In Dress Code they click Browse the gallery, then Add a theme file.</p></dialog>
+<script type="module" src="site/make.js"></script>
+</html>

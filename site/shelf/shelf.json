@@ -1,0 +1,165 @@
+[
+ {
+  "id": "lilies",
+  "title": "Water Lilies",
+  "artist": "Claude Monet",
+  "year": "1906",
+  "keeper": "The Art Institute of Chicago",
+  "link": "https://www.artic.edu/artworks/16568",
+  "try": {
+   "place": "page",
+   "dark": true,
+   "y": 40
+  }
+ },
+ {
+  "id": "storm",
+  "title": "Breaking Storm, Coast of Maine",
+  "artist": "Winslow Homer",
+  "year": "1894",
+  "keeper": "The Art Institute of Chicago",
+  "link": "https://www.artic.edu/artworks/16779",
+  "try": {
+   "place": "bottom",
+   "dark": false,
+   "size": 0.7,
+   "y": 62
+  }
+ },
+ {
+  "id": "poppies",
+  "title": "Flowers: Poppies and Daisies",
+  "artist": "Odilon Redon",
+  "year": "about 1867",
+  "keeper": "The Art Institute of Chicago",
+  "link": "https://www.artic.edu/artworks/94240",
+  "try": {
+   "place": "right",
+   "dark": true,
+   "size": 0.8
+  }
+ },
+ {
+  "id": "mist",
+  "title": "Branch of the Seine near Giverny (Mist)",
+  "artist": "Claude Monet",
+  "year": "1897",
+  "keeper": "The Art Institute of Chicago",
+  "link": "https://www.artic.edu/artworks/16564",
+  "try": {
+   "place": "page",
+   "dark": false,
+   "y": 60
+  }
+ },
+ {
+  "id": "flycatcher",
+  "title": "Solitary Flycatcher, The Birds of America, plate 28",
+  "artist": "John James Audubon",
+  "year": "1827–38",
+  "keeper": "The Metropolitan Museum of Art",
+  "link": "https://www.metmuseum.org/art/collection/search/918305",
+  "try": {
+   "place": "right",
+   "dark": false,
+   "size": 0.62,
+   "cut": true,
+   "life": "sway"
+  }
+ },
+ {
+  "id": "pilatus",
+  "title": "View from Mount Pilatus",
+  "artist": "John Singer Sargent",
+  "year": "1870",
+  "keeper": "The Metropolitan Museum of Art",
+  "link": "https://www.metmuseum.org/art/collection/search/12042",
+  "try": {
+   "place": "bottom",
+   "dark": true,
+   "size": 0.8,
+   "y": 30
+  }
+ },
+ {
+  "id": "eye",
+  "title": "The Eye, Like a Strange Balloon, Moves Towards Infinity",
+  "artist": "Odilon Redon",
+  "year": "1882",
+  "keeper": "The Art Institute of Chicago",
+  "link": "https://www.artic.edu/artworks/79332",
+  "try": {
+   "place": "right",
+   "dark": false,
+   "size": 0.66,
+   "life": "breathe"
+  }
+ },
+ {
+  "id": "rapids",
+  "title": "The Rapids, Hudson River, Adirondacks",
+  "artist": "Winslow Homer",
+  "year": "1894",
+  "keeper": "The Art Institute of Chicago",
+  "link": "https://www.artic.edu/artworks/16823",
+  "try": {
+   "place": "bottom",
+   "dark": true,
+   "size": 0.8,
+   "y": 80
+  }
+ },
+ {
+  "id": "irises",
+  "title": "Irises",
+  "artist": "Vincent van Gogh",
+  "year": "1890",
+  "keeper": "The Metropolitan Museum of Art",
+  "link": "https://www.metmuseum.org/art/collection/search/436528",
+  "try": {
+   "place": "right",
+   "dark": false,
+   "size": 0.72
+  }
+ },
+ {
+  "id": "sail",
+  "title": "Flower Clouds",
+  "artist": "Odilon Redon",
+  "year": "about 1903",
+  "keeper": "The Art Institute of Chicago",
+  "link": "https://www.artic.edu/artworks/76395",
+  "try": {
+   "place": "left",
+   "dark": true,
+   "size": 0.8
+  }
+ },
+ {
+  "id": "ships",
+  "title": "Ships in a Breeze, Liber Studiorum, plate 10",
+  "artist": "J. M. W. Turner",
+  "year": "1808",
+  "keeper": "The Metropolitan Museum of Art",
+  "link": "https://www.metmuseum.org/art/collection/search/382915",
+  "try": {
+   "place": "bottom",
+   "dark": true,
+   "size": 0.8,
+   "y": 78
+  }
+ },
+ {
+  "id": "spruce",
+  "title": "North Woods Club, Adirondacks (The Interrupted Tete-a-Tete)",
+  "artist": "Winslow Homer",
+  "year": "1892",
+  "keeper": "The Art Institute of Chicago",
+  "link": "https://www.artic.edu/artworks/113100",
+  "try": {
+   "place": "page",
+   "dark": false,
+   "y": 30
+  }
+ }
+]

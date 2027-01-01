@@ -1,0 +1,21 @@
+/* The wall. Pictures hang on it, and each one has a label. The website and the extension's side panel share it. */
+.wall{--page:#4b2223;--ink:#fbf1df;--text:#ecdcc6;--soft:#cdaf9c;--mark:#e9b87d;--line:#7a4341;background:var(--page) url(plaster.webp) 0 0/620px;color:var(--text)}
+.wall h1{color:var(--ink);font-weight:400}
+.hang{position:relative;margin:0;min-width:0}
+.hang>button,.hang>a.face{display:block;width:100%;padding:0;border:0;background:none;cursor:pointer;font:inherit;color:inherit;text-decoration:none;box-shadow:0 1px 1px #1b080899,0 14px 26px -8px #1b0808cc,0 34px 60px -26px #1b0808e6;transition:transform .35s cubic-bezier(.2,.7,.3,1)}
+.hang>button:hover{transform:translateY(-3px)}
+.hang>button:focus-visible{outline:3px solid var(--ink);outline-offset:5px}
+.hang :is(img,.mini){display:block;width:100%;aspect-ratio:16/10;object-fit:cover}
+.hang.on>button{outline:3px solid var(--mark);outline-offset:5px}
+/* a museum label: small, white, and it tells you who */
+.label{width:min(100%,21em);margin-top:20px;padding:15px 17px 16px;background:#f5efe2;color:#3a302a;font-size:16.5px;line-height:1.38;box-shadow:0 1px 0 #fff inset,0 1px 2px #1b080888,0 6px 12px -6px #1b0808aa}
+.label :is(h2,h3){margin:0;font-size:24px;line-height:1.1;letter-spacing:-.008em;color:#1c1512;font-weight:400}
+.label p{margin:7px 0 0;text-wrap:pretty}.label .line{color:#1c1512}.label :is(.from,.by,.cause,details){color:#5b4e45;font-size:15px}
+.label a{color:inherit;text-decoration-color:#a8473a;text-decoration-thickness:1px;text-underline-offset:2px}.label a:hover{color:#8c2f23}
+.label details{margin-top:7px}.label summary{cursor:pointer;width:max-content}
+.label .acts{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:12px;font-size:15.5px}
+.label :is(.acts a,.acts button){font:inherit;color:#8c2f23;background:none;border:0;padding:0;cursor:pointer;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+.label :is(.acts a,.acts button):hover{color:#1c1512}
+.label :is(a,button,summary):focus-visible{outline:2px solid #8c2f23;outline-offset:3px;border-radius:1px}
+.mini{position:relative;overflow:hidden}.mini i{position:absolute}.mini b{position:absolute;left:20%;top:29%;font-weight:400;font-size:clamp(11px,5cqi,30px);line-height:1;white-space:nowrap;color:inherit}.mini u{position:absolute;left:20%;right:24%;top:50%;height:1px}.hang{container-type:inline-size}
+@media (prefers-reduced-motion:reduce){.hang>button{transition:none}}

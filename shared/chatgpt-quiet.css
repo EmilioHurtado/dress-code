@@ -1,0 +1,9 @@
+/* Quiet, for ChatGPT: at rest you see only words. Move to an edge and its tools appear, in their usual places. */
+@media (hover:hover){
+#root>div:not([data-app-shell-sidebar-open=true]) aside.app-shell-left-panel :is(button,a),
+main>header>*,
+[data-composer-leading-controls],[data-composer-trailing-controls]>*{transition:opacity .35s ease .25s}
+#root>div:not([data-app-shell-sidebar-open=true]) aside.app-shell-left-panel:not(:hover):not(:has(:focus-visible,[aria-expanded=true][aria-haspopup])) :is(button,a):not([aria-label$=sidebar]),
+main>header:not(:hover):not(:has(:focus-visible,[aria-expanded=true]))>*,
+[data-chatgpt-composer]:not(:hover):not(:has(button:focus-visible,[aria-expanded=true])) :is([data-composer-leading-controls],[data-composer-trailing-controls] button:not(:last-of-type)){opacity:0}
+}

@@ -1,0 +1,31 @@
+/* Rubric. For reading and thinking in daylight. Nothing moves.
+   In the Codex Gigas one scribe wrote the whole book in black and marked every beginning in red, so you could find your place. Same rule here:
+   red means "something starts here". Each question gets the Q he painted, headings and list numbers are red, and the rest is black on skin. */
+html[data-mode]{color-scheme:light;
+  --dc-page:#dcd7ca;--dc-panel:#d2ccbd;--dc-deep:#c8c1b0;--dc-q:#17120e;--dc-a:#2a231d;--dc-mute:#625849;--dc-head:#9a2719;--dc-mark:#9a2719;--dc-sheet:#d2ccbd;--dc-line:#a99f8b;
+  --dc-read:"Iowan Old Style","Palatino Linotype",Palatino,"URW Palladio L",Georgia,serif;--dc-show:"Iowan Old Style","Palatino Linotype",Palatino,"URW Palladio L",Georgia,serif}
+html[data-mode] body{background:var(--dc-rb-skin) 0 0/690px 162px var(--dc-page)!important}
+main span[style*="background-image"][style*="claude-ai/v2/assets"]{filter:sepia(1) hue-rotate(-28deg) saturate(2) brightness(.62)}
+
+/* the Q */
+.cds-message-bubble{position:relative;padding-inline-start:62px!important;padding-block:9px 0!important;min-height:52px;font-weight:600!important;font-size:21px!important}
+.cds-message-bubble::before{content:"";position:absolute;left:0;top:0;width:44px;height:51px;background:var(--dc-rb-q) 0 0/contain no-repeat;pointer-events:none}
+/* and one where the next question will start */
+fieldset[data-form=new]{position:relative}
+fieldset[data-form=new]::before{content:"";position:absolute;z-index:1;left:-74px;top:-6px;width:68px;height:78px;background:var(--dc-rb-q) 0 0/contain no-repeat;pointer-events:none}
+@media (max-width:920px){fieldset[data-form=new]::before{display:none}}
+[data-greeting-line]{font-weight:400!important;letter-spacing:-.02em!important}
+
+/* red where something starts */
+article .standard-markdown :is(h1,h2,h3,h4){color:var(--dc-head)!important;font-weight:600!important}
+article .standard-markdown li::marker{color:var(--dc-head)}
+article .standard-markdown{font-size:19.5px;line-height:1.6}
+article .standard-markdown a{text-decoration-color:var(--dc-head)!important}
+article .standard-markdown hr{border-color:var(--dc-line)!important}
+
+/* the page */
+#dock::before,main[data-layout=home]:not([data-holds-transcript]) #dock::after{background:none!important}
+main[data-holds-transcript] #dock::after{top:-26px!important;background:var(--dc-rb-skin) 0 0/690px 162px var(--dc-page)!important;-webkit-mask-image:linear-gradient(transparent,#000 30px);mask-image:linear-gradient(transparent,#000 30px)}
+main[data-holds-transcript] #dock#dock [data-cds-part=composer-card],fieldset[data-form=new] [data-cds-part=composer-card]{background:none!important;box-shadow:none!important}
+nav[aria-label=Sidebar]:not([data-closed],[data-cut-down],[data-cut-down] *){background:color-mix(in srgb,var(--dc-panel) 96%,transparent)!important}
+[data-autoscroll-container]{scrollbar-color:#8a7f6a66 transparent}

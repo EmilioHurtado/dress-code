@@ -1,0 +1,13 @@
+body.wall{--in:clamp(20px,5.4vw,96px)}
+.open{padding:clamp(30px,7vh,84px) var(--in) 0;display:grid;grid-template-columns:auto minmax(0,31em);justify-content:space-between;align-items:end;gap:14px clamp(28px,6vw,110px)}.open h1{white-space:nowrap}.open p{padding-bottom:.4em;text-wrap:pretty}
+.rack{padding-inline:var(--in)}.rack label{font-size:24px}
+#room{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(56px,9vh,104px) clamp(26px,3.6vw,64px);padding:clamp(28px,5vh,56px) var(--in) clamp(60px,12vh,140px);align-items:start}
+.hang{grid-column:span var(--w,6);margin-top:var(--drop,0)}
+/* the big ones have their label beside them, the way a museum does it */
+.yours{display:flex;align-items:end;justify-content:space-between;gap:28px 64px;flex-wrap:wrap;padding:clamp(48px,9vh,100px) var(--in);background:#f5efe2;color:#3a302a}.yours h2{color:#1c1512}.yours p{max-width:33em;margin-top:16px;text-wrap:pretty}
+.door{display:inline-block;color:#f5efe2;background:#8c2f23;padding:13px 24px 14px;font-size:23px;text-decoration:none;border-radius:2px}.door:hover{background:#1c1512;color:#fff}
+.wall footer{padding:26px var(--in) 34px;font-size:17px;color:var(--soft)}
+dialog{width:min(1320px,94vw);height:min(840px,88vh);max-width:none;max-height:none;padding:0;border:0;background:#1b0f0f;overflow:hidden;box-shadow:0 40px 120px #0009}dialog::backdrop{background:#2a1011e0}
+dialog iframe{width:100%;height:100%;border:0;display:block}
+dialog button{position:absolute;right:18px;top:14px;font:18px/1.2 Fell,Georgia,serif;color:#f5efe2;background:#2a1011d9;border:0;border-radius:2px;padding:9px 15px 10px;cursor:pointer}dialog button:hover{background:#8c2f23}dialog button:focus-visible{outline:2px solid #fff;outline-offset:2px}
+@media (max-width:900px){.open{display:block}.open p{padding-top:14px}#room{display:block}.hang{margin:0 0 56px}}

@@ -1,0 +1,58 @@
+/* Eight Arms. An octopus is on it. You ask, he dives, and all eight arms get to work. When your answer is here he sits still and lets you read.
+   Creatures by Ernst Haeckel, 1904. Water by James McNeill Whistler, 1893. Styling and pictures only. */
+html[data-mode]{color-scheme:dark;
+  --dc-page:#10202e;--dc-panel:#1a3043;--dc-deep:#0a1620;--dc-q:#fff3dc;--dc-a:#e9e1d0;--dc-mute:#a3b3b6;--dc-head:#f2a65e;--dc-mark:#c67a3c;--dc-sheet:#1a3043;--dc-line:#38536a;--dc-code-tint:#0a1620;
+  --dc-read:Charter,"Bitstream Charter",Georgia,Cambria,serif;--dc-show:Cochin,"Hoefler Text","Iowan Old Style",Georgia,serif}
+main span[style*="background-image"][style*="claude-ai/v2/assets"]{filter:hue-rotate(8deg) saturate(.9) brightness(1.3)}
+.cds-message-bubble{font-size:22px!important}
+
+/* ---- how deep we are ---- */
+html{--dc-depth:-158vh;--dc-seen:0;--dc-bits:0;--dc-go:paused;--dc-x:0vw;--dc-size:1}
+html:has(main[data-layout=home]:not([data-holds-transcript])){--dc-depth:-62vh;--dc-seen:1}
+html:has(main[data-holds-transcript] #dock[data-busy=true]):not(:has(article[data-perf-row-streaming=true] .standard-markdown)){--dc-depth:-140vh;--dc-seen:1;--dc-bits:.7;--dc-go:running;--dc-x:-15vw;--dc-size:1.12}
+
+html[data-mode] body{background:#10202e!important}
+#root::before,[data-engine=hub]::before,[data-stage]::before,[data-stage]::after,[data-column]::before{content:"";position:fixed;pointer-events:none;background-repeat:no-repeat}
+/* one tall painting: Whistler's sky, his sea, and then further down than he could see */
+#root::before{z-index:-9;top:0;left:50%;width:max(100vw,174vh);height:260vh;background:var(--dc-ea-sea) 0 0/100% 100%;translate:-50% var(--dc-depth);transition:translate 5.5s cubic-bezier(.35,0,.15,1)}
+/* shells too small to see, going up past us */
+[data-engine=hub]::before{z-index:-8;inset:0 0 auto;height:182vh;background:var(--dc-ea-shells) 50% 0/109vh 80vh repeat;opacity:calc(var(--dc-bits)*var(--dc-room));transition:opacity 1.6s;animation:dc-rise 11s linear infinite var(--dc-go),dc-room 1s linear both;animation-timeline:auto,--dc-talk}
+@keyframes dc-rise{to{transform:translate3d(0,-80vh,0)}}
+/* squid only ever go up */
+[data-stage]::before,[data-stage]::after{--dc-f:21vh;z-index:-7;top:0;left:15vw;width:var(--dc-f);height:39vh;background:var(--dc-ea-squid) 0 0/1000% 100%;opacity:0}
+[data-stage]::after{--dc-f:11vh;left:61vw;height:20.5vh;z-index:-8;filter:brightness(.55) saturate(.8)}
+html:has(main[data-holds-transcript] #dock[data-busy=true]):not(:has(article[data-perf-row-streaming=true] .standard-markdown)) [data-stage]::before{opacity:var(--dc-room);animation:dc-jet .95s steps(10) infinite,dc-up 10s 1.6s linear infinite both,dc-room 1s linear both;animation-timeline:auto,auto,--dc-talk}
+html:has(main[data-holds-transcript] #dock[data-busy=true]):not(:has(article[data-perf-row-streaming=true] .standard-markdown)) [data-stage]::after{opacity:var(--dc-room);animation:dc-jet 1.2s steps(10) infinite,dc-up 16s .2s linear infinite both,dc-room 1s linear both;animation-timeline:auto,auto,--dc-talk}
+@keyframes dc-jet{to{background-position:calc(var(--dc-f)*-10) 0}}
+@keyframes dc-up{0%{translate:0 118vh;rotate:9deg}25%{translate:3vw 78vh;rotate:3deg}50%{translate:4vw 36vh;rotate:7deg}75%{translate:8vw -8vh;rotate:2deg}100%{translate:10vw -60vh;rotate:8deg}}
+/* him */
+[data-column]::before{--dc-f:min(54vh,66vw);z-index:-5;right:5vw;bottom:21vh;width:var(--dc-f);height:calc(var(--dc-f)*.959);background:var(--dc-ea-rest) 0 0/1200% 100%;opacity:calc(var(--dc-seen)*var(--dc-room));translate:var(--dc-x) 0;scale:var(--dc-size);transition:translate 3.6s cubic-bezier(.45,0,.2,1),scale 3.6s,opacity 1.1s;animation:dc-arms 3.8s steps(12) infinite,dc-float 7s ease-in-out infinite alternate}
+html:has(main[data-holds-transcript] #dock[data-busy=true]) [data-column]::before{background:var(--dc-ea-work) 0 0/1200% 100%;animation:dc-arms 1.1s steps(12) infinite,dc-float 3s ease-in-out infinite alternate,dc-room 1s linear both;animation-timeline:auto,auto,--dc-talk}
+@keyframes dc-arms{to{background-position:calc(var(--dc-f)*-12) 0}}
+@keyframes dc-float{from{transform:translateY(-.8vh) rotate(-1.2deg)}to{transform:translateY(1.2vh) rotate(1.4deg)}}
+html:not(:has(main[data-layout=home])) :is([data-stage],[data-column],[data-engine=hub])::before,html:not(:has(main[data-layout=home])) [data-stage]::after{display:none}
+
+/* ---- home: just under the surface ---- */
+@media (min-width:640px){main[data-layout=home]:not([data-holds-transcript]) [data-greets]{translate:0 -9vh}}
+@media (min-width:640px){main[data-layout=home]:not([data-holds-transcript]) form:has(>fieldset[data-form=new]){translate:0 35vh}}
+[data-greeting-line]{font-weight:400!important;letter-spacing:-.01em!important}
+main[data-layout=home]:not([data-holds-transcript]) [data-greeting-line]{max-width:min(560px,46vw)}
+fieldset[data-form=new] [data-cds-part=composer-card]{background:none!important}
+#dock::before,main[data-layout=home]:not([data-holds-transcript]) #dock::after{background:none!important}
+
+/* ---- a chat: words sink into the dark, and he keeps you company in the margin ---- */
+main[data-holds-transcript] #dock::after{top:-40px!important;background:linear-gradient(#10202e00,#0f1f2d 44px,#0d1b28)!important;mask-image:linear-gradient(90deg,transparent,#000 min(90px,5%),#000 calc(100% - min(90px,5%)),transparent)}
+main[data-holds-transcript] #dock#dock [data-cds-part=composer-card]{background:none!important;box-shadow:none!important}
+[data-chat-content-end-edge]::before{content:"";visibility:visible;pointer-events:none;position:absolute;--dc-f:158px;right:8px;bottom:26px;width:var(--dc-f);height:152px;background:var(--dc-ea-rest) 0 0/1200% 100% no-repeat;animation:dc-settle 2.4s cubic-bezier(.2,.7,.3,1) both,dc-blink 15s 3s steps(1) infinite}
+@keyframes dc-settle{from{translate:0 -56vh;opacity:0}30%{opacity:1}to{translate:0 0}}
+/* still, then one slow look and a blink */
+@keyframes dc-blink{0%,84%,100%{background-position:0 0}85%{background-position:calc(var(--dc-f)*-1) 0}86.2%{background-position:calc(var(--dc-f)*-2) 0}87.4%{background-position:calc(var(--dc-f)*-3) 0}88.6%{background-position:calc(var(--dc-f)*-4) 0}89.8%{background-position:calc(var(--dc-f)*-5) 0}91%{background-position:calc(var(--dc-f)*-6) 0}92.2%{background-position:calc(var(--dc-f)*-7) 0}93.4%{background-position:calc(var(--dc-f)*-8) 0}94.6%{background-position:calc(var(--dc-f)*-9) 0}95.4%{background-position:calc(var(--dc-f)*-10) 0}96.8%{background-position:calc(var(--dc-f)*-11) 0}}
+html:has(#dock[data-busy=true]) [data-chat-content-end-edge]::before{background:var(--dc-ea-work) 0 0/1200% 100% no-repeat;animation:dc-settle 2.4s cubic-bezier(.2,.7,.3,1) both,dc-arms 1.1s steps(12) infinite}
+html:has(#dock[data-busy=true]):not(:has(article[data-perf-row-streaming=true] .standard-markdown)) [data-chat-content-end-edge]::before{opacity:0!important;animation:none}
+@media (max-width:1150px){[data-chat-content-end-edge]::before{display:none}}
+:root:has([data-pane-split]) [data-chat-content-end-edge]::before{display:none}
+
+nav[aria-label=Sidebar]:not([data-closed],[data-cut-down],[data-cut-down] *){background:#0c1a26f2!important}
+@media (max-height:620px){[data-column]::before{--dc-f:min(40vh,66vw)}}
+@media (max-height:620px) and (min-width:640px){main[data-layout=home]:not([data-holds-transcript]) form:has(>fieldset[data-form=new]){translate:0 25vh}}
+@media (prefers-reduced-motion:reduce){:is(#root,[data-engine],[data-stage],[data-column],[data-chat-content-end-edge])::before,[data-stage]::after{animation:none!important;transition:none!important}[data-stage]::before,[data-stage]::after{opacity:0!important}}

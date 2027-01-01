@@ -1,0 +1,493 @@
+[
+ {
+  "id": "offshore",
+  "name": "Offshore",
+  "line": "A real sea after sunset. The tide comes in while Claude thinks and goes out when you read.",
+  "tags": [
+   "alive",
+   "dark"
+  ],
+  "by": {
+   "name": "Emilio"
+  },
+  "source": [],
+  "cause": {
+   "name": "Ocean Wise",
+   "link": "https://ocean.org/donate"
+  },
+  "making": {
+   "text": "No old picture this time. Two hundred and forty frames of open water, worked out from how wind raises waves and how fast each one travels, then lit by a sky just after sunset.",
+   "link": "https://github.com/EmilioHurtado/dress-code/tree/main/tools/offshore"
+  },
+  "css": [
+   "shared/colors.css",
+   "shared/page.css",
+   "shared/picture.css",
+   "themes/offshore/art.css",
+   "themes/offshore/theme.css"
+  ],
+  "pose": true
+ },
+ {
+  "id": "your-majesty",
+  "name": "Your Majesty",
+  "line": "Ask anything and Louis XIV struts across your screen in red heels. Trumpets, gold lilies and far too much curtain.",
+  "tags": [
+   "funny",
+   "alive",
+   "dark"
+  ],
+  "by": {
+   "name": "Emilio"
+  },
+  "source": [
+   {
+    "title": "Louis XIV",
+    "artist": "Hyacinthe Rigaud",
+    "year": "1701",
+    "keeper": "Louvre, Paris",
+    "link": "https://collections.louvre.fr/en/ark:/53355/cl010066115"
+   },
+   {
+    "title": "The two cherubs of the Sistine Madonna",
+    "artist": "Raphael",
+    "year": "1512–1513",
+    "keeper": "Gemäldegalerie Alte Meister, Dresden. Scan on Wikimedia Commons",
+    "link": "https://commons.wikimedia.org/wiki/File:Raffaels_Angels.jpg"
+   },
+   {
+    "title": "Angel with a trumpet, Linaiuoli Tabernacle",
+    "artist": "Fra Angelico",
+    "year": "1433",
+    "keeper": "Museo di San Marco, Florence. Scan on Wikimedia Commons",
+    "link": "https://commons.wikimedia.org/wiki/File:Fra_Angelico_-_Angel_Playing_a_short_trumpet_or_clarion,_detail_from_the_Linaiuoli_Triptych,_1433,_not_brightened.jpg"
+   }
+  ],
+  "cause": {
+   "name": "Dance for PD, free dance classes for people with Parkinson’s",
+   "link": "https://danceforparkinsons.org/support-us/"
+  },
+  "making": {
+   "text": "Louis danced in his own ballets, so his portrait was cut into legs, cape, cane and king, and put back together walking. The lilies come off his robe and the curtains were hanging behind him.",
+   "link": "https://github.com/EmilioHurtado/dress-code/tree/main/tools/your-majesty"
+  },
+  "css": [
+   "shared/colors.css",
+   "shared/page.css",
+   "shared/picture.css",
+   "themes/your-majesty/art.css",
+   "themes/your-majesty/theme.css"
+  ],
+  "pose": true
+ },
+ {
+  "id": "divalicious",
+  "name": "Divalicious",
+  "line": "A green velvet room with a burgundy door. Ask, and you walk through it.",
+  "tags": [
+   "alive",
+   "dark"
+  ],
+  "by": {
+   "name": "Emilio"
+  },
+  "source": [
+   {
+    "title": "Orchidae, Kunstformen der Natur, plate 74",
+    "artist": "Ernst Haeckel, put on stone by Adolf Giltsch",
+    "year": "1904",
+    "keeper": "Scan on Wikimedia Commons",
+    "link": "https://commons.wikimedia.org/wiki/File:Haeckel_Orchidae.jpg"
+   },
+   {
+    "title": "Fig, variety Royal Black",
+    "artist": "Elsie E. Lower",
+    "year": "1910",
+    "keeper": "U.S. Department of Agriculture Pomological Watercolor Collection",
+    "link": "https://commons.wikimedia.org/wiki/File:Pomological_Watercolor_POM00001045.jpg"
+   }
+  ],
+  "cause": {
+   "name": "Orchid Conservation Alliance",
+   "link": "https://orchidconservationalliance.org/"
+  },
+  "making": {
+   "text": "Sixteen kinds of orchid were cut out of one plate and printed again in plum and old gold. The fig is a watercolor the U.S. government paid for in 1910.",
+   "link": "https://github.com/EmilioHurtado/dress-code/tree/main/tools/divalicious"
+  },
+  "css": [
+   "shared/colors.css",
+   "shared/page.css",
+   "shared/picture.css",
+   "themes/divalicious/art.css",
+   "themes/divalicious/theme.css"
+  ],
+  "pose": true
+ },
+ {
+  "id": "company",
+  "name": "Company",
+  "line": "A cat is asleep in the corner. Ask something and she looks up.",
+  "tags": [
+   "alive",
+   "light"
+  ],
+  "by": {
+   "name": "Emilio"
+  },
+  "source": [
+   {
+    "title": "A Cat Curled Up, Sleeping",
+    "artist": "Édouard Manet",
+    "year": "1861",
+    "keeper": "The Metropolitan Museum of Art",
+    "link": "https://www.metmuseum.org/art/collection/search/334638"
+   },
+   {
+    "title": "A Cat Resting on All Fours, Seen from Behind",
+    "artist": "Édouard Manet",
+    "year": "1861",
+    "keeper": "The Metropolitan Museum of Art",
+    "link": "https://www.metmuseum.org/art/collection/search/334639"
+   }
+  ],
+  "cause": {
+   "name": "The Metropolitan Museum of Art",
+   "link": "https://www.metmuseum.org/support"
+  },
+  "making": {
+   "text": "Two pencil drawings, cut off their paper. Every frame is his line, bent a little so she breathes.",
+   "link": "https://github.com/EmilioHurtado/dress-code/tree/main/tools/company"
+  },
+  "css": [
+   "shared/colors.css",
+   "shared/page.css",
+   "shared/picture.css",
+   "themes/company/art.css",
+   "themes/company/theme.css"
+  ]
+ },
+ {
+  "id": "nocturne",
+  "name": "Nocturne",
+  "line": "A small moon, a quiet harbor, and room to think. Nothing moves.",
+  "tags": [
+   "calm",
+   "dark"
+  ],
+  "by": {
+   "name": "Emilio"
+  },
+  "source": [
+   {
+    "title": "Nocturne: Blue and Gold – Southampton Water",
+    "artist": "James McNeill Whistler",
+    "year": "1872",
+    "keeper": "The Art Institute of Chicago",
+    "link": "https://www.artic.edu/artworks/56905"
+   }
+  ],
+  "cause": {
+   "name": "The Art Institute of Chicago",
+   "link": "https://www.artic.edu/support-us"
+  },
+  "making": {
+   "text": "The whole canvas, a little darker and bluer, moved so that his moon hangs beside your words and not behind them.",
+   "link": "https://github.com/EmilioHurtado/dress-code/tree/main/tools/calm"
+  },
+  "css": [
+   "shared/colors.css",
+   "shared/page.css",
+   "shared/picture.css",
+   "themes/nocturne/art.css",
+   "themes/nocturne/theme.css"
+  ]
+ },
+ {
+  "id": "fern",
+  "name": "Fern",
+  "line": "A dark green page and one fern on the wall. For long evenings. Nothing moves.",
+  "tags": [
+   "calm",
+   "dark"
+  ],
+  "by": {
+   "name": "Emilio"
+  },
+  "source": [
+   {
+    "title": "Filicinae, Kunstformen der Natur, plate 52",
+    "artist": "Ernst Haeckel, put on stone by Adolf Giltsch",
+    "year": "1904",
+    "keeper": "Scan on Wikimedia Commons",
+    "link": "https://commons.wikimedia.org/wiki/File:Haeckel_Filicinae.jpg"
+   }
+  ],
+  "cause": {
+   "name": "Biodiversity Heritage Library",
+   "link": "https://library.si.edu/donate/bhl-donation"
+  },
+  "making": {
+   "text": "The staghorn fern was lifted off the plate as ink alone, so it could be printed again on dark green.",
+   "link": "https://github.com/EmilioHurtado/dress-code/tree/main/tools/calm"
+  },
+  "css": [
+   "shared/colors.css",
+   "shared/page.css",
+   "shared/picture.css",
+   "themes/fern/art.css",
+   "themes/fern/theme.css"
+  ]
+ },
+ {
+  "id": "rubric",
+  "name": "Rubric",
+  "line": "Black ink on real vellum. A red Q marks each question, so you can find your place. Nothing moves.",
+  "tags": [
+   "calm",
+   "light"
+  ],
+  "by": {
+   "name": "Emilio"
+  },
+  "source": [
+   {
+    "title": "Codex Gigas, page from Josephus",
+    "artist": "a scribe in Bohemia whose name is lost",
+    "year": "about 1220",
+    "keeper": "National Library of Sweden",
+    "link": "https://commons.wikimedia.org/wiki/File:CodexGigas_378_DebelloIudaico.jpg"
+   }
+  ],
+  "cause": {
+   "name": "Project Gutenberg",
+   "link": "https://www.gutenberg.org/donate/"
+  },
+  "making": {
+   "text": "The Q is one the scribe painted at the start of a chapter. The page behind your words is skin from the margin of the same book.",
+   "link": "https://github.com/EmilioHurtado/dress-code/tree/main/tools/calm"
+  },
+  "css": [
+   "shared/colors.css",
+   "shared/page.css",
+   "shared/picture.css",
+   "themes/rubric/art.css",
+   "themes/rubric/theme.css"
+  ]
+ },
+ {
+  "id": "uphill",
+  "name": "Uphill",
+  "line": "You ask, and Sisyphus pushes. Your answer arrives, and the stone rolls back down.",
+  "tags": [
+   "alive",
+   "dark"
+  ],
+  "by": {
+   "name": "Emilio"
+  },
+  "source": [
+   {
+    "title": "Inferno, canto 7",
+    "artist": "Gustave Doré",
+    "year": "1861",
+    "keeper": "Project Gutenberg",
+    "link": "https://www.gutenberg.org/ebooks/8782"
+   }
+  ],
+  "cause": {
+   "name": "Project Gutenberg",
+   "link": "https://www.gutenberg.org/donate/"
+  },
+  "making": {
+   "text": "One of Doré’s pushing men, a stone cut from the granite of another page, and a cloth for his hips out of Dante’s robe.",
+   "link": "https://github.com/EmilioHurtado/dress-code/tree/main/tools/uphill"
+  },
+  "css": [
+   "shared/colors.css",
+   "shared/page.css",
+   "shared/picture.css",
+   "themes/uphill/art.css",
+   "themes/uphill/theme.css"
+  ],
+  "pose": true
+ },
+ {
+  "id": "eight-arms",
+  "name": "Eight Arms",
+  "line": "An octopus is on it. You ask, he dives, and all eight arms get to work.",
+  "tags": [
+   "alive",
+   "dark"
+  ],
+  "by": {
+   "name": "Emilio"
+  },
+  "source": [
+   {
+    "title": "Gamochonia, Kunstformen der Natur, plate 54",
+    "artist": "Ernst Haeckel, put on stone by Adolf Giltsch",
+    "year": "1904",
+    "keeper": "Scan on Wikimedia Commons",
+    "link": "https://commons.wikimedia.org/wiki/File:Haeckel_Gamochonia.jpg"
+   },
+   {
+    "title": "Violet and Silver – The Deep Sea",
+    "artist": "James McNeill Whistler",
+    "year": "1893",
+    "keeper": "The Art Institute of Chicago",
+    "link": "https://www.artic.edu/artworks/84088"
+   }
+  ],
+  "cause": {
+   "name": "Biodiversity Heritage Library",
+   "link": "https://library.si.edu/donate/bhl-donation"
+  },
+  "making": {
+   "text": "The octopus was lifted off the lithograph and every arm bends along its whole length, in its own time. The water is Whistler’s.",
+   "link": "https://github.com/EmilioHurtado/dress-code/tree/main/tools/eight-arms"
+  },
+  "css": [
+   "shared/colors.css",
+   "shared/page.css",
+   "shared/picture.css",
+   "themes/eight-arms/art.css",
+   "themes/eight-arms/theme.css"
+  ],
+  "pose": true
+ },
+ {
+  "id": "night-road",
+  "name": "Night Road",
+  "line": "A man drives home in the dark. He sets off when you ask, and he is home when your answer arrives.",
+  "tags": [
+   "alive",
+   "dark"
+  ],
+  "by": {
+   "name": "Emilio"
+  },
+  "source": [
+   {
+    "title": "Night",
+    "artist": "Maksymilian Gierymski",
+    "year": "about 1873",
+    "keeper": "Scan from Standard Ebooks",
+    "link": "https://standardebooks.org/artworks/maksymilian-gierymski/night"
+   }
+  ],
+  "cause": {
+   "name": "Standard Ebooks",
+   "link": "https://standardebooks.org/donate"
+  },
+  "making": {
+   "text": "The wagon, the horses and the man were cut out of the painting. The horses got legs that bend, and the wheels turn.",
+   "link": "https://github.com/EmilioHurtado/dress-code/tree/main/tools/night-road"
+  },
+  "css": [
+   "shared/colors.css",
+   "shared/page.css",
+   "shared/picture.css",
+   "themes/night-road/art.css",
+   "themes/night-road/theme.css"
+  ],
+  "pose": true
+ },
+ {
+  "id": "heavy-lifting",
+  "name": "Heavy Lifting",
+  "line": "You ask, and a man sets off with a donkey on his back. A light look: ink on old paper.",
+  "tags": [
+   "alive",
+   "light"
+  ],
+  "by": {
+   "name": "Emilio"
+  },
+  "source": [
+   {
+    "title": "Tu que no puedes (You who cannot), Los Caprichos, plate 42",
+    "artist": "Francisco de Goya",
+    "year": "1799",
+    "keeper": "The Metropolitan Museum of Art",
+    "link": "https://www.metmuseum.org/art/collection/search/370575"
+   }
+  ],
+  "cause": {
+   "name": "The Metropolitan Museum of Art",
+   "link": "https://www.metmuseum.org/support"
+  },
+  "making": {
+   "text": "One of the two men was cut out of the plate and given hips and knees. The ink on him is Goya’s own.",
+   "link": "https://github.com/EmilioHurtado/dress-code/tree/main/tools/heavy-lifting"
+  },
+  "css": [
+   "shared/colors.css",
+   "shared/page.css",
+   "shared/picture.css",
+   "themes/heavy-lifting/art.css",
+   "themes/heavy-lifting/theme.css"
+  ],
+  "pose": true
+ },
+ {
+  "id": "night-shift",
+  "name": "Night Shift",
+  "line": "Heavy Lifting after dark. The same man, the same donkey, and very little light.",
+  "tags": [
+   "alive",
+   "dark"
+  ],
+  "by": {
+   "name": "Emilio"
+  },
+  "source": [
+   {
+    "title": "Tu que no puedes (You who cannot), Los Caprichos, plate 42",
+    "artist": "Francisco de Goya",
+    "year": "1799",
+    "keeper": "The Metropolitan Museum of Art",
+    "link": "https://www.metmuseum.org/art/collection/search/370575"
+   }
+  ],
+  "cause": {
+   "name": "The Metropolitan Museum of Art",
+   "link": "https://www.metmuseum.org/support"
+  },
+  "making": {
+   "text": "The same cut-out as Heavy Lifting, with the lights turned down.",
+   "link": "https://github.com/EmilioHurtado/dress-code/tree/main/tools/heavy-lifting"
+  },
+  "css": [
+   "shared/colors.css",
+   "shared/page.css",
+   "shared/picture.css",
+   "themes/heavy-lifting/art.css",
+   "themes/heavy-lifting/theme.css",
+   "themes/night-shift/theme.css"
+  ],
+  "pose": true
+ },
+ {
+  "id": "quiet-page",
+  "name": "Quiet Page",
+  "line": "Warm grey, moss green, nothing in the way. For long reading.",
+  "tags": [
+   "calm",
+   "dark"
+  ],
+  "by": {
+   "name": "Emilio"
+  },
+  "source": [],
+  "cause": null,
+  "making": {
+   "text": "Colors after Gruvbox, by Pavel Pertsev, with the oranges changed to green.",
+   "link": ""
+  },
+  "css": [
+   "shared/page.css",
+   "themes/quiet-page/theme.css"
+  ]
+ }
+]

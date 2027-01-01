@@ -1,0 +1,21 @@
+/* Rubric, for ChatGPT. Written by tools/port.mjs from the theme's own rules. Change those, not this. */
+html.chatgpt-theme{color-scheme:light;
+  --dc-page:#dcd7ca;--dc-panel:#d2ccbd;--dc-deep:#c8c1b0;--dc-q:#17120e;--dc-a:#2a231d;--dc-mute:#625849;--dc-head:#9a2719;--dc-mark:#9a2719;--dc-sheet:#d2ccbd;--dc-line:#a99f8b;
+  --dc-read:"Iowan Old Style","Palatino Linotype",Palatino,"URW Palladio L",Georgia,serif;--dc-show:"Iowan Old Style","Palatino Linotype",Palatino,"URW Palladio L",Georgia,serif}
+html.chatgpt-theme body{background:var(--dc-rb-skin) 0 0/690px 162px var(--dc-page)!important}
+[data-user-message-bubble]{position:relative;padding-inline-start:62px!important;padding-block:9px 0!important;min-height:52px;font-weight:600!important;font-size:21px!important}
+[data-user-message-bubble]::before{content:"";position:absolute;left:0;top:0;width:44px;height:51px;background:var(--dc-rb-q) 0 0/contain no-repeat;pointer-events:none}
+[data-streamed-home-composer] form{position:relative}
+[data-streamed-home-composer] form::before{content:"";position:absolute;z-index:1;left:-74px;top:-6px;width:68px;height:78px;background:var(--dc-rb-q) 0 0/contain no-repeat;pointer-events:none}
+@media (max-width:920px){[data-streamed-home-composer] form::before{display:none}
+}
+[data-anchor-first-row] :is(h1,h2){font-weight:400!important;letter-spacing:-.02em!important}
+[data-response-body] :is(h1,h2,h3,h4){color:var(--dc-head)!important;font-weight:600!important}
+[data-response-body] li::marker{color:var(--dc-head)}
+[data-response-body]{font-size:19.5px;line-height:1.6}
+[data-response-body] a{text-decoration-color:var(--dc-head)!important}
+[data-response-body] hr{border-color:var(--dc-line)!important}
+[data-thread-scroll-footer]::after{top:-26px!important;background:var(--dc-rb-skin) 0 0/690px 162px var(--dc-page)!important;-webkit-mask-image:linear-gradient(transparent,#000 30px);mask-image:linear-gradient(transparent,#000 30px)}
+[data-thread-scroll-footer][data-thread-scroll-footer] [data-composer-surface-variant],[data-streamed-home-composer] [data-composer-surface-variant]{background:none!important;box-shadow:none!important}
+[data-app-shell-sidebar-open=true] aside.app-shell-left-panel{background:color-mix(in srgb,var(--dc-panel) 96%,transparent)!important}
+[data-app-action-timeline-scroll]{scrollbar-color:#8a7f6a66 transparent}

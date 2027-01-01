@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dress Code</title>
+<link rel="stylesheet" href="popup.css">
+<header>
+  <h1>What should Claude wear?</h1>
+  <p id="said" role="status">Click one to put it on.</p>
+  <button type="button" id="update" hidden>There’s a new version in your folder. Finish updating</button>
+</header>
+<form>
+  <fieldset id="themes"><legend>Themes</legend></fieldset>
+  <label class="switch"><input type="checkbox" id="quiet"><span>Hide Claude’s tools until I reach for them<small>Move your mouse to the edge and they come back.</small></span></label>
+  <label class="switch"><input type="checkbox" id="move"><span>Animations<small>Turn this off and every theme holds still.</small></span></label>
+  <label class="switch"><input type="checkbox" id="chatgpt"><span>Dress ChatGPT too<small id="chatgpt-said">New, so tell us if something looks off. Your browser asks you first.</small></span></label>
+</form>
+<section id="wearing" aria-label="About the theme you have on"></section>
+<p id="key"></p>
+<nav aria-label="More"><button type="button" id="more">Browse the gallery</button><button type="button" id="make">Make a theme</button></nav>
+<script type="module" src="popup.js"></script>
+</html>

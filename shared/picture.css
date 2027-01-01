@@ -1,0 +1,36 @@
+/* For themes with a picture behind the page. It takes away the flat panels Claude lays on top, so the picture reaches every edge.
+   Put it in themes.json after page.css and before your own files. */
+
+/* the closed sidebar has no backing of its own. When you close it, Claude first only trims it ([data-cut-down]) and closes it for real a while later. Both count */
+html:has(nav[aria-label=Sidebar]:is([data-closed],[data-cut-down],[data-cut-down] *)) :is(.kf-side,[data-guest-side],nav[aria-label=Sidebar]:is([data-closed],[data-cut-down],[data-cut-down] *)){--cds-page-bg:transparent!important;--cds-surface-0:transparent!important;--cds-surface-1:transparent!important;--cds-surface-sidebar:transparent!important;background:none!important;box-shadow:none!important}
+html:has(nav[aria-label=Sidebar]:is([data-closed],[data-cut-down],[data-cut-down] *)) .kf-side::before,html:has(nav[aria-label=Sidebar]:is([data-closed],[data-cut-down],[data-cut-down] *)) .kf-side::after,nav[aria-label=Sidebar]:is([data-closed],[data-cut-down],[data-cut-down] *)::before,nav[aria-label=Sidebar]:is([data-closed],[data-cut-down],[data-cut-down] *)::after{background:none!important;box-shadow:none!important}
+
+/* nor does the corner that holds its button */
+html[data-mode] nav[aria-label=Sidebar]:is([data-closed],[data-cut-down],[data-cut-down] *) .kf-top,html[data-mode] nav[aria-label=Sidebar]:is([data-closed],[data-cut-down],[data-cut-down] *) .kf-top>:not(button,a),html[data-mode] nav[aria-label=Sidebar]:is([data-closed],[data-cut-down],[data-cut-down] *) .kf-top::before{background:none!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+
+/* the home screen has no bar either */
+html[data-mode] main[data-layout=home]:not([data-holds-transcript]) header,html[data-mode] main[data-layout=home]:not([data-holds-transcript]) header::before,html[data-mode] main[data-layout=home]:not([data-holds-transcript]) header::after{background:none!important;box-shadow:none!important;border-color:transparent!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+/* when a notice pushes the greeting up, leave it where it landed */
+html[data-mode] main[data-layout=home]:not([data-holds-transcript]):has(#dock [data-cds=Banner]) [data-greets]{translate:0 -12px!important}
+
+/* no bar across the top. The words themselves fade out before they reach the title */
+html[data-mode] main[data-holds-transcript]>header,html[data-mode] main[data-holds-transcript]>header::before,html[data-mode] main[data-holds-transcript]>header::after,html[data-mode] [data-stage] main header[data-heads-rows]::before{background:none!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+main[data-holds-transcript] [data-autoscroll-container]{-webkit-mask-image:linear-gradient(transparent 34px,#000 76px);mask-image:linear-gradient(transparent 34px,#000 76px)}
+
+/* notices are written on the picture too */
+html[data-mode] #dock [data-cds=Banner][data-cds]{background:none!important;box-shadow:none!important;border-color:transparent!important}
+html[data-mode] #dock :has(>[data-cds=Banner]),html[data-mode] #dock :has(>*>[data-cds=Banner]),html[data-mode] #dock :has(>[data-cds=Banner])::before,html[data-mode] #dock [data-cds=Banner]::before,html[data-mode] #dock [data-cds=Banner]::after{background:none!important;box-shadow:none!important;border-color:transparent!important}
+
+/* ---- words win ----
+   While Claude thinks, a theme may put something big on the page. If your question is long, or you sent three, the two would meet.
+   --dc-talk knows where the last thing you said ends. A theme that puts something in the way adds the dc-room animation to it and multiplies
+   its opacity by --dc-room. That is 1 only when your words end near the top, so everything under them is still empty.
+   In every other case it is 0: a long question, several in a row, something sent while he was busy, or you scrolled up to read. */
+@property --dc-room{syntax:"<number>";inherits:false;initial-value:1}
+html{timeline-scope:--dc-talk}
+:nth-last-child(1 of :has(>article[data-perf-row=human]))>article:nth-last-child(1 of article[data-perf-row=human]){view-timeline:--dc-talk block}
+@keyframes dc-room{0%,58%{--dc-room:0}72%,100%{--dc-room:1}}
+@supports (animation-timeline:--dc-talk){html:has(main[data-holds-transcript] #dock[data-busy=true]) :is(#root,[data-engine],[data-stage],[data-column])::before,html:has(main[data-holds-transcript] #dock[data-busy=true]) :is(#root,[data-engine],[data-stage],[data-column])::after{--dc-room:0}}
+/* and whatever is still behind them, your question and the first signs of an answer stay easy to read */
+html:has(main[data-holds-transcript] #dock[data-busy=true]):not(:has(article[data-perf-row-streaming=true] .standard-markdown)) [data-turns]{text-shadow:0 0 2px var(--dc-page),0 0 5px var(--dc-page),0 0 10px var(--dc-page),0 0 18px var(--dc-page)}
+html:has(main[data-holds-transcript] #dock[data-busy=true]):not(:has(article[data-perf-row-streaming=true] .standard-markdown)) [data-cds=TurnStatus] .cds-row-label *{color:var(--dc-a)!important}

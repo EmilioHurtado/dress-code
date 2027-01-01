@@ -1,0 +1,19 @@
+name: Something looks wrong
+description: Claude changes often, and themes can slip. Tell us what you see.
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What looks wrong?
+      description: A screenshot helps the most. Drop it in here. Cover anything private first.
+    validations:
+      required: true
+  - type: input
+    id: theme
+    attributes:
+      label: Which theme do you have on?
+  - type: input
+    id: where
+    attributes:
+      label: Which browser and computer?
+      placeholder: Chrome on a Mac
