@@ -7,7 +7,7 @@ html:has(:is(main[data-layout=home]:not([data-holds-transcript]),[data-code-comp
 html[data-mode] body{background:var(--dc-page)!important}
 #root::after{content:"";--dc-w:max(150vw,178vh);position:fixed;z-index:-8;pointer-events:none;inset:0;background:var(--dc-nc-water) calc(13vw - .31*var(--dc-w)) calc(21vh - .18*var(--dc-w))/var(--dc-w) auto no-repeat}
 /* on a phone the moon hangs over the greeting, and is gone when there are words */
-@media (max-width:639px){#root::after{--dc-w:max(150vw,196vh);background-position:calc(78vw - .31*var(--dc-w)) calc(9.5vh - .18*var(--dc-w))}html:has(main[data-holds-transcript]){--dc-veil:.93}}
+@media (max-width:639px){#root::after{--dc-w:max(150vw,196vh);background-position:min(0px,78vw - .31*var(--dc-w)) calc(9.5vh - .18*var(--dc-w))}html:has(main[data-holds-transcript]){--dc-veil:.93}}
 /* the water is calmest where you read */
 [data-stage]::before{content:"";position:fixed;z-index:-7;pointer-events:none;inset:0;background:linear-gradient(90deg,transparent calc(50% - 560px),color-mix(in srgb,var(--dc-page) 50%,transparent) calc(50% - 400px),var(--dc-page) calc(50% - 220px),var(--dc-page) calc(50% + 270px),color-mix(in srgb,var(--dc-page) 50%,transparent) calc(50% + 450px),transparent calc(50% + 620px));opacity:var(--dc-veil);transition:opacity 1.2s}
 @media (max-width:1040px){[data-stage]::before{background:var(--dc-page)}}

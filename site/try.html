@@ -36,7 +36,9 @@ article[data-perf-row=assistant]{padding-top:14px}
 .standard-markdown p{margin:0 0 .85em}.wait{padding:10px 4px;color:var(--dc-mute);font:italic 17px var(--dc-read)}
 .standard-markdown>[hidden]{display:none}
 /* on a phone the writing line is at the bottom, as it is on the real one */
-@media (max-width:639px){main:not([data-holds-transcript]) #dock{top:auto;bottom:0;height:132px;padding-top:6px}[data-greets]{top:17vh}}
+@media (max-width:639px){main:not([data-holds-transcript]) #dock{top:auto;bottom:0;height:132px;padding-top:6px}[data-greets]{top:17vh}html{--dc-desk:132px}
+  html:is([data-for=heavy-lifting],[data-for=night-shift]):has(main[data-layout=home]){--dc-base:max(23vh,148px)!important}
+  html[data-for=swallowed] [data-greets]{top:5vh}html[data-for=swallowed] [data-greeting-line]{font-size:25px!important;max-width:none!important}}
 [data-chat-covered-edge],[data-chat-content-end-edge]{visibility:hidden;pointer-events:none;position:absolute;inset-inline:0;bottom:0;height:128px}
 </style>
 <body><div id="root"><div data-engine="hub"><div data-stage><div data-column></div></div></div></div>

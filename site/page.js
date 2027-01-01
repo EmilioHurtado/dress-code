@@ -3,6 +3,7 @@ const room = document.querySelector('.fitting'), stage = document.querySelector(
 document.querySelector('.rack').addEventListener('change', e => {
   const next = document.createElement('iframe'), name = e.target.nextElementSibling.textContent, tell = document.querySelector('#this');
   Object.assign(tell.dataset, { show: `wear/${e.target.value}/`, title: `${name}, a theme for Claude, ChatGPT and Gemini` }); tell.textContent = `Show someone ${name}`;
+  e.target.parentElement.scrollIntoView({ inline: 'center', block: 'nearest', behavior: calm ? 'auto' : 'smooth' });
   next.title = stage.firstElementChild.title;
   next.src = `site/try.html?wear=${e.target.value}`;
   next.className = 'coming';

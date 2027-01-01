@@ -5,7 +5,7 @@ html:has(body.theme-host){color-scheme:dark;
 html:has(.input-area-container.is-zero-state){--dc-veil:.35}
 html:has(body.theme-host) body{background:var(--dc-page)!important}
 #app-root::after{content:"";--dc-w:max(150vw,178vh);position:fixed;z-index:-8;pointer-events:none;inset:0;background:var(--dc-nc-water) calc(13vw - .31*var(--dc-w)) calc(21vh - .18*var(--dc-w))/var(--dc-w) auto no-repeat}
-@media (max-width:639px){#app-root::after{--dc-w:max(150vw,196vh);background-position:calc(78vw - .31*var(--dc-w)) calc(9.5vh - .18*var(--dc-w))}
+@media (max-width:639px){#app-root::after{--dc-w:max(150vw,196vh);background-position:min(0px,78vw - .31*var(--dc-w)) calc(9.5vh - .18*var(--dc-w))}
 html:has(.conversation-container){--dc-veil:.93}
 }
 chat-app::before{content:"";position:fixed;z-index:-7;pointer-events:none;inset:0;background:linear-gradient(90deg,transparent calc(50% - 560px),color-mix(in srgb,var(--dc-page) 50%,transparent) calc(50% - 400px),var(--dc-page) calc(50% - 220px),var(--dc-page) calc(50% + 270px),color-mix(in srgb,var(--dc-page) 50%,transparent) calc(50% + 450px),transparent calc(50% + 620px));opacity:var(--dc-veil);transition:opacity 1.2s}
