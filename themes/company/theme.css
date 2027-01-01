@@ -37,3 +37,5 @@ main[data-holds-transcript] #dock#dock [data-cds-part=composer-card],fieldset[da
 nav[aria-label=Sidebar]:not([data-closed],[data-cut-down],[data-cut-down] *){background:color-mix(in srgb,var(--dc-panel) 96%,transparent)!important}
 [data-autoscroll-container]{scrollbar-color:#5d6a6f66 transparent}
 @media (max-width:1319px){html:has(chat-app.side-nav-open):has(.conversation-container):not(:has(.send-button.stop)) #app-root::after,html:has(chat-app.side-nav-open):has(.conversation-container):not(:has(.send-button.stop)) chat-app::before,html:has(chat-app.side-nav-open):has(.conversation-container):not(:has(.send-button.stop)) chat-app::after{display:none}}
+/* the page where you sign in, on a phone: the picture waits under the form */
+@media (max-width:899px) and (max-height:740px){html:has([data-signin-column]){--dc-cat:36vw}}

@@ -108,7 +108,7 @@ final class Desk: NSObject, NSApplicationDelegate, NSWindowDelegate, NSMenuItemV
     func windowDidResize(_ note: Notification) { if note.object as? NSWindow === window { hang(at: UserDefaults.standard.object(forKey: "tie") as? Double ?? 0.42, fraction: true) } }
     func windowDidEnterFullScreen(_ note: Notification) { brow(0) }
     func windowWillExitFullScreen(_ note: Notification) { brow(32) }
-    private func brow(_ tall: Int) { for page in pages.values { page.evaluateJavaScript("document.documentElement.style.setProperty('--dc-brow', '\(tall)px')", in: nil, in: world) { _ in } } }
+    private func brow(_ tall: Int) { for page in pages.values { page.tell("document.documentElement.style.setProperty('--dc-brow', '\(tall)px')", in: world) } }
 
     private func hang(at y: Double, fraction: Bool = false) {
         let tall = Double(stage.bounds.height), spot = min(max(fraction ? y * tall : y, 80), tall - 80)
@@ -145,7 +145,7 @@ final class Desk: NSObject, NSApplicationDelegate, NSWindowDelegate, NSMenuItemV
             for beat in 1...150 {
                 try? await Task.sleep(for: .milliseconds(100))
                 guard !Task.isCancelled, let self, let page = self.pages[place] else { return }
-                let there = try? await page.callAsyncJavaScript("return document.body && document.body.children.length > 2 && document.adoptedStyleSheets.length > 0 && document.readyState !== 'loading'", arguments: [:], in: nil, contentWorld: self.world) as? Bool
+                let there = await page.ask("return document.body && document.body.children.length > 2 && document.adoptedStyleSheets.length > 0 && document.readyState !== 'loading'", in: self.world) as? Bool
                 if there == true {
                     self.tries[place] = 0
                     if place == self.closet.place { self.trouble.isHidden = true }
@@ -189,7 +189,7 @@ final class Desk: NSObject, NSApplicationDelegate, NSWindowDelegate, NSMenuItemV
         for (place, page) in pages {
             page.underPageBackgroundColor = look.ns("page")
             dress(page.configuration.userContentController, for: place)
-            page.callAsyncJavaScript("window.dressCode?.wear(css)", arguments: ["css": closet.css(for: place)], in: nil, in: world) { _ in }
+            page.give(["css": closet.css(for: place)], to: "window.dressCode?.wear(css)", in: world)
         }
     }
 
@@ -346,3 +346,12 @@ extension Desk: WKNavigationDelegate, WKUIDelegate, WKDownloadDelegate {
     func download(_ download: WKDownload, didFailWithError error: Error, resumeData: Data?) { say("That file didn’t download", error.localizedDescription) }
 }
 
+
+/// Talks to the page in WebKit's own words. Swift's shorter ones sit in a library that came with macOS 26, and an app that uses them won't open on anything older.
+extension WKWebView {
+    func tell(_ code: String, in world: WKContentWorld) { __evaluateJavaScript(code, inFrame: nil, in: world, completionHandler: nil) }
+    func give(_ words: [String: Any], to code: String, in world: WKContentWorld) { __callAsyncJavaScript(code, arguments: words, inFrame: nil, in: world, completionHandler: nil) }
+    func ask(_ code: String, in world: WKContentWorld) async -> Any? {
+        await withCheckedContinuation { back in __callAsyncJavaScript(code, arguments: nil, inFrame: nil, in: world) { answer, _ in back.resume(returning: answer) } }
+    }
+}

@@ -10,7 +10,7 @@ They aren't in the App Store yet, so for now you build them yourself. You need a
 2. Pack the themes: `node apps/tools/looks.mjs`. Do it again whenever a theme changes.
 3. For an iPhone, give your copy its own name: `node apps/tools/name.mjs com.yourname.dresscode`. Apple lets only one person use each name.
 4. Open `apps/DressCodeForSafari.xcodeproj`.
-5. Pick what to build at the top of the window: **DressCodeForSafari** for iPhone (iOS 26.2 or later), or **Dress Code for Mac** (macOS 14 or later).
+5. Pick what to build at the top of the window: **DressCodeForSafari** for iPhone (iOS 18 or later), or **Dress Code for Mac** (macOS 14 or later).
 6. For an iPhone, click the project, then **Signing & Capabilities**, and choose your own team for both targets. The Mac app needs no team.
 7. Press Run.
 

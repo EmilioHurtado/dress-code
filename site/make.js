@@ -9,6 +9,8 @@ const ROOT = new URL('..', import.meta.url);
 
 // The chat on the right is a whole window, drawn smaller, so you see the margins your theme will really have.
 const fit = () => { const b = $('#stage').getBoundingClientRect(), w = Math.max(b.width, b.width < 600 ? 0 : 1380), k = b.width / w; Object.assign($('#stage iframe').style, { width: w + 'px', height: b.height / k + 'px', transform: `scale(${k})` }); };
+// measured again whenever the room for it changes: an older Safari is still deciding when the page first asks
+if ('ResizeObserver' in window) new ResizeObserver(() => fit()).observe($('#stage'));
 fit(); addEventListener('resize', fit);
 
 // what is on the bench

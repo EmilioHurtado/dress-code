@@ -36,6 +36,11 @@ enum Note {
         get { store.string(forKey: "look") ?? "offshore" }
         set { store.set(newValue, forKey: "look") }
     }
+    /// The Safari add-on has run at least once.
+    static var met: Bool {
+        get { store.bool(forKey: "met") }
+        set { store.set(newValue, forKey: "met") }
+    }
     /// Animations off: every theme holds still.
     static var still: Bool {
         get { store.bool(forKey: "still") }

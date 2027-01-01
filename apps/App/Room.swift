@@ -223,13 +223,13 @@ final class Room: UIViewController {
         all.removeAllUserScripts()
         all.addUserScript(WKUserScript(source: Self.calm, injectionTime: .atDocumentStart, forMainFrameOnly: true, in: .page))
         all.addUserScript(WKUserScript(source: script.replacingOccurrences(of: "GLASS_SIZE", with: "\(wardrobe.size)").replacingOccurrences(of: "DRESS", with: quoted), injectionTime: .atDocumentStart, forMainFrameOnly: true, in: world))
-        page.callAsyncJavaScript("window.dressCode?.wear(css)", arguments: ["css": css], in: nil, in: world) { _ in }
+        page.give(["css": css], to: "window.dressCode?.wear(css)", in: world)
         if seen.contains(site) { roll(site) }
     }
 
     /// Hands the page the theme's film, or takes it away.
     private func roll(_ site: Site) {
-        pages[site]?.callAsyncJavaScript("return window.dressCode?.film(films)", arguments: ["films": wardrobe.films(wardrobe.look, for: site)], in: nil, in: world) { _ in }
+        pages[site]?.give(["films": wardrobe.films(wardrobe.look, for: site)], to: "return window.dressCode?.film(films)", in: world)
     }
 
     func reload() {
@@ -284,7 +284,7 @@ final class Room: UIViewController {
             self.above.alpha = self.clock()
             self.glow.alpha = self.writing ? 1 : 0
         }
-        page.evaluateJavaScript("window.dressCode?.lift(\(Int(up / wardrobe.size)))", in: nil, in: world) { _ in }
+        page.tell("window.dressCode?.lift(\(Int(up / wardrobe.size)))", in: world)
         // the small looks at the page wait until the keyboard has arrived
         watch(after: 0.6)
     }
@@ -301,7 +301,7 @@ final class Room: UIViewController {
     /// Bigger words: the page is laid out for a narrower phone and then fills this one, so everything on it still fits the glass.
     func resize() {
         for (site, page) in pages {
-            page.evaluateJavaScript("window.dressCode?.size(\(wardrobe.size))", in: nil, in: world) { _ in }
+            page.tell("window.dressCode?.size(\(wardrobe.size))", in: world)
             (page as? Glass)?.big = reachesEdge.contains(site) ? wardrobe.size : 1
             dress(page, for: site)
         }
@@ -373,10 +373,10 @@ final class Room: UIViewController {
     /// You left, or you came back. If an answer was on its way, listen for it.
     private func left(_ gone: Bool) {
         guard gone, wardrobe.rings, let site = ([wardrobe.site] + Site.allCases).first(where: { working.contains($0) }), let page = pages[site] else { bell.hush(); return }
-        bell.wait(for: site.name) { [world] in (try? await page.callAsyncJavaScript("return await window.dressCode?.done()", arguments: [:], in: nil, contentWorld: world)) as? Bool ?? false }
+        bell.wait(for: site.name) { [world] in (await page.ask("return await window.dressCode?.done()", in: world)) as? Bool ?? false }
     }
 
-    private func tellPage(_ line: String) { page.evaluateJavaScript(line, in: nil, in: world) { _ in } }
+    private func tellPage(_ line: String) { page.tell(line, in: world) }
 
     private func putAway() {
         guard let old = loupe else { return }
@@ -406,6 +406,13 @@ final class Room: UIViewController {
         if text == "film" { roll(site); return }
         // a video has the whole glass: it may be turned on its side, and nothing else may
         if text.hasPrefix("whole ") { Door.sideways(text == "whole on", in: view.window?.windowScene); return }
+        // the page says it is shorter than the glass it has. One point less and back again, and the iPhone tells it the truth
+        if text == "short" {
+            guard lifted == 0, full.contains(site), let tall = talls[site] else { return }
+            tall.constant = -1
+            Task { @MainActor [weak self] in try? await Task.sleep(for: .milliseconds(80)); self?.fit() }
+            return
+        }
         if text == "picture gone" { if site == wardrobe.site { putAway() }; return }
         reveal(site)
         if text.hasPrefix("busy") { if working.insert(site).inserted { bell.offer(wardrobe.rings) { [weak self] in self?.working.contains(site) == true } } } else { working.remove(site) }
@@ -596,8 +603,8 @@ final class Room: UIViewController {
 
     /// The shape of the page, for finding out why something looks off. None of your words are in it.
     func report() async -> Bool {
-        guard let text = try? await page.callAsyncJavaScript("return window.dressCode?.outline() ?? ''", arguments: [:], in: nil, contentWorld: world) as? String, !text.isEmpty else { return false }
-        let pace = (try? await page.callAsyncJavaScript("return await window.dressCode?.pace()", arguments: [:], in: nil, contentWorld: world) as? String) ?? ""
+        guard let text = await page.ask("return window.dressCode?.outline() ?? ''", in: world) as? String, !text.isEmpty else { return false }
+        let pace = (await page.ask("return await window.dressCode?.pace()", in: world) as? String) ?? ""
         let scroll = page.scrollView, sizes = [page.frame.minY, page.frame.height, scroll.contentSize.width, scroll.contentSize.height, scroll.contentOffset.y, scroll.contentInset.bottom, scroll.zoomScale, tallest, lifted].map { String(format: "%.1f", $0) }.joined(separator: " ")
         UIPasteboard.general.string = "Dress Code report, \(wardrobe.look.name), iOS \(UIDevice.current.systemVersion), words \(wardrobe.size)\n\(pace)\n\(sizes)\n" + text
         return true
@@ -848,5 +855,14 @@ private final class Glow: UIView {
         let page = strong(home && look.colors["home"] != nil ? "home" : "page"), line = strong("line")
         (layer as? CAGradientLayer)?.colors = [page.cgColor, page.cgColor, line.cgColor]
         (layer as? CAGradientLayer)?.locations = [0, 0.55, 1]
+    }
+}
+
+/// Talks to the page in WebKit's own words. Swift's shorter ones sit in a library that came with iOS 26, and an app that uses them won't open on anything older.
+extension WKWebView {
+    func tell(_ code: String, in world: WKContentWorld) { __evaluateJavaScript(code, inFrame: nil, in: world, completionHandler: nil) }
+    func give(_ words: [String: Any], to code: String, in world: WKContentWorld) { __callAsyncJavaScript(code, arguments: words, inFrame: nil, in: world, completionHandler: nil) }
+    func ask(_ code: String, in world: WKContentWorld) async -> Any? {
+        await withCheckedContinuation { back in __callAsyncJavaScript(code, arguments: nil, inFrame: nil, in: world) { answer, _ in back.resume(returning: answer) } }
     }
 }

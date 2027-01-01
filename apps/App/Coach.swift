@@ -11,24 +11,26 @@ struct Coach: View {
         VStack(spacing: 0) {
             Text(wardrobe.ready ? "That’s it. It’s on." : "Turn it on in Safari")
                 .font(.charter(30, bold: true, relativeTo: .title)).foregroundStyle(look.color("q")).padding(.top, 40)
-            Text(wardrobe.ready ? "Claude and ChatGPT wear whatever you pick, in Safari too." : "iPhones ask you to do this part yourself. It takes three taps, and you never have to do it again.")
+            Text(wardrobe.ready ? "Claude and ChatGPT wear whatever you pick, in Safari too." : "iPhones ask you to do this part yourself. You never have to do it again.")
                 .font(.charter(18)).foregroundStyle(look.color("a")).multilineTextAlignment(.center).padding(.top, 10).fixedSize(horizontal: false, vertical: true)
             Spacer(minLength: 20)
             settings
             Spacer(minLength: 20)
             VStack(alignment: .leading, spacing: 11) {
-                step(1, "Switch on Allow Extension", done: wardrobe.ready)
-                step(2, "Tap claude.ai, then Allow", done: false)
-                step(3, "Go back, and do the same for chatgpt.com", done: false)
+                let first = Wardrobe.asks ? 0 : 1
+                if !Wardrobe.asks { step(1, "In Settings, go to Apps, Safari, Extensions, Dress Code", done: wardrobe.ready) }
+                step(first + 1, "Switch on Allow Extension", done: wardrobe.ready)
+                step(first + 2, "Tap claude.ai, then Allow", done: wardrobe.ready && !Wardrobe.asks)
+                step(first + 3, "Go back, and do the same for chatgpt.com", done: wardrobe.ready && !Wardrobe.asks)
             }
             .frame(maxWidth: .infinity, alignment: .leading)
             Spacer(minLength: 20)
             Button { if wardrobe.ready { dismiss() } else { wardrobe.turnOn() } } label: {
-                Text(wardrobe.ready ? "Done" : "Take me there").font(.charter(20, bold: true)).frame(maxWidth: .infinity).padding(.vertical, 15)
+                Text(wardrobe.ready ? "Done" : Wardrobe.asks ? "Take me there" : "Open Settings").font(.charter(20, bold: true)).frame(maxWidth: .infinity).padding(.vertical, 15)
                     .foregroundStyle(look.color("page")).background(look.color("q"), in: RoundedRectangle(cornerRadius: 10, style: .continuous))
             }
             .buttonStyle(.plain)
-            Text("If it opens the wrong page: Settings, Apps, Safari, Extensions, Dress Code.")
+            Text(Wardrobe.asks ? "If it opens the wrong page: Settings, Apps, Safari, Extensions, Dress Code." : "Then open claude.ai in Safari, and your theme is on.")
                 .font(.charter(14, relativeTo: .footnote)).foregroundStyle(look.color("mute")).multilineTextAlignment(.center).padding(.top, 12)
         }
         .padding(.horizontal, 26).padding(.bottom, 18)

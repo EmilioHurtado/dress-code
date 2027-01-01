@@ -34,9 +34,13 @@ final class Wardrobe: ObservableObject {
     lazy var room = Room(self)
     @Published var icon = UIApplication.shared.alternateIconName
 
+    /// From iOS 26.2 an app can ask Safari about its add-on, and open the right page in Settings. Before that it can do neither, so the add-on leaves a note when it runs.
+    static let asks: Bool = { if #available(iOS 26.2, *) { true } else { false } }()
+
     /// Asks Safari if the add-on is switched on. Runs each time you come back to the app.
     func check() {
         if on != Note.look { on = Note.look }
+        guard #available(iOS 26.2, *) else { ready = Note.met; return }
         SFSafariExtensionManager.getStateOfExtension(withIdentifier: Self.addOn) { state, _ in
             let on = state?.isEnabled ?? false
             Task { @MainActor in
@@ -72,7 +76,10 @@ final class Wardrobe: ObservableObject {
     }
 
     /// Straight to the switch in Settings.
-    func turnOn() { SFSafariSettings.openExtensionsSettings(forIdentifiers: [Self.addOn]) { _ in } }
+    func turnOn() {
+        if #available(iOS 26.2, *) { SFSafariSettings.openExtensionsSettings(forIdentifiers: [Self.addOn]) { _ in } }
+        else if let settings = URL(string: UIApplication.openSettingsURLString) { UIApplication.shared.open(settings) }
+    }
 
     /// In Safari, where the theme is, and not in Claude's or ChatGPT's own app if you have those.
     func open(_ site: Site) {

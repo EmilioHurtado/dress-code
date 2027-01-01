@@ -90,3 +90,6 @@ nav[aria-label=Sidebar]:not([data-closed],[data-cut-down],[data-cut-down] *){bac
 @media (max-width:639px){html{--dc-u:.0205vh;--dc-ground:36vh;--dc-west:-7vh}}
 @media (prefers-reduced-motion:reduce){html{--dc-go:paused!important}:is(#root,[data-engine],[data-stage],[data-column],[data-chat-covered-edge],[data-chat-content-end-edge])::before,:is(#root,[data-stage],[data-column],#dock,[data-chat-content-end-edge])::after{animation:none!important;transition:none!important}}
 html:has(chat-app.side-nav-open):has(.input-area-container.is-zero-state){--dc-west:-12vh}
+/* the page where you sign in, on a phone: the picture waits under the form */
+@media (max-width:899px){html:has([data-signin-column]){--dc-ground:26vh}}
+@media (max-width:899px) and (max-height:740px){html:has([data-signin-column]){--dc-ground:12vh}}

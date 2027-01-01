@@ -12,7 +12,7 @@ article .standard-markdown :is(h1,h2,h3,h4){font-family:var(--dc-read)!important
 
 /* ---- the door. Its arch is as wide as the wall beside the words, and in a chat it is as wide as everything ---- */
 html{--dc-side:0px;--dc-top:9vh;--dc-foot:0px;--dc-shift:clamp(0px,50vw - 420px,12vw);--dc-right:max(28px,4.5vw);--dc-arch:clamp(210px,50vw - 380px + var(--dc-shift) - var(--dc-right) - var(--dc-side),58vh);
-  --dc-door:inset(var(--dc-top) var(--dc-right) 0 calc(100vw - var(--dc-right) - var(--dc-arch)) round 50vw 50vw 0 0);--dc-hall:inset(calc(var(--dc-top) + 15px) calc(var(--dc-right) + 15px) 0 calc(100vw - var(--dc-right) - var(--dc-arch) + 15px) round 50vw 50vw 0 0);
+  --dc-door:inset(var(--dc-top) var(--dc-right) 0 calc(100vw - var(--dc-right) - var(--dc-arch)) round calc(var(--dc-arch)*.5 - .2px) calc(var(--dc-arch)*.5 - .2px) 0 0);--dc-hall:inset(calc(var(--dc-top) + 15px) calc(var(--dc-right) + 15px) 0 calc(100vw - var(--dc-right) - var(--dc-arch) + 15px) round calc(var(--dc-arch)*.5 - 15.2px) calc(var(--dc-arch)*.5 - 15.2px) 0 0);
   --dc-seen:0;--dc-bw:min(var(--dc-arch)*1.2,(100vh - var(--dc-top) - var(--dc-foot))*.55);--dc-room-r:max(0px,50vw - 424px - var(--dc-side))}
 /* a narrower window has room for the door under the words, and a phone between the greeting and the writing line */
 @media (max-width:1000px){html{--dc-top:52vh;--dc-arch:min(38vw,34vh)}}
@@ -57,4 +57,5 @@ nav[aria-label=Sidebar]:not([data-closed],[data-cut-down],[data-cut-down] *){bac
 @media (max-width:1040px){html:has(main[data-holds-transcript]) #root::after{display:none}}
 :root:has([data-pane-split]) #root::after{display:none}
 @media (prefers-reduced-motion:reduce){:is(#root,[data-engine],[data-stage],[data-column])::before,#root::after{animation:none!important;transition:none!important}[data-stage]::before{transform:translateX(-34%) rotate(-9deg)}[data-column]::before{transform:translate(40%,5%) rotate(12deg)}}
-@media (max-width:899px){html[data-mode]:has([data-signin-column]){--dc-top:61vh}}
+@media (max-width:899px){html[data-mode]:has([data-signin-column]){--dc-top:64vh}}
+@media (max-width:899px) and (max-height:740px){html[data-mode]:has([data-signin-column]){--dc-top:80vh}}

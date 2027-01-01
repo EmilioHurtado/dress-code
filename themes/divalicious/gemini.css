@@ -8,7 +8,7 @@ html:has(body.theme-host) body{background:var(--dc-dv-nap) 0 0/192px,var(--dc-dv
 .user-query-bubble-with-background{font-family:var(--dc-read)!important;font-size:21px!important}
 message-content .markdown :is(h1,h2,h3,h4){font-family:var(--dc-read)!important}
 html{--dc-side:0px;--dc-top:9vh;--dc-foot:0px;--dc-shift:clamp(0px,50vw - 420px,12vw);--dc-right:max(28px,4.5vw);--dc-arch:clamp(210px,50vw - 380px + var(--dc-shift) - var(--dc-right) - var(--dc-side),58vh);
-  --dc-door:inset(var(--dc-top) var(--dc-right) 0 calc(100vw - var(--dc-right) - var(--dc-arch)) round 50vw 50vw 0 0);--dc-hall:inset(calc(var(--dc-top) + 15px) calc(var(--dc-right) + 15px) 0 calc(100vw - var(--dc-right) - var(--dc-arch) + 15px) round 50vw 50vw 0 0);
+  --dc-door:inset(var(--dc-top) var(--dc-right) 0 calc(100vw - var(--dc-right) - var(--dc-arch)) round calc(var(--dc-arch)*.5 - .2px) calc(var(--dc-arch)*.5 - .2px) 0 0);--dc-hall:inset(calc(var(--dc-top) + 15px) calc(var(--dc-right) + 15px) 0 calc(100vw - var(--dc-right) - var(--dc-arch) + 15px) round calc(var(--dc-arch)*.5 - 15.2px) calc(var(--dc-arch)*.5 - 15.2px) 0 0);
   --dc-seen:0;--dc-bw:min(var(--dc-arch)*1.2,(100vh - var(--dc-top) - var(--dc-foot))*.55);--dc-room-r:max(0px,50vw - 424px - var(--dc-side))}
 @media (max-width:1000px){html{--dc-top:52vh;--dc-arch:min(38vw,34vh)}
 }

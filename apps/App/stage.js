@@ -171,14 +171,17 @@
   // The page is exactly as wide as the glass and never zooms by itself. Left alone, an iPhone stretches the page when one thing on it is too wide.
   // The app has a setting for bigger words.
   // For bigger words the page is laid out for a narrower phone, and that fills the glass. So everything still fits.
-  let stretched = 0, size = GLASS_SIZE;
+  let stretched = 0, cut = 0, size = GLASS_SIZE;
   const still = () => {
     const m = document.querySelector('meta[name=viewport]'); if (!m) return false;
     const wide = Math.round(screen.width / size), s = size === 1 ? 1 : Math.floor(screen.width / wide * 1e5) / 1e5;
     const ours = `width=${size === 1 ? 'device-width' : wide}, initial-scale=${s}, minimum-scale=${s}, maximum-scale=${s}, user-scalable=no, shrink-to-fit=no`;
     if (!m.content.endsWith(ours)) { m.content = `${/viewport-fit\s*=\s*cover/.test(m.content) ? 'viewport-fit=cover, ' : ''}${ours}`; stretched = 0; }
-    // stretched anyway? Take the setting away and put it back, and the iPhone measures again
-    else if (innerWidth > wide * 1.03 && ++stretched < 6) { const was = m.content; m.content = ''; requestAnimationFrame(() => { m.content = was; }); }
+    // stretched anyway? Change the setting a little and put it back, and the iPhone measures again. Never take it away: for a moment the page then no longer asks for
+    // the whole glass, and now and then an iPhone stays with that and leaves out the clock and the home bar
+    else if (innerWidth > wide * 1.03 && ++stretched < 6) { const was = m.content; m.content = was.replace(/maximum-scale=[\d.]+/, `maximum-scale=${s * 1.2}`); requestAnimationFrame(() => { m.content = was; }); }
+    // shorter than the glass all the same? Only the app can put that right
+    else if (/ edge full/.test(last) && !lifted && innerWidth < innerHeight && screen.height / size - innerHeight > 24 && ++cut < 9) say('short');
     return true;
   };
   window.dressCode.size = n => { size = n; still(); };

@@ -48,7 +48,8 @@ html:has([data-signin-column]) .root{isolation:auto!important}
   html:has([data-signin-column]){--dc-desk:0px;--dc-foot:0px}
   [data-signin-column]{min-height:0!important;align-items:flex-start!important;padding-block:0!important}
   [data-signin-stack]{justify-content:flex-start!important}
-  [data-signin-heading]{margin-top:40px!important}
+  [data-signin-logo]{margin-top:env(safe-area-inset-top)!important}
+  [data-signin-heading]{margin-top:calc(env(safe-area-inset-top) + 2px)!important}
   [data-signin-subheading]{margin-bottom:0!important}
   [data-signin-column] .si-card{padding-top:18px!important;margin-top:0!important}
 }
