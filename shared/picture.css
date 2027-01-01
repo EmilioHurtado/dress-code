@@ -16,6 +16,7 @@ html[data-mode] main[data-layout=home]:not([data-holds-transcript]):has(#dock [d
 /* no bar across the top. The words themselves fade out before they reach the title */
 html[data-mode] main[data-holds-transcript]>header,html[data-mode] main[data-holds-transcript]>header::before,html[data-mode] main[data-holds-transcript]>header::after,html[data-mode] [data-stage] main header[data-heads-rows]::before{background:none!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
 main[data-holds-transcript] [data-autoscroll-container]{-webkit-mask-image:linear-gradient(transparent 34px,#000 76px);mask-image:linear-gradient(transparent 34px,#000 76px)}
+@media (max-width:639px){main[data-holds-transcript] [data-autoscroll-container]{-webkit-mask-image:linear-gradient(transparent 38px,#000 52px);mask-image:linear-gradient(transparent 38px,#000 52px)}}
 
 /* notices are written on the picture too */
 html[data-mode] #dock [data-cds=Banner][data-cds]{background:none!important;box-shadow:none!important;border-color:transparent!important}
