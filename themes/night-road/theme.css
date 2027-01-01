@@ -7,7 +7,6 @@ html[data-mode]{color-scheme:dark;
   --dc-page:#25383a;--dc-panel:#26302c;--dc-deep:#17190f;
   --dc-q:#fff4d6;--dc-a:#ece3cb;--dc-mute:#aeb0a0;--dc-head:#f0cd72;--dc-mark:#b98a3e;--dc-sheet:#2d3a37;--dc-line:#4d5a50;--dc-code:#161a14;
   --dc-read:Charter,"Bitstream Charter",Georgia,Cambria,serif;--dc-show:Baskerville,"Libre Baskerville","Hoefler Text",Georgia,serif}
-main span[style*="background-image"][style*="claude-ai/v2/assets"]{filter:hue-rotate(24deg) saturate(.8) brightness(1.35)}
 .cds-message-bubble{font-size:22px!important}
 
 /* ---- where things stand. 1u is one painter's inch on your screen ---- */
@@ -15,7 +14,7 @@ html{--dc-u:.029vh;--dc-ground:44vh;--dc-west:calc(53px - 9.5vh);
   --dc-seen:0;--dc-go:paused;--dc-off:0vw;--dc-come:108vw;--dc-near:0px;--dc-road:124px;--dc-dim:.62;--dc-late:1s}
 html:has(nav[aria-label=Sidebar]:not([data-closed],[data-cut-down],[data-cut-down] *)){--dc-west:calc(232px - 16vh)}
 /* home: he waits outside the cottage */
-html:has(main[data-layout=home]:not([data-holds-transcript])){--dc-seen:1;--dc-road:calc(var(--dc-ground) + 1.5vh);--dc-late:0s;--dc-dim:.12}
+html:has(:is(main[data-layout=home]:not([data-holds-transcript]),[data-code-composer-column=landing])){--dc-seen:1;--dc-road:calc(var(--dc-ground) + 1.5vh);--dc-late:0s;--dc-dim:.12}
 /* you asked, and there is no word yet: he is on the road */
 html:has(main[data-holds-transcript] #dock[data-busy=true]):not(:has(article[data-perf-row-streaming=true] .standard-markdown)){--dc-seen:1;--dc-road:calc(var(--dc-ground) + 1.5vh);--dc-late:0s;--dc-dim:.3;--dc-go:running;--dc-off:-135vw;--dc-come:0vw;--dc-near:-14vw}
 
@@ -45,7 +44,7 @@ html:has(main[data-holds-transcript] #dock[data-busy=true]) [data-column]::after
 [data-column]::before{--dc-f:calc(1311*var(--dc-u))}[data-column]::after{--dc-f:calc(520*var(--dc-u))}
 @keyframes dc-wait{to{background-position:calc(var(--dc-f)*-8) 0}}@keyframes dc-drive{to{background-position:calc(var(--dc-f)*-16) 0}}@keyframes dc-wag{to{background-position:calc(var(--dc-f)*-10) 0}}
 /* pages that are neither home nor a chat keep only the sky */
-html:not(:has(main[data-layout=home])) :is([data-stage],[data-column],[data-engine=hub])::before,html:not(:has(main[data-layout=home])) :is([data-stage],[data-column])::after{display:none}
+html:not(:has(:is(main[data-layout=home],[data-code-composer-column=landing]))) :is([data-stage],[data-column],[data-engine=hub])::before,html:not(:has(:is(main[data-layout=home],[data-code-composer-column=landing]))) :is([data-stage],[data-column])::after{display:none}
 
 /* ---- home: you write on the road ---- */
 @media (min-width:640px){main[data-layout=home]:not([data-holds-transcript]) [data-greets]{translate:0 -13vh}}
@@ -86,3 +85,4 @@ nav[aria-label=Sidebar]:not([data-closed],[data-cut-down],[data-cut-down] *){bac
 /* a phone */
 @media (max-width:639px){html{--dc-u:.0205vh;--dc-ground:36vh;--dc-west:-7vh}}
 @media (prefers-reduced-motion:reduce){html{--dc-go:paused!important}:is(#root,[data-engine],[data-stage],[data-column],[data-chat-covered-edge],[data-chat-content-end-edge])::before,:is(#root,[data-stage],[data-column],#dock,[data-chat-content-end-edge])::after{animation:none!important;transition:none!important}}
+html:has(chat-app.side-nav-open):has(.input-area-container.is-zero-state){--dc-west:-12vh}

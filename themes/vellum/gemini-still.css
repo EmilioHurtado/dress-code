@@ -1,0 +1,2 @@
+/* Vellum, holding still. Written by tools/port.mjs. */
+html:has(.input-area-container.is-zero-state) #app-root::before{animation:none!important}

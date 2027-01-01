@@ -20,3 +20,18 @@ html:has([data-talvt-turn-state=in_progress]):not(:has([data-talvt-turn-state=in
 [data-thread-scroll-footer]::after{top:-30px!important;background:var(--dc-fn-paper) 0 0/528px auto var(--dc-page)!important;-webkit-mask:linear-gradient(transparent,#000 34px),linear-gradient(90deg,transparent calc(50% - 410px),#000 calc(50% - 382px),#000 calc(50% + 382px),transparent calc(50% + 410px));-webkit-mask-composite:source-in;mask:linear-gradient(transparent,#000 34px) intersect,linear-gradient(90deg,transparent calc(50% - 410px),#000 calc(50% - 382px),#000 calc(50% + 382px),transparent calc(50% + 410px))}
 [data-thread-scroll-footer][data-thread-scroll-footer] [data-composer-surface-variant],[data-streamed-home-composer] [data-composer-surface-variant]{background:none!important;box-shadow:none!important}
 [data-app-shell-sidebar-open=true] aside.app-shell-left-panel{background:color-mix(in srgb,var(--dc-panel) 96%,transparent)!important}
+@media (min-width:900px){html:has(.input-area-container.is-zero-state) #app-root::after{display:block!important}
+}
+html[data-conversation-stream-protocol]{color-scheme:dark;
+  --dc-page:#2d3b33;--dc-panel:#35453c;--dc-deep:#25312a;--dc-q:#f0f0dd;--dc-a:#dde0cc;--dc-mute:#a3b09c;--dc-head:#b3cf98;--dc-mark:#7f9f69;--dc-sheet:#35453c;--dc-line:#53665a;--dc-code-tint:#1c2720;
+  --dc-read:Charter,"Bitstream Charter",Georgia,Cambria,serif;--dc-show:Charter,"Bitstream Charter",Georgia,Cambria,serif}
+html[data-conversation-stream-protocol] body{background:var(--dc-fn-paper) 0 0/528px auto var(--dc-page)!important}
+html{--dc-wall:calc((100vw - 850px)*.93 - 2*var(--dc-side,0px))}
+html:has([data-default-home][data-new-conversation]){--dc-wall:calc(100vw - 760px - 2*var(--dc-side,0px))}
+#web-mobile-root::after{content:"";--dc-w:min(94vh,var(--dc-wall));position:fixed;z-index:-8;pointer-events:none;top:5vh;right:calc(var(--dc-w)*-.46);width:var(--dc-w);aspect-ratio:900/965;background:var(--dc-fn-fern) 0 0/100% 100% no-repeat}
+@media (max-width:1040px){html:has([data-app-shell]:not([data-new-conversation])) #web-mobile-root::after{display:none}
+}
+@media (max-width:940px){#web-mobile-root::after{display:none}
+}
+@media (max-width:639px){html:has([data-default-home][data-new-conversation]) #web-mobile-root::after{display:block;--dc-w:88vw;top:auto;bottom:calc(var(--dc-desk,146px) + 10px);right:-34vw}
+}

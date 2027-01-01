@@ -2,3 +2,6 @@
 #root::before,body::before,#root>div::before,main::before,#root::after{animation:none!important;transition:none!important}
 #root>div::before{transform:translateX(-34%) rotate(-9deg)}
 main::before{transform:translate(40%,5%) rotate(12deg)}
+#web-mobile-root::before,body::before,[data-testid=ds-document-layout]::before,main[data-slot=conversation]::before,#web-mobile-root::after{animation:none!important;transition:none!important}
+[data-testid=ds-document-layout]::before{transform:translateX(-34%) rotate(-9deg)}
+main[data-slot=conversation]::before{transform:translate(40%,5%) rotate(12deg)}

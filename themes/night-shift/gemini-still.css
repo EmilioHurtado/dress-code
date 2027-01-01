@@ -1,0 +1,2 @@
+/* Night Shift, holding still. Written by tools/port.mjs. */
+chat-app::before,main.chat-app::before,html:has(.conversation-container) bard-sidenav-content::before,#app-root::after,chat-app::after{animation:none!important;transition:none!important}

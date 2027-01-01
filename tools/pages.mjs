@@ -13,7 +13,7 @@ const face = d => known.has(`${d.id}.jpg`) ? `wear/${d.id}.jpg` : known.has(`${d
 function page(d, i) {
   const c = d.ours ? null : tones(d.colors);
   const look = c ? ` style="--page:${c.page};--ink:${c.bright};--text:${c.text};--soft:${c.quiet};--mark:${c.head};--line:${c.line};background:var(--page);color:var(--text)"` : ` data-wear="${d.id}"`;
-  const title = `${d.name}, a theme for Claude and ChatGPT`, from = d.source.map(s => `<p class="from">${s.own ? 'Made from ' : 'After '}${t(s.artist)}, ${s.link ? a(s.link, s.title) : `<i>${t(s.title)}</i>`}${s.year ? `, ${t(s.year)}` : ''}.${s.keeper ? ` ${t(s.keeper)}.` : ''}</p>`).join('\n      ');
+  const title = `${d.name}, a theme for Claude, ChatGPT and Gemini`, from = d.source.map(s => `<p class="from">${s.own ? 'Made from ' : 'After '}${t(s.artist)}, ${s.link ? a(s.link, s.title) : `<i>${t(s.title)}</i>`}${s.year ? `, ${t(s.year)}` : ''}.${s.keeper ? ` ${t(s.keeper)}.` : ''}</p>`).join('\n      ');
   const next = [1, 2, 3, 4, 5, 6].map(n => all[(i + n * 3) % all.length]).filter((x, n, l) => x.id !== d.id && l.indexOf(x) === n).slice(0, 3);
   return `<!doctype html>
 <html lang="en">
@@ -52,7 +52,7 @@ function page(d, i) {
     <div class="more"><h2>Try something else on</h2>${next.map(n => `
       <div class="hang"><a class="face" href="wear/${n.id}/"><img src="${face(n)}" alt="" loading="lazy"></a><a href="wear/${n.id}/"><b>${t(n.name)}</b></a></div>`).join('')}</div>
 </div></main>
-<footer data-wear="quiet-page"><p>Unofficial: Dress Code is not made or endorsed by Anthropic or OpenAI. It adds styling and pictures, and collects nothing.</p></footer>
+<footer data-wear="quiet-page"><p>Unofficial: Dress Code is not made or endorsed by Anthropic, OpenAI or Google. It adds styling and pictures, and collects nothing.</p></footer>
 <script type="module" src="site/share.js"></script>
 </html>
 `;
@@ -62,7 +62,7 @@ function page(d, i) {
 const makers = new Map();
 for (const d of all) { const k = maker(d.by); makers.set(k, [...(makers.get(k) ?? []), d]); }
 function person(k, theirs) {
-  const by = theirs.toSorted((x, y) => (y.added ?? '').localeCompare(x.added ?? ''))[0].by, one = theirs.length === 1, title = `${by.name} on Dress Code`, line = by.about || `${one ? 'A theme' : `${theirs.length} themes`} for Claude and ChatGPT by ${by.name}.`;
+  const by = theirs.toSorted((x, y) => (y.added ?? '').localeCompare(x.added ?? ''))[0].by, one = theirs.length === 1, title = `${by.name} on Dress Code`, line = by.about || `${one ? 'A theme' : `${theirs.length} themes`} for Claude, ChatGPT and Gemini by ${by.name}.`;
   const links = [by.link, by.also].filter((l, i, all) => /^https:\/\//.test(l ?? '') && all.indexOf(l) === i);
   return `<!doctype html>
 <html lang="en">
@@ -93,7 +93,7 @@ function person(k, theirs) {
     <div class="label"><h2><a href="wear/${d.id}/">${t(d.name)}</a></h2>${d.line ? `<p class="line">${t(d.line)}</p>` : ''}
       ${d.source.slice(0, 2).map(s => `<p class="from">${s.own ? 'Made from ' : 'After '}${t(s.artist)}, ${s.link ? a(s.link, s.title) : `<i>${t(s.title)}</i>`}${s.year ? `, ${t(s.year)}` : ''}.</p>`).join('')}</div></article>`).join('')}
 </main>
-<footer><p>Anyone can have a page like this. <a href="make.html">Make a theme</a>, share it, and yours is ready. Tips go straight to the maker. Unofficial: Dress Code is not made or endorsed by Anthropic or OpenAI.</p></footer>
+<footer><p>Anyone can have a page like this. <a href="make.html">Make a theme</a>, share it, and yours is ready. Tips go straight to the maker. Unofficial: Dress Code is not made or endorsed by Anthropic, OpenAI or Google.</p></footer>
 <script type="module" src="site/share.js"></script>
 </html>
 `;

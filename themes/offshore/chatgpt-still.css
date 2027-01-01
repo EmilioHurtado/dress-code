@@ -1,2 +1,3 @@
 /* Offshore, holding still. Written by tools/port.mjs. */
-html.chatgpt-theme{--dc-of-sea:var(--dc-of-still);transition:none}
+html.chatgpt-theme{--dc-of-sea:var(--dc-of-still);--dc-flow:0s}
+html[data-conversation-stream-protocol]{--dc-of-sea:var(--dc-of-still);--dc-flow:0s}

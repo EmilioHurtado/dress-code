@@ -6,10 +6,12 @@
 <title>A stand-in chat wearing a Dress Code theme</title>
 <!-- A stand-in chat. It has no AI in it and sends nothing anywhere. The theme on top is the real theme, straight from ../themes. -->
 <style>
+html{--dc-rail:-9px!important}
 *{box-sizing:border-box}
 html,body{height:100%}
 body{margin:0;font:15px sans-serif;overflow:hidden;background:var(--cds-surface-1)}
 #root,[data-engine],[data-stage],[data-column],main{height:100vh}
+@media(max-width:639px){html[data-mode] main[data-layout][data-layout][data-layout][data-layout] [data-greets][data-greets][data-greets],html[data-mode] main[data-layout][data-layout][data-layout][data-layout] [data-greeting-line],html body form[class],html body form{translate:none!important}}
 [data-stage],[data-column]{display:flex}[data-column]{flex:1;min-width:0}
 main{position:relative;contain:layout;flex:1;min-width:0}
 [data-greets]{position:absolute;inset-inline:0;top:28vh;height:67px;display:flex;align-items:flex-end}

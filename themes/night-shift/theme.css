@@ -4,4 +4,3 @@ html[data-mode]{color-scheme:dark;
   --dc-page:#25201a;--dc-panel:#302a24;--dc-deep:#1a1714;--dc-q:#e6d9c1;--dc-a:#cbbfa9;--dc-mute:#92877a;--dc-head:#c3a878;--dc-mark:#8d7750;--dc-sheet:#302a24;--dc-line:#4c443a;--dc-code-tint:#1a1714;
   /* the paper with the lamp turned down, and how much light falls on each piece */
   --dc-sheet-tint:#272420;--dc-lamp-sky:sepia(.35) brightness(.32);--dc-lamp-far:sepia(.45) brightness(.46);--dc-lamp:sepia(.2) brightness(.64);--dc-lamp-rest:sepia(.2) brightness(.58)}
-main span[style*="background-image"][style*="claude-ai/v2/assets"]{filter:sepia(.7) hue-rotate(-6deg) saturate(.7) brightness(1.15)}

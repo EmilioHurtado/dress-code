@@ -1,0 +1,71 @@
+/* Night Road, for Gemini. Written by tools/port.mjs from the theme's own rules. Change those, not this. */
+html:has(body.theme-host){color-scheme:dark;
+  --dc-page:#25383a;--dc-panel:#26302c;--dc-deep:#17190f;
+  --dc-q:#fff4d6;--dc-a:#ece3cb;--dc-mute:#aeb0a0;--dc-head:#f0cd72;--dc-mark:#b98a3e;--dc-sheet:#2d3a37;--dc-line:#4d5a50;--dc-code:#161a14;
+  --dc-read:Charter,"Bitstream Charter",Georgia,Cambria,serif;--dc-show:Baskerville,"Libre Baskerville","Hoefler Text",Georgia,serif}
+.user-query-bubble-with-background{font-size:22px!important}
+html{--dc-u:.029vh;--dc-ground:44vh;--dc-west:calc(53px - 9.5vh);
+  --dc-seen:0;--dc-go:paused;--dc-off:0vw;--dc-come:108vw;--dc-near:0px;--dc-road:124px;--dc-dim:.62;--dc-late:1s}
+html:has(chat-app.side-nav-open){--dc-west:calc(232px - 16vh)}
+html:has(.input-area-container.is-zero-state){--dc-seen:1;--dc-road:calc(var(--dc-ground) + 1.5vh);--dc-late:0s;--dc-dim:.12}
+html:has(.send-button.stop):not(:has(.conversation-container:last-of-type .markdown p)){--dc-seen:1;--dc-road:calc(var(--dc-ground) + 1.5vh);--dc-late:0s;--dc-dim:.3;--dc-go:running;--dc-off:-135vw;--dc-come:0vw;--dc-near:-14vw}
+html:has(body.theme-host) body{background:#25383a!important}
+#app-root::before,#app-root::after,body::before,chat-app::before,chat-app::after,main.chat-app::before,main.chat-app::after{content:"";position:fixed;pointer-events:none;background-repeat:no-repeat}
+#app-root::before{inset:0;z-index:-9;background:var(--dc-nr-sky) 50% 100%/cover;filter:brightness(calc(1 - var(--dc-dim)*.72));transition:filter 1.6s}
+#app-root::after,body::before,chat-app::before,main.chat-app::before,main.chat-app::after{opacity:var(--dc-seen);transition:opacity 1.3s,translate 7s cubic-bezier(.45,0,.75,.6)}
+#app-root::after{z-index:-8;left:0;width:calc(100vw + 61vh);height:26vh;bottom:calc(var(--dc-ground) - 13.5vh);background:var(--dc-nr-far) 0 100%/61vh auto repeat-x;animation:dc-pass 90s linear infinite var(--dc-go);--dc-by:-61vh}
+body::before{z-index:-7;left:var(--dc-west);width:calc(3420*var(--dc-u));height:calc(1540*var(--dc-u));bottom:calc(var(--dc-ground) - 260*var(--dc-u));background:var(--dc-nr-home) 0 0/100% 100%;translate:var(--dc-off) 0}
+chat-app::before{z-index:-6;left:-24vh;width:calc(100vw + 24vh + 2450*var(--dc-u));mask-image:linear-gradient(90deg,transparent 3vh,#000 22vh);height:calc(1540*var(--dc-u));bottom:calc(var(--dc-ground) - 260*var(--dc-u));background:var(--dc-nr-hedge) 0 0/calc(2450*var(--dc-u)) 100% repeat-x;animation:dc-pass 11s linear infinite var(--dc-go);--dc-by:calc(-2450*var(--dc-u));translate:var(--dc-come) 0}
+chat-app::after{z-index:-5;left:0;width:calc(100vw + 122vh);height:var(--dc-road);bottom:0;transition:height 1.5s cubic-bezier(.4,0,.2,1) var(--dc-late);background:linear-gradient(#0000 40%,#0f110a73),var(--dc-nr-road) 0 0/122vh auto repeat;animation:dc-pass 12s linear infinite var(--dc-go);--dc-by:-122vh;
+  mask-image:linear-gradient(transparent,#000 min(7vh,46%))}
+@keyframes dc-pass{to{transform:translate3d(var(--dc-by),0,0)}}
+main.chat-app::before{z-index:-3;width:calc(1311*var(--dc-u));height:calc(961*var(--dc-u));right:3vw;bottom:calc(var(--dc-ground) - 770*var(--dc-u));translate:var(--dc-near) 0;
+  background:var(--dc-nr-cart-wait) 0 0/800% 100%;animation:dc-wait 4.8s steps(8) infinite}
+main.chat-app::after{z-index:-4;width:calc(520*var(--dc-u));height:calc(350*var(--dc-u));right:calc(3vw + 1290*var(--dc-u));bottom:calc(var(--dc-ground) - 625*var(--dc-u));translate:var(--dc-near) 0;
+  background:var(--dc-nr-dog-wait) 0 0/1000% 100%;animation:dc-wag 2.6s steps(10) infinite}
+html:has(.send-button.stop) main.chat-app::before{background:var(--dc-nr-cart-go) 0 0/1600% 100%;animation:dc-drive .96s steps(16) infinite}
+html:has(.send-button.stop) main.chat-app::after{background-image:var(--dc-nr-dog-run);animation-duration:.58s}
+main.chat-app::before{--dc-f:calc(1311*var(--dc-u))}
+main.chat-app::after{--dc-f:calc(520*var(--dc-u))}
+@keyframes dc-wait{to{background-position:calc(var(--dc-f)*-8) 0}}
+@keyframes dc-drive{to{background-position:calc(var(--dc-f)*-16) 0}}
+@keyframes dc-wag{to{background-position:calc(var(--dc-f)*-10) 0}}
+html:not(:has(chat-window)) chat-app::before,html:not(:has(chat-window)) main.chat-app::before,html:not(:has(chat-window)) body::before,html:not(:has(chat-window)) chat-app::after,html:not(:has(chat-window)) main.chat-app::after{display:none}
+@media (min-width:640px){.zero-state-container .top-section-container{translate:0 -13vh}
+}
+@media (min-width:640px){.input-area-container.is-zero-state{translate:0 36vh}
+}
+.zero-state-container h1{font-weight:400!important;letter-spacing:-.015em!important}
+.input-area-container.is-zero-state input-area-v2{background:none!important}
+input-area-v2::after{background-color:#7b7455!important}
+@property --dc-x{syntax:"<length>";inherits:false;initial-value:0px}
+@property --dc-brake{syntax:"<length>";inherits:false;initial-value:0px}
+chat-window input-container::after{top:-34px!important;--dc-w:calc((var(--dc-x) + var(--dc-brake))*-1);--dc-brake:90px;
+  background:var(--dc-nr-verge) var(--dc-w) 0/744px 145px repeat-x,linear-gradient(#0f110a00,#0f110a8c) 0 44px/100% 100% no-repeat,var(--dc-nr-road) var(--dc-w) 44px/930px auto repeat-x!important;
+  mask-image:linear-gradient(90deg,transparent,#000 min(70px,5%),#000 calc(100% - min(70px,5%)),transparent);transition:--dc-brake 2.6s cubic-bezier(.3,.67,.4,1);animation:dc-roll 62s linear infinite paused}
+html:has(.send-button.stop) chat-window input-container::after{--dc-brake:0px;animation-play-state:running}
+@keyframes dc-roll{to{--dc-x:3720px}}
+html chat-window input-container.input-gradient-overlay input-area-v2{background:none!important;box-shadow:none!important}
+html:has(.conversation-container) bard-sidenav-content::before,html:has(.conversation-container) chat-window::after,html:has(.conversation-container) chat-window::before{content:"";visibility:visible;position:absolute;pointer-events:none;background-repeat:no-repeat}
+html:has(.conversation-container) bard-sidenav-content::before{--dc-f:164px;left:-6px;bottom:30px;width:var(--dc-f);height:120px;background:var(--dc-nr-cart-wait) 0 0/800% 100%;animation:dc-settle 1s both}
+html:has(.send-button.stop) html:has(.conversation-container) bard-sidenav-content::before{background:var(--dc-nr-cart-go) 0 0/1600% 100%;animation:dc-drive .96s steps(16) infinite}
+@keyframes dc-settle{0%{translate:0 0}40%{translate:3px 0}100%{translate:0 0}}
+html:has(.conversation-container) chat-window::after{right:2px;bottom:62px;width:168px;height:113px;background:var(--dc-nr-house) 0 0/100% 100%;animation:dc-home 3s cubic-bezier(.2,.75,.35,1) both}
+html:has(.conversation-container) chat-window::before{--dc-f:62px;right:112px;bottom:36px;width:var(--dc-f);height:42px;background:var(--dc-nr-dog-wait) 0 0/1000% 100%;animation:dc-home 3s cubic-bezier(.2,.75,.35,1) both,dc-wag 1.3s steps(10) 6}
+html:has(.send-button.stop) html:has(.conversation-container) chat-window::after,html:has(.send-button.stop) html:has(.conversation-container) chat-window::before{animation:dc-leave .5s both}
+@keyframes dc-home{from{translate:300px 0;opacity:0}25%{opacity:1}to{translate:0 0}}
+@keyframes dc-leave{to{translate:-40px 0;opacity:0}}
+html:has(.send-button.stop):not(:has(.conversation-container:last-of-type .markdown p)) html:has(.conversation-container) bard-sidenav-content::before{opacity:0}
+@media (max-width:1150px){html:has(.conversation-container) bard-sidenav-content::before,html:has(.conversation-container) chat-window::after,html:has(.conversation-container) chat-window::before{display:none}
+}
+chat-app.side-nav-open bard-sidenav{background:#1b211ef2!important}
+@media (max-height:620px){html{--dc-u:.022vh}
+}
+@media (max-height:620px) and (min-width:640px){.input-area-container.is-zero-state{translate:0 26vh}
+}
+@media (max-width:639px){html{--dc-u:.0205vh;--dc-ground:36vh;--dc-west:-7vh}
+}
+@media (prefers-reduced-motion:reduce){html{--dc-go:paused!important}
+#app-root::before,body::before,chat-app::before,main.chat-app::before,html:has(.conversation-container) bard-sidenav-content::before,html:has(.conversation-container) chat-window::after,#app-root::after,chat-app::after,main.chat-app::after,html:has(.conversation-container) chat-window::before{animation:none!important;transition:none!important}
+}
+html:has(chat-app.side-nav-open):has(.input-area-container.is-zero-state){--dc-west:-12vh}

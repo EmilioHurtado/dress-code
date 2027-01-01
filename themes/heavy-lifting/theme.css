@@ -4,12 +4,11 @@
 html[data-mode]{color-scheme:light;
   --dc-page:#f1e6d3;--dc-panel:#e8dbc4;--dc-deep:#ddcdb1;--dc-q:#1b1512;--dc-a:#2f2823;--dc-mute:#6d5f52;--dc-head:#94351f;--dc-mark:#7a2b1a;--dc-sheet:#e8dbc4;--dc-line:#bba98d;
   --dc-read:Charter,"Bitstream Charter",Georgia,Cambria,serif;--dc-show:"Bodoni 72 Oldstyle","Bodoni 72","Bodoni MT",Didot,"Hoefler Text",Georgia,serif}
-main span[style*="background-image"][style*="claude-ai/v2/assets"]{filter:sepia(1) hue-rotate(-28deg) saturate(1.6) brightness(.52)}
 .cds-message-bubble{font-size:22.5px!important}
 
 /* ---- the print. One etched millimetre is 1v ---- */
 html{--dc-v:.0477vh;--dc-p:.0585vh;--dc-base:23vh;--dc-seen:0;--dc-go:paused;--dc-x:0vw;--dc-off:0vw;--dc-drop:4vh}
-html:has(main[data-layout=home]:not([data-holds-transcript])){--dc-seen:1;--dc-base:25.5vh;--dc-drop:0vh}
+html:has(:is(main[data-layout=home]:not([data-holds-transcript]),[data-code-composer-column=landing])){--dc-seen:1;--dc-base:25.5vh;--dc-drop:0vh}
 html:has(main[data-holds-transcript] #dock[data-busy=true]):not(:has(article[data-perf-row-streaming=true] .standard-markdown)){--dc-seen:1;--dc-drop:0vh;--dc-go:running;--dc-x:-30vw;--dc-off:26vw}
 html[data-mode] body{background:var(--dc-hl-paper) 0 0/790px auto,var(--dc-sheet-tint,#fff)!important;background-blend-mode:multiply!important}
 #root::after,[data-stage]::before,[data-stage]::after,[data-column]::before{content:"";position:fixed;pointer-events:none;background-repeat:no-repeat;opacity:calc(var(--dc-seen)*var(--dc-room));transition:opacity .9s,translate 4.5s cubic-bezier(.45,0,.4,1),bottom 1.6s cubic-bezier(.4,0,.2,1)}
@@ -25,7 +24,7 @@ html[data-mode] body{background:var(--dc-hl-paper) 0 0/790px auto,var(--dc-sheet
 html:has(main[data-holds-transcript] #dock[data-busy=true]) [data-column]::before{background:var(--dc-hl-walk) 0 0/1600% 100%;animation:dc-trudge 1.42s steps(16) infinite,dc-room 1s linear both;animation-timeline:auto,--dc-talk}
 html:has(main[data-holds-transcript] #dock[data-busy=true]) :is(#root,[data-stage])::after{animation:dc-room 1s linear both;animation-timeline:--dc-talk}
 @keyframes dc-tremble{to{background-position:calc(var(--dc-f)*-12) 0}}@keyframes dc-trudge{to{background-position:calc(var(--dc-f)*-16) 0}}
-html:not(:has(main[data-layout=home])) :is([data-stage],[data-column])::before,html:not(:has(main[data-layout=home])) :is(#root,[data-stage])::after{display:none}
+html:not(:has(:is(main[data-layout=home],[data-code-composer-column=landing]))) :is([data-stage],[data-column])::before,html:not(:has(:is(main[data-layout=home],[data-code-composer-column=landing]))) :is(#root,[data-stage])::after{display:none}
 
 /* ---- home ---- */
 @media (min-width:640px){main[data-layout=home]:not([data-holds-transcript]) [data-greets]{translate:0 -13.5vh}}
@@ -47,8 +46,11 @@ html:has(#dock[data-busy=true]):not(:has(article[data-perf-row-streaming=true] .
 
 nav[aria-label=Sidebar]:not([data-closed],[data-cut-down],[data-cut-down] *){background:color-mix(in srgb,var(--dc-panel) 96%,transparent)!important}
 [data-autoscroll-container]{scrollbar-color:#8a786066 transparent}
-@media (max-height:620px){html{--dc-v:.04vh;--dc-p:.049vh}html:has(main[data-layout=home]:not([data-holds-transcript])){--dc-base:32vh}html:has(main[data-holds-transcript] #dock[data-busy=true]):not(:has(article[data-perf-row-streaming=true] .standard-markdown)){--dc-base:30vh}}
+@media (max-height:620px){html{--dc-v:.04vh;--dc-p:.049vh}html:has(:is(main[data-layout=home]:not([data-holds-transcript]),[data-code-composer-column=landing])){--dc-base:32vh}html:has(main[data-holds-transcript] #dock[data-busy=true]):not(:has(article[data-perf-row-streaming=true] .standard-markdown)){--dc-base:30vh}}
 @media (max-height:620px) and (min-width:640px){main[data-layout=home]:not([data-holds-transcript]) form:has(>fieldset[data-form=new]){translate:0 30vh}}
 /* a phone */
-@media (max-width:639px){html{--dc-v:.034vh;--dc-p:.0425vh}html:has(main[data-layout=home]:not([data-holds-transcript])){--dc-base:23vh}html:has(main[data-holds-transcript] #dock[data-busy=true]):not(:has(article[data-perf-row-streaming=true] .standard-markdown)){--dc-base:26vh;--dc-x:-20vw}}
+@media (max-width:639px){html{--dc-v:.0295vh;--dc-p:.0385vh}html:has(:is(main[data-layout=home]:not([data-holds-transcript]),[data-code-composer-column=landing])){--dc-base:23vh}html:has(main[data-holds-transcript] #dock[data-busy=true]):not(:has(article[data-perf-row-streaming=true] .standard-markdown)){--dc-base:26vh;--dc-x:-20vw}}
 @media (prefers-reduced-motion:reduce){:is([data-stage],[data-column],[data-chat-covered-edge])::before,:is(#root,[data-stage])::after{animation:none!important;transition:none!important}}
+@media (max-width:899px){html:has([data-signin-column]) :is(body>[data-platform],[data-signin-above-footer],[data-signin-stack])::before,html:has([data-signin-column]) :is(body>[data-platform],[data-signin-above-footer],[data-signin-stack])::after{translate:0 19vh}}
+/* where the words stand at the left and in the middle, the road goes lower and is worn away under them */
+@media (min-width:640px){html:has(.input-area-container.is-zero-state) #app-root::after,html:has(.input-area-container.is-zero-state) chat-app::before,html:has(.input-area-container.is-zero-state) chat-app::after,html:has(.input-area-container.is-zero-state) main.chat-app::before,html:has(#web-mobile-root [data-default-home]) #web-mobile-root::after,html:has(#web-mobile-root [data-default-home]) [data-testid=ds-document-layout]::before,html:has(#web-mobile-root [data-default-home]) [data-testid=ds-document-layout]::after,html:has(#web-mobile-root [data-default-home]) main[data-slot=conversation]::before{translate:0 21vh}html:has(.input-area-container.is-zero-state) #app-root::after,html:has(.input-area-container.is-zero-state) chat-app::before,html:has(#web-mobile-root [data-default-home]) #web-mobile-root::after,html:has(#web-mobile-root [data-default-home]) [data-testid=ds-document-layout]::before{-webkit-mask-image:linear-gradient(90deg,#0000 58vw,#000 84vw)!important;mask-image:linear-gradient(90deg,#0000 58vw,#000 84vw)!important}}

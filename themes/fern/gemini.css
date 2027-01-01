@@ -1,0 +1,24 @@
+/* Fern, for Gemini. Written by tools/port.mjs from the theme's own rules. Change those, not this. */
+html:has(body.theme-host){color-scheme:dark;
+  --dc-page:#2d3b33;--dc-panel:#35453c;--dc-deep:#25312a;--dc-q:#f0f0dd;--dc-a:#dde0cc;--dc-mute:#a3b09c;--dc-head:#b3cf98;--dc-mark:#7f9f69;--dc-sheet:#35453c;--dc-line:#53665a;--dc-code-tint:#1c2720;
+  --dc-read:Charter,"Bitstream Charter",Georgia,Cambria,serif;--dc-show:Charter,"Bitstream Charter",Georgia,Cambria,serif}
+html:has(body.theme-host) body{background:var(--dc-fn-paper) 0 0/528px auto var(--dc-page)!important}
+html{--dc-wall:calc((100vw - 850px)*.93 - 2*var(--dc-side,0px))}
+html:has(.input-area-container.is-zero-state){--dc-wall:calc(100vw - 760px - 2*var(--dc-side,0px))}
+#app-root::after{content:"";--dc-w:min(94vh,var(--dc-wall));position:fixed;z-index:-8;pointer-events:none;top:5vh;right:calc(var(--dc-w)*-.46);width:var(--dc-w);aspect-ratio:900/965;background:var(--dc-fn-fern) 0 0/100% 100% no-repeat}
+html:has(chat-app.side-nav-open){--dc-side:118px}
+@media (max-width:1040px){html:has(.conversation-container) #app-root::after{display:none}
+}
+@media (max-width:940px){#app-root::after{display:none}
+}
+@media (max-width:1240px){html:has(chat-app.side-nav-open) #app-root::after{display:none}
+}
+@media (max-width:639px){html:has(.input-area-container.is-zero-state) #app-root::after{display:block;--dc-w:88vw;top:auto;bottom:calc(var(--dc-desk,146px) + 10px);right:-34vw}
+html:has(.send-button.stop):not(:has(.conversation-container:last-of-type .markdown p)) #app-root::after{display:block;--dc-w:88vw;top:auto;bottom:var(--dc-desk,146px);right:-34vw;opacity:var(--dc-room);animation:dc-room 1s linear both;animation-timeline:--dc-talk}
+}
+.zero-state-container h1{font-weight:400!important}
+chat-window input-container::after{top:-30px!important;background:var(--dc-fn-paper) 0 0/528px auto var(--dc-page)!important;-webkit-mask:linear-gradient(transparent,#000 34px),linear-gradient(90deg,transparent calc(50% - 410px),#000 calc(50% - 382px),#000 calc(50% + 382px),transparent calc(50% + 410px));-webkit-mask-composite:source-in;mask:linear-gradient(transparent,#000 34px) intersect,linear-gradient(90deg,transparent calc(50% - 410px),#000 calc(50% - 382px),#000 calc(50% + 382px),transparent calc(50% + 410px))}
+html chat-window input-container.input-gradient-overlay input-area-v2,.input-area-container.is-zero-state input-area-v2{background:none!important;box-shadow:none!important}
+chat-app.side-nav-open bard-sidenav{background:color-mix(in srgb,var(--dc-panel) 96%,transparent)!important}
+@media (min-width:900px){html:has(.input-area-container.is-zero-state) #app-root::after{display:block!important}
+}

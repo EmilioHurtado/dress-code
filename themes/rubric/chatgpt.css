@@ -19,3 +19,7 @@ html.chatgpt-theme body{background:var(--dc-rb-skin) 0 0/690px 162px var(--dc-pa
 [data-thread-scroll-footer][data-thread-scroll-footer] [data-composer-surface-variant],[data-streamed-home-composer] [data-composer-surface-variant]{background:none!important;box-shadow:none!important}
 [data-app-shell-sidebar-open=true] aside.app-shell-left-panel{background:color-mix(in srgb,var(--dc-panel) 96%,transparent)!important}
 [data-app-action-timeline-scroll]{scrollbar-color:#8a7f6a66 transparent}
+html[data-conversation-stream-protocol]{color-scheme:light;
+  --dc-page:#dcd7ca;--dc-panel:#d2ccbd;--dc-deep:#c8c1b0;--dc-q:#17120e;--dc-a:#2a231d;--dc-mute:#625849;--dc-head:#9a2719;--dc-mark:#9a2719;--dc-sheet:#d2ccbd;--dc-line:#a99f8b;
+  --dc-read:"Iowan Old Style","Palatino Linotype",Palatino,"URW Palladio L",Georgia,serif;--dc-show:"Iowan Old Style","Palatino Linotype",Palatino,"URW Palladio L",Georgia,serif}
+html[data-conversation-stream-protocol] body{background:var(--dc-rb-skin) 0 0/690px 162px var(--dc-page)!important}

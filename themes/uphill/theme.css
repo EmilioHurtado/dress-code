@@ -3,13 +3,12 @@
 html[data-mode]{color-scheme:dark;
   --dc-page:#232527;--dc-panel:#2e3133;--dc-deep:#191a1c;--dc-q:#ece7da;--dc-a:#d0cdc2;--dc-mute:#969791;--dc-head:#a9bda6;--dc-mark:#728a74;--dc-sheet:#2e3133;--dc-line:#4a4e4e;--dc-code-tint:#191a1c;
   --dc-read:Charter,"Bitstream Charter",Georgia,Cambria,serif;--dc-show:"Big Caslon","Libre Caslon Text",Baskerville,"Hoefler Text",Georgia,serif}
-main span[style*="background-image"][style*="claude-ai/v2/assets"]{filter:hue-rotate(70deg) saturate(.35) brightness(1.15)}
 .cds-message-bubble{font-size:21.5px!important}
 
 /* ---- the engraving. 1s is one of its dots. He stands at --dc-x --dc-y, on a slope of 20 degrees ---- */
 html{--dc-s:.108vh;--dc-x:calc(100vw - 650*var(--dc-s));--dc-y:27vh;--dc-seen:0;--dc-go:paused;--dc-late:.95s;--dc-heave:2.1s}
 /* home: the foot of the hill */
-html:has(main[data-layout=home]:not([data-holds-transcript])){--dc-x:calc(100vw - 380*var(--dc-s));--dc-y:11.5vh;--dc-seen:1;--dc-late:0s}
+html:has(:is(main[data-layout=home]:not([data-holds-transcript]),[data-code-composer-column=landing])){--dc-x:calc(100vw - 380*var(--dc-s));--dc-y:11.5vh;--dc-seen:1;--dc-late:0s}
 /* thinking: up */
 html:has(main[data-holds-transcript] #dock[data-busy=true]):not(:has(article[data-perf-row-streaming=true] .standard-markdown)){--dc-seen:1;--dc-go:running;--dc-late:0s}
 
@@ -42,7 +41,7 @@ html:has(main[data-holds-transcript]) [data-column]::before{background:var(--dc-
 /* your answer is here. There it goes */
 html:has(article[data-perf-row-streaming=true] .standard-markdown) [data-stage]::before,html:has(main[data-holds-transcript]):not(:has(#dock[data-busy=true])) [data-stage]::before{translate:-118vh 43vh;rotate:-760deg;transition:translate 1.2s cubic-bezier(.6,0,.9,.55),rotate 1.2s cubic-bezier(.6,0,.9,.55),opacity .1s 1.15s}
 html:has(article[data-perf-row-streaming=true] .standard-markdown) [data-stage]::after,html:has(main[data-holds-transcript]):not(:has(#dock[data-busy=true])) [data-stage]::after{translate:-118vh 43vh;transition:translate 1.2s cubic-bezier(.6,0,.9,.55),opacity .1s 1.15s}
-html:not(:has(main[data-layout=home])) :is(#root,[data-stage],[data-column],[data-engine=hub])::before,html:not(:has(main[data-layout=home])) :is(#root,[data-stage])::after{display:none}
+html:not(:has(:is(main[data-layout=home],[data-code-composer-column=landing]))) :is(#root,[data-stage],[data-column],[data-engine=hub])::before,html:not(:has(:is(main[data-layout=home],[data-code-composer-column=landing]))) :is(#root,[data-stage])::after{display:none}
 
 /* ---- home ---- */
 @media (min-width:640px){main[data-layout=home]:not([data-holds-transcript]) [data-greets]{translate:0 -9vh}}
@@ -54,7 +53,7 @@ fieldset[data-form=new] [data-cds-part=composer-card]{background:none!important}
 
 /* ---- a chat: he looks at the stone. The stone does not look back ---- */
 main[data-holds-transcript] #dock::after{top:-40px!important;background:linear-gradient(transparent,var(--dc-page) 46px)!important}
-@media (max-width:639px){main[data-holds-transcript] #dock::after{background:var(--dc-page)!important}}
+@media (max-width:1000px){main[data-holds-transcript] #dock::after{background:var(--dc-page)!important}}
 main[data-holds-transcript] #dock#dock [data-cds-part=composer-card]{background:none!important;box-shadow:none!important}
 [data-chat-covered-edge]::before,[data-chat-content-end-edge]::before{content:"";visibility:visible;pointer-events:none;position:absolute;background-repeat:no-repeat}
 [data-chat-covered-edge]::before{left:30px;bottom:34px;width:128px;height:128px;background:var(--dc-up-shade) 0 0/100% 100%,var(--dc-up-stone) 0 0/100% 100%;filter:brightness(.6);animation:dc-back 2.1s 1.25s cubic-bezier(.15,.6,.3,1) both}
@@ -66,8 +65,11 @@ html:has(#dock[data-busy=true]):not(:has(article[data-perf-row-streaming=true] .
 :root:has([data-pane-split]) :is([data-chat-covered-edge],[data-chat-content-end-edge])::before{display:none}
 
 nav[aria-label=Sidebar]:not([data-closed],[data-cut-down],[data-cut-down] *){background:#1c1e20f4!important}
-@media (max-height:620px){html{--dc-s:.092vh}html:has(main[data-layout=home]:not([data-holds-transcript])){--dc-y:18vh}}
+@media (max-height:620px){html{--dc-s:.092vh}html:has(:is(main[data-layout=home]:not([data-holds-transcript]),[data-code-composer-column=landing])){--dc-y:18vh}}
 @media (max-height:620px) and (min-width:640px){main[data-layout=home]:not([data-holds-transcript]) form:has(>fieldset[data-form=new]){translate:0 22vh}}
 /* a phone: a smaller hill, and the line to write on stays clear of it */
-@media (max-width:639px){html{--dc-s:.062vh;--dc-x:calc(100vw - 600*var(--dc-s))}html:has(main[data-layout=home]:not([data-holds-transcript])){--dc-x:calc(100vw - 470*var(--dc-s));--dc-y:27vh}html:has(main[data-holds-transcript] #dock[data-busy=true]):not(:has(article[data-perf-row-streaming=true] .standard-markdown)){--dc-y:31vh}}
+@media (max-width:639px){html{--dc-s:.062vh;--dc-x:calc(100vw - 600*var(--dc-s))}html:has(:is(main[data-layout=home]:not([data-holds-transcript]),[data-code-composer-column=landing])){--dc-x:calc(100vw - 470*var(--dc-s));--dc-y:27vh}html:has(main[data-holds-transcript] #dock[data-busy=true]):not(:has(article[data-perf-row-streaming=true] .standard-markdown)){--dc-y:31vh}}
 @media (prefers-reduced-motion:reduce){:is(#root,[data-stage],[data-column],[data-chat-covered-edge],[data-chat-content-end-edge])::before,:is(#root,[data-stage])::after{animation:none!important;transition:none!important}}
+@media (max-width:899px){html:has([data-signin-column]) :is([data-signin-above-footer],[data-signin-stack])::before,html:has([data-signin-column]) :is([data-signin-above-footer],[data-signin-stack])::after{translate:0 9vh}}
+@media (max-width:1319px){html:has(chat-app.side-nav-open):has(.conversation-container):not(:has(.send-button.stop)) #app-root::before,html:has(chat-app.side-nav-open):has(.conversation-container):not(:has(.send-button.stop)) #app-root::after,html:has(chat-app.side-nav-open):has(.conversation-container):not(:has(.send-button.stop)) body::before,html:has(chat-app.side-nav-open):has(.conversation-container):not(:has(.send-button.stop)) chat-app::before,html:has(chat-app.side-nav-open):has(.conversation-container):not(:has(.send-button.stop)) chat-app::after,html:has(chat-app.side-nav-open):has(.conversation-container):not(:has(.send-button.stop)) main.chat-app::before,html:has(chat-app.side-nav-open):has(.conversation-container):not(:has(.send-button.stop)) main.chat-app::after{display:none}}
+html:has(chat-app.side-nav-open):has(.conversation-container):not(:has(.send-button.stop)) chat-app::before{display:none}

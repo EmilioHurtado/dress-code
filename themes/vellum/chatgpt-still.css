@@ -1,0 +1,3 @@
+/* Vellum, holding still. Written by tools/port.mjs. */
+html:has([data-streamed-home-composer]) #root::before{animation:none!important}
+html:has([data-default-home][data-new-conversation]) #web-mobile-root::before{animation:none!important}

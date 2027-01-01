@@ -1,0 +1,3 @@
+/* Eight Arms, holding still. Written by tools/port.mjs. */
+#app-root::before,body::before,chat-app::before,main.chat-app::before,html:has(.conversation-container) chat-window::after,chat-app::after{animation:none!important;transition:none!important}
+chat-app::before,chat-app::after{opacity:0!important}

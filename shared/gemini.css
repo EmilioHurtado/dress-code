@@ -1,0 +1,98 @@
+/* The reading page, for Gemini. It does here what colors.css, page.css and picture.css do on Claude.
+   A theme's own rules are translated by port.js and come after this. */
+html:has(chat-window) body.theme-host{
+--gem-sys-color--surface:var(--dc-page)!important;--lumi-sys-color--surface:var(--dc-page)!important;--gem-sys-color--surface-dim:var(--dc-page)!important;--lumi-sys-color--surface-dim:var(--dc-page)!important;--gem-sys-color--surface-container-lowest:var(--dc-page)!important;--lumi-sys-color--surface-container-lowest:var(--dc-page)!important;
+--gem-sys-color--surface-container-low:var(--dc-panel)!important;--lumi-sys-color--surface-container-low:var(--dc-panel)!important;--gem-sys-color--surface-container:var(--dc-panel)!important;--lumi-sys-color--surface-container:var(--dc-panel)!important;--gem-sys-color--surface-bright:var(--dc-panel)!important;--lumi-sys-color--surface-bright:var(--dc-panel)!important;
+--gem-sys-color--surface-container-high:color-mix(in srgb,var(--dc-panel) 92%,var(--dc-a))!important;--lumi-sys-color--surface-container-high:color-mix(in srgb,var(--dc-panel) 92%,var(--dc-a))!important;--gem-sys-color--surface-container-highest:color-mix(in srgb,var(--dc-panel) 86%,var(--dc-a))!important;--lumi-sys-color--surface-container-highest:color-mix(in srgb,var(--dc-panel) 86%,var(--dc-a))!important;--gem-sys-color--surface-variant:color-mix(in srgb,var(--dc-panel) 86%,var(--dc-a))!important;--lumi-sys-color--surface-variant:color-mix(in srgb,var(--dc-panel) 86%,var(--dc-a))!important;
+--gem-sys-color--on-surface:var(--dc-a)!important;--lumi-sys-color--on-surface:var(--dc-a)!important;--gem-sys-color--inverse-surface:var(--dc-a)!important;--lumi-sys-color--inverse-surface:var(--dc-a)!important;--gem-sys-color--on-secondary-container:var(--dc-a)!important;--lumi-sys-color--on-secondary-container:var(--dc-a)!important;--gem-sys-color--on-primary-container:var(--dc-a)!important;--lumi-sys-color--on-primary-container:var(--dc-a)!important;--gem-sys-color--on-surface-variant:color-mix(in srgb,var(--dc-a) 82%,var(--dc-mute))!important;--lumi-sys-color--on-surface-variant:color-mix(in srgb,var(--dc-a) 82%,var(--dc-mute))!important;--gem-sys-color--on-surface-low:var(--dc-mute)!important;--lumi-sys-color--on-surface-low:var(--dc-mute)!important;--gem-sys-color--outline:var(--dc-mute)!important;--lumi-sys-color--outline:var(--dc-mute)!important;
+--gem-sys-color--outline-low:color-mix(in srgb,var(--dc-line) 60%,transparent)!important;--lumi-sys-color--outline-low:color-mix(in srgb,var(--dc-line) 60%,transparent)!important;--gem-sys-color--outline-variant:color-mix(in srgb,var(--dc-line) 60%,transparent)!important;--lumi-sys-color--outline-variant:color-mix(in srgb,var(--dc-line) 60%,transparent)!important;--gem-sys-color--primary:var(--dc-head)!important;--lumi-sys-color--primary:var(--dc-head)!important;--gem-sys-color--secondary:var(--dc-head)!important;--lumi-sys-color--secondary:var(--dc-head)!important;--gem-sys-color--tertiary:var(--dc-head)!important;--lumi-sys-color--tertiary:var(--dc-head)!important;--gem-sys-color--blue-primary:var(--dc-head)!important;--lumi-sys-color--blue-primary:var(--dc-head)!important;--gem-sys-color--blue-medium:var(--dc-head)!important;--lumi-sys-color--blue-medium:var(--dc-head)!important;--gem-sys-color--on-primary:var(--dc-deep)!important;--lumi-sys-color--on-primary:var(--dc-deep)!important;--gem-sys-color--on-secondary:var(--dc-deep)!important;--lumi-sys-color--on-secondary:var(--dc-deep)!important;--gem-sys-color--inverse-on-surface:var(--dc-deep)!important;--lumi-sys-color--inverse-on-surface:var(--dc-deep)!important;--gem-sys-color--primary-container:color-mix(in srgb,var(--dc-head) 20%,var(--dc-page))!important;--lumi-sys-color--primary-container:color-mix(in srgb,var(--dc-head) 20%,var(--dc-page))!important;--gem-sys-color--secondary-container:color-mix(in srgb,var(--dc-head) 20%,var(--dc-page))!important;--lumi-sys-color--secondary-container:color-mix(in srgb,var(--dc-head) 20%,var(--dc-page))!important;--gem-sys-color--soft-glow-blue-1:transparent!important;--lumi-sys-color--soft-glow-blue-1:transparent!important;--gem-sys-color--soft-glow-blue-2:transparent!important;--lumi-sys-color--soft-glow-blue-2:transparent!important;--gem-sys-color--soft-glow-pink-1:transparent!important;--lumi-sys-color--soft-glow-pink-1:transparent!important;--gem-sys-color--soft-glow-pink-2:transparent!important;--lumi-sys-color--soft-glow-pink-2:transparent!important;
+--bard-color-sidenav-background-desktop:transparent!important;--bard-color-footer-background:transparent!important;--bard-color-synthetic--chat-window-surface:var(--dc-page)!important;
+background:var(--dc-page)!important;color:var(--dc-a)!important}
+html:has(chat-window) ::selection{background:color-mix(in srgb,var(--dc-mark) 45%,var(--dc-page));color:var(--dc-q)}
+
+/* nothing flat between the picture and you */
+html:has(chat-window){background:none!important}
+html:has(chat-window) :is(#app-root,chat-app,main.chat-app,bard-sidenav-container,bard-sidenav-content,.content-wrapper,.content-container,chat-window,.chat-container,#chat-history,#chat-history>infinite-scroller,.zero-state-container,modular-zero-state,.blur-bg,.lm-glow,.autosuggest-scrim:empty){background:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+.lm-glow,chat-loading-animation,modular-zero-state .blur-bg{display:none!important}
+html:has(chat-window) chat-app{z-index:auto!important}
+/* the list of chats: words on the page, no slab. They bring a little of the page's color with them, in case they lie on the picture */
+html:has(chat-window) body bard-sidenav-container bard-sidenav.bard-sidenav,html:has(chat-window):has(body) body bard-sidenav-container bard-sidenav{background:none!important;border:0!important;box-shadow:none!important}
+bard-sidenav :is(span,a,p){text-shadow:0 0 2px var(--dc-page),0 0 6px var(--dc-page),0 0 12px var(--dc-page)}
+@media (max-width:960px){html:has(chat-window):has(body):has(body) body bard-sidenav-container bard-sidenav{background:var(--dc-deep)!important}}
+bard-sidenav :is(.title-text,.conversation-title,.text,h1,h2,h3):not(mat-icon){font-family:var(--dc-read)!important;font-size:15px!important;color:var(--dc-a)!important}
+bard-sidenav :is(.top-gradient,.bottom-gradient){display:none!important}
+bard-sidenav mat-icon{color:var(--dc-a)!important}
+bard-sidenav :is(a,button).selected,bard-sidenav .conversation.selected{background:color-mix(in srgb,var(--dc-a) 10%,transparent)!important}
+.gemini-sidenav-text,.bard-text{font-family:var(--dc-show)!important;color:var(--dc-a)!important;font-weight:400!important}
+.sparkle-image{filter:saturate(.75)}
+/* what it would like to sell you can wait */
+:is(.mavatar-get-app-button,.signed-out-buttons .gem-button-type-tonal,.app-upsell-banner,chat-app-banners,sign-in-nudge){display:none!important}
+:is(.mavatar-sign-in-button,.signed-out-buttons .gem-button-type-accent) button{background:none!important;color:var(--dc-head)!important;box-shadow:inset 0 0 0 1px var(--dc-line)!important}
+.cdk-overlay-container .gem-button-type-accent button,.mdc-button--unelevated.mat-primary{background:var(--dc-head)!important;color:var(--dc-page)!important}
+.cdk-overlay-container :is(h1,h2,h3,p,li,a,.mat-mdc-dialog-title,.mat-mdc-dialog-content){font-family:var(--dc-read)!important}
+
+/* your question is the headline */
+user-query>.user-query-container,user-query-content,user-query-content>div,user-query .query-content,user-query .query-bubble-anchor{align-items:flex-start!important;justify-content:flex-start!important;width:100%!important;max-width:100%!important;margin-inline:0!important}
+.user-query-bubble-with-background.user-query-bubble-with-background:not(.edit-mode){background:none!important;border:0!important;box-shadow:none!important;border-radius:0!important;padding:0!important;max-width:100%!important;width:100%!important}
+.user-query-bubble-with-background .query-text,.user-query-bubble-with-background .query-text :is(p,span){font:600 21px/1.45 var(--dc-show)!important;letter-spacing:-.006em!important;color:var(--dc-q)!important;text-wrap:pretty;text-align:start!important}
+user-query :is(.query-content,.query-bubble-anchor,.user-query-container){padding-inline:0!important;margin-inline:0!important}
+user-query .luminous-actions-container{width:100%!important;justify-content:flex-end!important}
+/* the answer is the page under it */
+message-content .markdown.markdown{font-family:var(--dc-read)!important;font-size:19px!important;line-height:1.62!important;color:var(--dc-a)!important;letter-spacing:0!important}
+message-content .markdown :is(p,li,blockquote,td,th):not(pre *){font-family:var(--dc-read)!important;font-size:19px!important;line-height:1.62!important;color:inherit!important;letter-spacing:0!important;text-wrap:pretty}
+message-content .markdown :is(strong,b):not(pre *){color:var(--dc-q)!important;font-weight:700!important;font-family:var(--dc-read)!important}
+message-content .markdown :is(h1,h2,h3,h4):not(pre *){font-family:var(--dc-show)!important;color:var(--dc-q)!important;font-weight:700!important;font-size:22px!important;line-height:1.3!important;letter-spacing:-.005em!important}
+message-content .markdown li::marker{color:var(--dc-mute)}
+message-content .markdown a{color:inherit!important;text-decoration:underline!important;text-decoration-color:var(--dc-mute)!important;text-underline-offset:3px}
+/* code keeps Gemini's own colors on a ground that fits them */
+html:has(body.dark-theme){--dc-code:color-mix(in srgb,var(--dc-code-tint,#14161a) 30%,#17181a)}html:has(body:not(.dark-theme)){--dc-code:color-mix(in srgb,var(--dc-code-tint,#fff) 14%,#fbf8f1)}
+code-block .code-block,code-block .code-block-decoration,code-block pre{background:var(--dc-code)!important;border-color:transparent!important}
+code-block .code-block{border-radius:6px!important}
+
+/* the line you write on */
+input-area-v2.input-area-v2,html:has(chat-window) input-area-v2{position:relative!important;background:none!important;border:0!important;box-shadow:none!important;outline:0!important;border-radius:0!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+input-area-v2::before{display:none!important}
+input-area-v2::after{content:""!important;position:absolute!important;inset:auto 14px 2px!important;height:2px!important;pointer-events:none;border:0!important;background:linear-gradient(90deg,var(--dc-mark),var(--dc-head)) 0 0/0 100% no-repeat var(--dc-line);transition:background-size .7s cubic-bezier(.2,.7,.2,1)}
+input-area-v2:focus-within::after{background-size:12% 100%}
+html:has(chat-window) rich-textarea .ql-editor,html:has(chat-window) rich-textarea .ql-editor p{font:400 18px/1.5 var(--dc-read)!important;color:var(--dc-q)!important;caret-color:var(--dc-head)!important}
+html:has(chat-window) rich-textarea .ql-editor.ql-blank::before{font:italic 400 18px/1.5 var(--dc-read)!important;color:color-mix(in srgb,var(--dc-mute) 55%,var(--dc-a))!important;opacity:1!important}
+input-area-v2 mat-icon,input-area-v2 button{color:var(--dc-a)!important}
+input-area-v2 .send-button,input-area-v2 .send-button mat-icon{background:none!important;color:var(--dc-head)!important;box-shadow:none!important}
+/* words go out before they reach it */
+html:has(chat-window) input-container.input-container,html:has(chat-window) input-container{background:none!important}
+html:has(.conversation-container) input-container::after{content:"";position:absolute;inset:-26px 0 0;z-index:-1;pointer-events:none;background:linear-gradient(transparent,var(--dc-page) 30px)}
+html:has(.conversation-container) input-container::after{-webkit-mask:linear-gradient(#0000,#000 34px),linear-gradient(90deg,#0000,#000 90px calc(100% - 90px),#0000)!important;-webkit-mask-composite:source-in!important;mask:linear-gradient(#0000,#000 34px) intersect,linear-gradient(90deg,#0000,#000 90px calc(100% - 90px),#0000)!important}
+html:has(.conversation-container) .input-area-container{width:100%!important;max-width:736px!important;margin-inline:auto!important}
+#chat-history{scrollbar-width:thin;scrollbar-color:#80766666 transparent}
+html:has(.conversation-container) #chat-history{-webkit-mask-image:linear-gradient(transparent 12px,#000 64px);mask-image:linear-gradient(transparent 12px,#000 64px)}
+hallucination-disclaimer :is(p,a,span){color:color-mix(in srgb,var(--dc-mute) 40%,var(--dc-a))!important;text-shadow:0 0 2px var(--dc-page),0 0 5px var(--dc-page),0 0 10px var(--dc-page),0 0 16px var(--dc-page)}
+
+/* home: the greeting starts where the line starts */
+.zero-state-container h1,.zero-state-container h1 *{font-family:var(--dc-show)!important;font-weight:400!important;font-size:clamp(32px,3.6vw,52px)!important;line-height:1.12!important;letter-spacing:-.02em!important;color:var(--dc-q)!important;background:none!important;-webkit-text-fill-color:currentColor!important;text-align:start!important}
+.zero-state-container :has(>h1){justify-content:flex-start!important;width:min(100%,660px)!important;margin-inline:auto!important;padding-inline:16px!important;box-sizing:border-box!important}
+@media (min-width:960px){
+  /* on a computer the words stand at the left and the picture has the rest */
+  .zero-state-container .top-section-container{align-items:flex-start!important;padding-inline:clamp(40px,5vw,80px) 0!important;box-sizing:border-box!important;translate:none!important}
+  .zero-state-container .top-section-container :has(h1){display:block!important;width:auto!important;margin:0!important;padding:0!important;text-align:start!important}
+  .zero-state-container h1{width:auto!important;max-width:min(460px,30vw)!important;margin:0!important;text-wrap:balance}
+  html:has(chat-window) .input-area-container.is-zero-state{inset-inline:calc(clamp(40px,5vw,80px) - 14px) auto!important;width:min(620px,38vw)!important;max-width:none!important;margin:0!important;translate:none!important;align-items:flex-start!important}
+}
+/* with room to spare the list lies over the page instead of pushing it, so the words are in the middle of the window, where the pictures leave them space */
+@media (min-width:1320px){
+  html:has(chat-window) bard-sidenav-container>bard-sidenav{position:absolute!important;inset:0 auto 0 0!important;z-index:3!important}
+  html:has(chat-window) bard-sidenav-container>bard-sidenav-content{width:100%!important;max-width:100%!important;flex:1 1 100%!important}
+  html:has(chat-app.side-nav-open) .zero-state-container .top-section-container{padding-inline-start:calc(288px + clamp(40px,5vw,80px))!important}
+  html:has(chat-app.side-nav-open) .input-area-container.is-zero-state{inset-inline-start:calc(274px + clamp(40px,5vw,80px))!important}
+}
+/* the pictures need the room its suggestions take */
+.zero-state-container .scroll-container,zero-state-block-picker{display:none!important}
+
+/* the art gives way to words. See picture.css, it is the same idea */
+@property --dc-room{syntax:"<number>";inherits:false;initial-value:1}
+html{timeline-scope:--dc-talk}
+.conversation-container:last-of-type .user-query-bubble-with-background{view-timeline:--dc-talk block}
+@keyframes dc-room{0%,51%{--dc-room:0}60%,100%{--dc-room:1}}
+@supports (animation-timeline:--dc-talk){html:has(.send-button.stop) :is(body,#app-root,chat-app,main.chat-app)::before,html:has(.send-button.stop) :is(body,#app-root,chat-app,main.chat-app)::after{--dc-room:0;animation-range:entry 100% exit 100%!important}}
+html:has(.send-button.stop):not(:has(.conversation-container:last-of-type .markdown p)) .conversation-container{text-shadow:0 0 2px var(--dc-page),0 0 5px var(--dc-page),0 0 10px var(--dc-page),0 0 18px var(--dc-page)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important}}
+bard-sidenav-content::before,bard-sidenav-content::after,chat-window::before,chat-window::after{z-index:21}

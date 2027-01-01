@@ -1,0 +1,2 @@
+/* Uphill, holding still. Written by tools/port.mjs. */
+#app-root::before,chat-app::before,main.chat-app::before,html:has(.conversation-container) bard-sidenav-content::before,html:has(.conversation-container) chat-window::after,#app-root::after,chat-app::after{animation:none!important;transition:none!important}

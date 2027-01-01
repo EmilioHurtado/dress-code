@@ -1,0 +1,4 @@
+/* Divalicious, holding still. Written by tools/port.mjs. */
+#app-root::before,body::before,chat-app::before,main.chat-app::before,#app-root::after{animation:none!important;transition:none!important}
+chat-app::before{transform:translateX(-34%) rotate(-9deg)}
+main.chat-app::before{transform:translate(40%,5%) rotate(12deg)}

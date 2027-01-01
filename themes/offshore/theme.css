@@ -1,28 +1,25 @@
 /* Offshore. A real sea, a little after sunset, going on whether you ask anything or not.
    The waves are worked out from how wind moves water, then lit and rendered (tools/offshore). The film is ten seconds long and closes without a seam.
    The tide belongs to Claude. It comes in while he thinks and goes out when there are words to read. Words are never under it. */
-@property --dc-tide{syntax:"<length-percentage>";inherits:true;initial-value:112px}
-@property --dc-band{syntax:"<length>";inherits:true;initial-value:84px}
-@property --dc-day{syntax:"<number>";inherits:true;initial-value:.8}
 html[data-mode]{color-scheme:dark;
   --dc-page:#27323a;--dc-panel:#313d45;--dc-deep:#1e282f;--dc-q:#f6efe2;--dc-a:#dcdcd4;--dc-mute:#a2adb0;--dc-head:#e2c4a0;--dc-mark:#a98d72;--dc-sheet:#313d45;--dc-line:#61727a;--dc-code-tint:#172026;
   --dc-read:Charter,"Bitstream Charter",Georgia,Cambria,serif;--dc-show:Optima,Candara,"Noto Sans",source-sans-pro,sans-serif;
   --dc-sw:max(100vw,152vh);--dc-clouds:0;--dc-glow:linear-gradient(#27323a00,#3a464f 34%,#5d676f 58%,#8c8583 80%,#bba48f 95%,#cdb298);
-  /* the tide, how tall the last light is, and how light it is out. They change together, once, for every piece of the picture */
-  --dc-tide:112px;--dc-band:84px;--dc-day:.8;transition:--dc-tide 3.4s cubic-bezier(.35,0,.25,1),--dc-band 3.4s,--dc-day 3s}
-html[data-mode]:has(main[data-layout=home]:not([data-holds-transcript])){--dc-tide:29vh;--dc-band:150px;--dc-clouds:1;--dc-day:1}
+  /* the tide, how tall the last light is, and how light it is out. They change at once, and each piece of the picture moves to its new place by itself,
+     all at the same pace. Moving the numbers instead would make the browser go over every word in the chat, sixty times a second */
+  --dc-tide:112px;--dc-band:84px;--dc-day:.8;--dc-flow:3.4s cubic-bezier(.35,0,.25,1)}
+html[data-mode]:has(:is(main[data-layout=home]:not([data-holds-transcript]),[data-code-composer-column=landing])){--dc-tide:29vh;--dc-band:150px;--dc-clouds:1;--dc-day:1}
 html[data-mode]:has(main[data-holds-transcript] #dock[data-busy=true]):not(:has(article[data-perf-row-streaming=true] .standard-markdown)){--dc-tide:38vh;--dc-band:130px;--dc-clouds:1;--dc-day:.9}
 /* a notice above the writing line needs a little more water under it */
 html[data-mode]:has(main[data-holds-transcript] #dock [data-cds=Banner]):has(article[data-perf-row-streaming=true] .standard-markdown,#dock:not([data-busy=true])){--dc-tide:168px}
 html[data-mode] body{background:var(--dc-page)!important}
-main span[style*="background-image"][style*="claude-ai/v2/assets"]{filter:saturate(.4) brightness(1.25)}
 
 /* under the film lies one still picture of the same sea, for a browser that can't play it.
    The sea is as wide as the window, and its horizon sits one tide above the bottom edge */
-#root::after{content:"";position:fixed;z-index:-7;pointer-events:none;left:0;top:0;width:var(--dc-sw);height:calc(var(--dc-sw)*.3125);background:var(--dc-of-sea) 0 0/100% 100% no-repeat,var(--dc-of-still) 0 0/100% 100% no-repeat;filter:brightness(var(--dc-day));transform:translate3d(0,calc(100vh - var(--dc-tide)),0)}
-[data-stage]::before{content:"";position:fixed;z-index:-8;pointer-events:none;left:0;right:0;top:-50vh;height:50vh;background:var(--dc-of-sky) 50% 100%/100% 100% no-repeat;opacity:var(--dc-clouds);-webkit-mask-image:linear-gradient(transparent,#000 34%);mask-image:linear-gradient(transparent,#000 34%);transition:opacity 2.6s;transform:translate3d(0,calc(100vh - var(--dc-tide) + 2px),0)}
+#root::after{content:"";position:fixed;z-index:-7;pointer-events:none;left:0;top:0;width:var(--dc-sw);height:calc(var(--dc-sw)*.3125);background:var(--dc-of-sea) 0 0/100% 100% no-repeat,var(--dc-of-still) 0 0/100% 100% no-repeat;filter:brightness(var(--dc-day));transform:translate3d(0,calc(100vh - var(--dc-tide)),0);transition:transform var(--dc-flow),filter 3s}
+[data-stage]::before{content:"";position:fixed;z-index:-8;pointer-events:none;left:0;right:0;top:-50vh;height:50vh;background:var(--dc-of-sky) 50% 100%/100% 100% no-repeat;opacity:var(--dc-clouds);-webkit-mask-image:linear-gradient(transparent,#000 34%);mask-image:linear-gradient(transparent,#000 34%);transition:opacity 2.6s,transform var(--dc-flow);transform:translate3d(0,calc(100vh - var(--dc-tide) + 2px),0)}
 /* when there are words to read the clouds go and a low band of light stays */
-[data-column]::before{content:"";position:fixed;z-index:-9;pointer-events:none;left:0;right:0;top:-150px;height:150px;background:var(--dc-glow) 0 100%/100% var(--dc-band) no-repeat;filter:brightness(var(--dc-day));transform:translate3d(0,calc(100vh - var(--dc-tide) + 2px),0)}
+[data-column]::before{content:"";position:fixed;z-index:-9;pointer-events:none;left:0;right:0;top:-150px;height:150px;background:var(--dc-glow) 0 100%/100% var(--dc-band) no-repeat;filter:brightness(var(--dc-day));transform:translate3d(0,calc(100vh - var(--dc-tide) + 2px),0);transition:transform var(--dc-flow),background-size var(--dc-flow),filter 3s}
 [data-greeting-line]{font-weight:400!important;letter-spacing:-.02em!important}
 .cds-message-bubble{font-weight:500!important}
 article .standard-markdown :is(h1,h2,h3,h4){font-weight:500!important}
@@ -30,10 +27,25 @@ article .standard-markdown :is(h1,h2,h3,h4){font-weight:500!important}
 /* in a chat the words come right down to the writing line and go out just above it. This is the same sea again, in front of them,
    as wide as the page so that it has no sides, and lit by the same numbers so that it has no top */
 #dock::before,main[data-layout=home]:not([data-holds-transcript]) #dock::after{background:none!important}
-main[data-holds-transcript] #dock::after{inset:-32px -9px 0!important;pointer-events:none;filter:brightness(var(--dc-day));background:var(--dc-of-sea) -53px calc(100% + var(--dc-sw)*.3125 - var(--dc-tide))/var(--dc-sw) calc(var(--dc-sw)*.3125) no-repeat,var(--dc-of-still) -53px calc(100% + var(--dc-sw)*.3125 - var(--dc-tide))/var(--dc-sw) calc(var(--dc-sw)*.3125) no-repeat,var(--dc-glow) 0 calc(100% - var(--dc-tide) + 2px)/100% var(--dc-band) no-repeat,rgb(from var(--dc-page) calc(r/var(--dc-day)) calc(g/var(--dc-day)) calc(b/var(--dc-day)))!important;-webkit-mask-image:linear-gradient(transparent,#000 32px);mask-image:linear-gradient(transparent,#000 32px)}
+main[data-holds-transcript] #dock::after{inset:-32px -9px 0!important;pointer-events:none;filter:brightness(var(--dc-day));transition:background-position var(--dc-flow),background-size var(--dc-flow),background-color 3s,filter 3s;background:var(--dc-of-sea) calc(var(--dc-rail,53px)*-1) calc(100% + var(--dc-sw)*.3125 - var(--dc-tide))/var(--dc-sw) calc(var(--dc-sw)*.3125) no-repeat,var(--dc-of-still) calc(var(--dc-rail,53px)*-1) calc(100% + var(--dc-sw)*.3125 - var(--dc-tide))/var(--dc-sw) calc(var(--dc-sw)*.3125) no-repeat,var(--dc-glow) 0 calc(100% - var(--dc-tide) + 2px)/100% var(--dc-band) no-repeat,rgb(from var(--dc-page) calc(r/var(--dc-day)) calc(g/var(--dc-day)) calc(b/var(--dc-day)))!important;-webkit-mask-image:linear-gradient(transparent,#000 32px);mask-image:linear-gradient(transparent,#000 32px)}
 main[data-holds-transcript] #dock#dock [data-cds-part=composer-card],fieldset[data-form=new] [data-cds-part=composer-card]{background:none!important;box-shadow:none!important}
 [data-cds-part=composer-card]::after{background-color:#84959b!important}
 #dock [data-testid=chat-input],#dock [data-cds=Banner]{text-shadow:0 1px 6px #121b21cc}
 nav[aria-label=Sidebar]:not([data-closed],[data-cut-down],[data-cut-down] *){background:color-mix(in srgb,var(--dc-panel) 96%,transparent)!important}
 /* a still sea for anyone who has asked their computer for less motion */
-@media (prefers-reduced-motion:reduce){html[data-mode]{--dc-of-sea:var(--dc-of-still);transition:none}}
+@media (prefers-reduced-motion:reduce){html[data-mode]{--dc-of-sea:var(--dc-of-still);--dc-flow:0s}}
+/* in the app: scroll up to read and the tide goes out, come back and it comes in. It stays low when your words reach down to it */
+html[data-mode][data-dc-away]{--dc-tide:-90px!important;--dc-clouds:0!important}
+html[data-mode][data-dc-full]{--dc-tide:112px!important;--dc-clouds:0!important}
+/* the iPhone app plays the same sea as a real film, which the phone has a special part for. Then the pictures here can stay still */
+html[data-dc-film]{--dc-of-sea:none}
+html[data-dc-film] #dock::after{z-index:-2!important}
+[data-dc-film=far],[data-dc-film=near] video{pointer-events:none;width:var(--dc-sw);height:calc(var(--dc-sw)*.3125);object-fit:fill;filter:brightness(var(--dc-day));transition:transform var(--dc-flow),filter 3s}
+[data-dc-film=far]{position:fixed;z-index:-7;left:0;top:0;transform:translate3d(0,calc(100vh - var(--dc-tide)),0)}
+[data-dc-film=near]{position:absolute;z-index:-1;inset:-12px -40px 0;overflow:hidden;pointer-events:none;-webkit-mask-image:linear-gradient(transparent,#000 15px);mask-image:linear-gradient(transparent,#000 15px)}
+[data-dc-film=near] video{position:absolute;left:var(--dc-film-x,31px);bottom:calc(var(--dc-sw)*-.3125);transform:translate3d(0,calc(0px - var(--dc-tide)),0)}
+main:not([data-holds-transcript]) [data-dc-film=near]{display:none}
+/* the piece of sea under the writing line continues the one behind it: --dc-rail is how far in from the left the line's own corner of the page begins */
+@media (max-width:639px){html{--dc-rail:-9px}}
+html:has(chat-window){--dc-rail:-9px}
+@media (max-width:1319px){html:has(chat-app.side-nav-open){--dc-rail:279px}}

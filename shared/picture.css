@@ -11,15 +11,21 @@ html[data-mode] nav[aria-label=Sidebar]:is([data-closed],[data-cut-down],[data-c
 /* the home screen has no bar either */
 html[data-mode] main[data-layout=home]:not([data-holds-transcript]) header,html[data-mode] main[data-layout=home]:not([data-holds-transcript]) header::before,html[data-mode] main[data-layout=home]:not([data-holds-transcript]) header::after{background:none!important;box-shadow:none!important;border-color:transparent!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
 /* when a notice pushes the greeting up, leave it where it landed */
-html[data-mode] main[data-layout=home]:not([data-holds-transcript]):has(#dock [data-cds=Banner]) [data-greets]{translate:0 -12px!important}
+@media (min-width:640px){html[data-mode] main[data-layout=home]:not([data-holds-transcript]):has(#dock [data-cds=Banner]) [data-greets]{translate:0 -12px!important}}
+@media (max-width:639px){html[data-mode] main[data-layout=home]:not([data-holds-transcript]) [data-greets][data-greets]{translate:0 -18px!important}}
 
 /* no bar across the top. The words themselves fade out before they reach the title */
 html[data-mode] main[data-holds-transcript]>header,html[data-mode] main[data-holds-transcript]>header::before,html[data-mode] main[data-holds-transcript]>header::after,html[data-mode] [data-stage] main header[data-heads-rows]::before{background:none!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
 main[data-holds-transcript] [data-autoscroll-container]{-webkit-mask-image:linear-gradient(transparent 34px,#000 76px);mask-image:linear-gradient(transparent 34px,#000 76px)}
 @media (max-width:639px){main[data-holds-transcript] [data-autoscroll-container]{-webkit-mask-image:linear-gradient(transparent 38px,#000 52px);mask-image:linear-gradient(transparent 38px,#000 52px)}}
 
+/* Claude in a window of its own has a bar on top in the page's color. The picture starts in that color, so there is no edge between them */
+@media (min-width:640px){html::before{content:"";position:fixed;z-index:-2;pointer-events:none;inset:0 0 auto;height:72px;background:linear-gradient(var(--dc-page),color-mix(in srgb,var(--dc-page) 62%,transparent) 42%,transparent)}}
+
 /* notices are written on the picture too */
 html[data-mode] #dock [data-cds=Banner][data-cds]{background:none!important;box-shadow:none!important;border-color:transparent!important}
+html[data-mode] main[data-holds-transcript] #dock [data-cds=Banner][data-cds]{background:var(--dc-page)!important;box-shadow:0 0 14px 12px var(--dc-page)!important}
+@media (max-width:639px){html[data-mode] main[data-holds-transcript] #dock [data-cds=Banner][data-cds]{box-shadow:0 0 14px 12px var(--dc-page),-44px 0 10px 8px var(--dc-page),44px 0 10px 8px var(--dc-page)!important}}
 html[data-mode] #dock :has(>[data-cds=Banner]),html[data-mode] #dock :has(>*>[data-cds=Banner]),html[data-mode] #dock :has(>[data-cds=Banner])::before,html[data-mode] #dock [data-cds=Banner]::before,html[data-mode] #dock [data-cds=Banner]::after{background:none!important;box-shadow:none!important;border-color:transparent!important}
 
 /* ---- words win ----
@@ -29,9 +35,16 @@ html[data-mode] #dock :has(>[data-cds=Banner]),html[data-mode] #dock :has(>*>[da
    In every other case it is 0: a long question, several in a row, something sent while he was busy, or you scrolled up to read. */
 @property --dc-room{syntax:"<number>";inherits:false;initial-value:1}
 html{timeline-scope:--dc-talk}
-:nth-last-child(1 of :has(>article[data-perf-row=human]))>article:nth-last-child(1 of article[data-perf-row=human]){view-timeline:--dc-talk block}
-@keyframes dc-room{0%,58%{--dc-room:0}72%,100%{--dc-room:1}}
-@supports (animation-timeline:--dc-talk){html:has(main[data-holds-transcript] #dock[data-busy=true]) :is(#root,[data-engine],[data-stage],[data-column])::before,html:has(main[data-holds-transcript] #dock[data-busy=true]) :is(#root,[data-engine],[data-stage],[data-column])::after{--dc-room:0}}
+/* the last thing there is: your question, or the list of steps under it. The longer it gets, or the lower it sits, the sooner the picture steps aside */
+article[data-perf-row-streaming=true],html:not(:has(article[data-perf-row-streaming=true])) :nth-last-child(1 of :has(>article[data-perf-row=human]))>article:nth-last-child(1 of article[data-perf-row=human]){view-timeline:--dc-talk block}
+/* how far the end of it is from the bottom of the page. Above the middle there is room, below it there isn't */
+@keyframes dc-room{0%,51%{--dc-room:0}60%,100%{--dc-room:1}}
+@supports (animation-timeline:--dc-talk){html:has(main[data-holds-transcript] #dock[data-busy=true]) :is(#root,[data-engine],[data-stage],[data-column])::before,html:has(main[data-holds-transcript] #dock[data-busy=true]) :is(#root,[data-engine],[data-stage],[data-column])::after{--dc-room:0;animation-range:entry 100% exit 100%!important}}
 /* and whatever is still behind them, your question and the first signs of an answer stay easy to read */
 html:has(main[data-holds-transcript] #dock[data-busy=true]):not(:has(article[data-perf-row-streaming=true] .standard-markdown)) [data-turns]{text-shadow:0 0 2px var(--dc-page),0 0 5px var(--dc-page),0 0 10px var(--dc-page),0 0 18px var(--dc-page)}
 html:has(main[data-holds-transcript] #dock[data-busy=true]):not(:has(article[data-perf-row-streaming=true] .standard-markdown)) [data-cds=TurnStatus] .cds-row-label *{color:var(--dc-a)!important}
+/* while it thinks, everything small is as bright as the words, and nothing is drawn see-through for a shimmer: over a picture only its shadow would be left */
+html{--dc-soft:var(--dc-mute)}
+html:has(main[data-holds-transcript] #dock[data-busy=true]) main{--dc-mute:var(--dc-a);--cds-text-secondary:var(--dc-a)!important;--cds-text-muted:var(--dc-a)!important;--cds-text-tertiary:var(--dc-a)!important;--cds-text-disabled:var(--dc-a)!important}
+html:has(main[data-holds-transcript] #dock[data-busy=true]) main #dock{--dc-mute:var(--dc-soft);--cds-text-secondary:var(--dc-soft)!important;--cds-text-muted:var(--dc-soft)!important;--cds-text-tertiary:var(--dc-soft)!important;--cds-text-disabled:var(--dc-soft)!important}
+html:has(main[data-holds-transcript] #dock[data-busy=true]):not(:has(article[data-perf-row-streaming=true] .standard-markdown)) :is(article[data-perf-row-streaming=true],[data-cds=TurnStatus]) :not(svg,svg *,[style*=background-image]),html:has(main[data-holds-transcript] #dock[data-busy=true]):not(:has(article[data-perf-row-streaming=true] .standard-markdown)) [data-turns] :is([class*=shimmer],[class*=clip-text],[style*=background-clip]){color:var(--dc-a)!important;-webkit-text-fill-color:var(--dc-a)!important;background-image:none!important}

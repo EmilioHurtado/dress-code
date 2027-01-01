@@ -1,11 +1,11 @@
-import { themes, saved, mine, wear, refresh, open, small, pageOf, copyPage, chatgptToo, CHATGPT_TOO } from './wear.js';
+import { themes, saved, mine, wear, refresh, open, small, pageOf, copyPage, too, TOO } from './wear.js';
 import { label, mini } from './dress.js';
 
 const $ = s => document.querySelector(s);
 const el = (tag, props = {}, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids); return e; };
 
 const now = await saved(), ours = await themes(), yours = await mine(), here = await chrome.windows?.getCurrent?.() ?? { type: 'normal' };
-$('#quiet').checked = now.quiet; $('#move').checked = !now.still; $('#chatgpt').checked = await chatgptToo();
+$('#quiet').checked = now.quiet; $('#move').checked = !now.still;
 const card = (id, name, face) => el('label', { className: 'look' }, el('input', { type: 'radio', name: 'theme', value: id, checked: id === now.theme }), face, el('b', {}, name));
 for (const [id, d] of Object.entries(yours)) $('#themes').append(card(id, d.name, mini(d)));
 for (const t of ours) $('#themes').append(card(t.id, t.name, el('img', { src: `themes/${t.id}/preview.webp`, alt: '' })));
@@ -19,13 +19,15 @@ const credit = async id => {
 };
 await credit(now.theme);
 
-// ChatGPT is a second site, so the browser asks you about it, in its own words. Turning it off gives the permission back.
-$('#chatgpt').addEventListener('change', async e => {
-  e.stopPropagation();
-  const box = e.target, on = box.checked;
-  box.checked = on ? await chrome.permissions.request(CHATGPT_TOO) : !(await chrome.permissions.remove(CHATGPT_TOO));
-  $('#chatgpt-said').textContent = box.checked ? 'On. Open ChatGPT, or refresh it, to see it.' : 'Off. ChatGPT goes back to its own look when you refresh it.';
-});
+// ChatGPT and Gemini are other sites, so the browser asks you about them, in its own words. Turning one off gives the permission back.
+for (const [id, name] of [['chatgpt', 'ChatGPT'], ['gemini', 'Gemini']]) {
+  const box = $(`#${id}`); box.checked = await too(id);
+  box.addEventListener('change', async e => {
+    e.stopPropagation();
+    box.checked = box.checked ? await chrome.permissions.request(TOO[id]) : !(await chrome.permissions.remove(TOO[id]));
+    $(`#${id}-said`).textContent = box.checked ? `On. Open ${name}, or refresh it, to see it.` : `Off. ${name} goes back to its own look when you refresh it.`;
+  });
+}
 $('form').addEventListener('change', async () => {
   const theme = $('[name=theme]:checked').value;
   credit(theme);

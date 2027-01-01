@@ -27,9 +27,14 @@
    "shared/page.css",
    "shared/picture.css",
    "themes/offshore/art.css",
-   "themes/offshore/theme.css"
+   "themes/offshore/theme.css",
+   "themes/offshore/sign.css"
   ],
-  "pose": true
+  "pose": true,
+  "film": {
+   "file": "themes/offshore/sea.mp4",
+   "off": "--dc-of-sea"
+  }
  },
  {
   "id": "your-majesty",
@@ -82,7 +87,138 @@
    "shared/page.css",
    "shared/picture.css",
    "themes/your-majesty/art.css",
-   "themes/your-majesty/theme.css"
+   "themes/your-majesty/theme.css",
+   "themes/your-majesty/sign.css"
+  ],
+  "pose": true
+ },
+ {
+  "id": "swallowed",
+  "name": "Swallowed",
+  "line": "Ask something and you get eaten: six painted mouths, one inside the other, all the way down.",
+  "tags": [
+   "funny",
+   "alive",
+   "dark"
+  ],
+  "by": {
+   "name": "Emilio",
+   "link": "https://github.com/EmilioHurtado",
+   "about": "I make outfits for AI out of old paintings, and I started Dress Code.",
+   "user": "EmilioHurtado"
+  },
+  "source": [
+   {
+    "title": "Self-Portrait, Yawning",
+    "artist": "Joseph Ducreux",
+    "year": "by 1783",
+    "keeper": "The J. Paul Getty Museum",
+    "link": "https://commons.wikimedia.org/wiki/File:Joseph_Ducreux_(French)_-_Self-Portrait,_Yawning_-_Google_Art_Project.jpg"
+   },
+   {
+    "title": "The Mouth of Hell, Hours of Catherine of Cleves",
+    "artist": "Master of Catherine of Cleves",
+    "year": "about 1440",
+    "keeper": "The Morgan Library & Museum",
+    "link": "https://commons.wikimedia.org/wiki/File:Creatures_detail,_from-_Master_of_Catherine_of_Cleves_-_Mouth_of_Hell;_Final_Absolution_-_Google_Art_Project_(cropped).jpg"
+   },
+   {
+    "title": "The Beast Acheron, The Visions of the Knight Tondal",
+    "artist": "Simon Marmion",
+    "year": "1475",
+    "keeper": "The J. Paul Getty Museum",
+    "link": "https://commons.wikimedia.org/wiki/File:Simon_Marmion_(Flemish,_active_1450_-_1489)_-_The_Beast_Acheron_-_Google_Art_Project.jpg"
+   },
+   {
+    "title": "The Bitter Potion",
+    "artist": "Adriaen Brouwer",
+    "year": "about 1636–1638",
+    "keeper": "Städel Museum",
+    "link": "https://commons.wikimedia.org/wiki/File:The_Bitter_Potion_(SM_1076).png"
+   },
+   {
+    "title": "The hellmouth, set design from Il Pomo d’Oro",
+    "artist": "Mathäus Küsel, after Ludovico Ottavio Burnacini",
+    "year": "1668",
+    "keeper": "The Metropolitan Museum of Art",
+    "link": "https://www.metmuseum.org/art/collection/search/341709"
+   },
+   {
+    "title": "Humpback anglerfish, Die Tiefsee-Fische",
+    "artist": "August Brauer",
+    "year": "1906",
+    "keeper": "Scan on Wikimedia Commons",
+    "link": "https://commons.wikimedia.org/wiki/File:Humpback_anglerfish.png"
+   }
+  ],
+  "cause": {
+   "name": "Operation Smile, free surgery for children born with a cleft",
+   "link": "https://www.operationsmile.org/"
+  },
+  "making": {
+   "text": "Each mouth was given a jaw that opens and the next picture was hung inside it. The fall ends where it starts, so it never has to stop. The teeth around the page were pulled from the anglerfish, one by one.",
+   "link": "https://github.com/EmilioHurtado/dress-code/tree/main/tools/swallowed"
+  },
+  "css": [
+   "shared/colors.css",
+   "shared/page.css",
+   "shared/picture.css",
+   "themes/swallowed/art.css",
+   "themes/swallowed/theme.css",
+   "themes/swallowed/sign.css"
+  ],
+  "film": [
+   {
+    "file": "themes/swallowed/home.mp4",
+    "off": "--dc-sw-yawn",
+    "when": "home"
+   },
+   {
+    "file": "themes/swallowed/busy.mp4",
+    "off": "--dc-sw-fall",
+    "when": "busy"
+   }
+  ],
+  "pose": true
+ },
+ {
+  "id": "vellum",
+  "name": "Vellum",
+  "line": "Ink on real calfskin from 1475, set the way reading studies suggest. For when you have a lot to read.",
+  "tags": [
+   "calm",
+   "light"
+  ],
+  "by": {
+   "name": "Emilio",
+   "link": "https://github.com/EmilioHurtado",
+   "about": "I make outfits for AI out of old paintings, and I started Dress Code.",
+   "user": "EmilioHurtado"
+  },
+  "source": [
+   {
+    "title": "The Visions of the Knight Tondal, fol. 17: the margin",
+    "artist": "Simon Marmion",
+    "year": "1475",
+    "keeper": "The J. Paul Getty Museum",
+    "link": "https://commons.wikimedia.org/wiki/File:Simon_Marmion_(Flemish,_active_1450_-_1489)_-_The_Beast_Acheron_-_Google_Art_Project.jpg"
+   }
+  ],
+  "cause": {
+   "name": "Bookshare, books for people with reading barriers",
+   "link": "https://www.bookshare.org/"
+  },
+  "making": {
+   "text": "The same leaf that has the Beast Acheron on it has a wide, empty margin and a thistle in lapis and gold. Dark ink, a warm page, big letters, short lines and a light that breathes slowly while Claude thinks. What the studies say, and what they don’t, is written down.",
+   "link": "https://github.com/EmilioHurtado/dress-code/blob/main/docs/vellum.md"
+  },
+  "css": [
+   "shared/colors.css",
+   "shared/page.css",
+   "shared/picture.css",
+   "themes/vellum/art.css",
+   "themes/vellum/theme.css",
+   "themes/vellum/sign.css"
   ],
   "pose": true
  },
@@ -129,7 +265,8 @@
    "shared/page.css",
    "shared/picture.css",
    "themes/divalicious/art.css",
-   "themes/divalicious/theme.css"
+   "themes/divalicious/theme.css",
+   "themes/divalicious/sign.css"
   ],
   "pose": true
  },
@@ -176,7 +313,8 @@
    "shared/page.css",
    "shared/picture.css",
    "themes/company/art.css",
-   "themes/company/theme.css"
+   "themes/company/theme.css",
+   "themes/company/sign.css"
   ]
  },
  {
@@ -215,7 +353,8 @@
    "shared/page.css",
    "shared/picture.css",
    "themes/nocturne/art.css",
-   "themes/nocturne/theme.css"
+   "themes/nocturne/theme.css",
+   "themes/nocturne/sign.css"
   ]
  },
  {
@@ -254,7 +393,8 @@
    "shared/page.css",
    "shared/picture.css",
    "themes/fern/art.css",
-   "themes/fern/theme.css"
+   "themes/fern/theme.css",
+   "themes/fern/sign.css"
   ]
  },
  {
@@ -293,7 +433,8 @@
    "shared/page.css",
    "shared/picture.css",
    "themes/rubric/art.css",
-   "themes/rubric/theme.css"
+   "themes/rubric/theme.css",
+   "themes/rubric/sign.css"
   ]
  },
  {
@@ -332,7 +473,8 @@
    "shared/page.css",
    "shared/picture.css",
    "themes/uphill/art.css",
-   "themes/uphill/theme.css"
+   "themes/uphill/theme.css",
+   "themes/uphill/sign.css"
   ],
   "pose": true
  },
@@ -379,7 +521,8 @@
    "shared/page.css",
    "shared/picture.css",
    "themes/eight-arms/art.css",
-   "themes/eight-arms/theme.css"
+   "themes/eight-arms/theme.css",
+   "themes/eight-arms/sign.css"
   ],
   "pose": true
  },
@@ -419,7 +562,8 @@
    "shared/page.css",
    "shared/picture.css",
    "themes/night-road/art.css",
-   "themes/night-road/theme.css"
+   "themes/night-road/theme.css",
+   "themes/night-road/sign.css"
   ],
   "pose": true
  },
@@ -459,7 +603,8 @@
    "shared/page.css",
    "shared/picture.css",
    "themes/heavy-lifting/art.css",
-   "themes/heavy-lifting/theme.css"
+   "themes/heavy-lifting/theme.css",
+   "themes/heavy-lifting/sign.css"
   ],
   "pose": true
  },
@@ -500,7 +645,8 @@
    "shared/picture.css",
    "themes/heavy-lifting/art.css",
    "themes/heavy-lifting/theme.css",
-   "themes/night-shift/theme.css"
+   "themes/night-shift/theme.css",
+   "themes/night-shift/sign.css"
   ],
   "pose": true
  },
@@ -526,7 +672,8 @@
   },
   "css": [
    "shared/page.css",
-   "themes/quiet-page/theme.css"
+   "themes/quiet-page/theme.css",
+   "themes/quiet-page/sign.css"
   ]
  }
 ]

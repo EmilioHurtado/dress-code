@@ -26,6 +26,15 @@ article pre,article pre>code{color:#ebdbb2!important;font-size:14.5px}
 [data-cds=TurnStatus] .cds-row-label,[data-cds=TurnStatus] .cds-row-label *{font-size:13px!important;color:var(--dc-mute)!important}
 [data-cds=TurnStatus]:hover .cds-row-label *{color:var(--dc-a)!important}
 
+/* The sign that Claude is working is a long strip of small drawings behind a window, one drawing tall, and Claude slides it past in steps.
+   Ours lies in the same place but keeps its own time: --dc-sign is the strip, --dc-sign-n how many drawings are in it, --dc-sign-time how long one round takes.
+   Without one it is our bow tie, in the colors of the theme */
+main span[style*="background-image"][style*="claude-ai/v2/assets"]{height:auto!important;aspect-ratio:1!important;transform:none!important;translate:none!important;animation:dc-sign var(--dc-sign-time,5s) steps(var(--dc-sign-n,40),jump-none) infinite!important;background-image:var(--dc-sign,linear-gradient(var(--dc-head),var(--dc-head)))!important;background-repeat:no-repeat!important;filter:none!important;background-size:100% calc(var(--dc-sign-n,40)*100%)!important;-webkit-mask:var(--dc-sign-shape,var(--dc-sign-tie,none)) 0 0/100% calc(var(--dc-sign-n,40)*100%) no-repeat;mask:var(--dc-sign-shape,var(--dc-sign-tie,none)) 0 0/100% calc(var(--dc-sign-n,40)*100%) no-repeat}
+@keyframes dc-sign{from{background-position:0 0;-webkit-mask-position:0 0;mask-position:0 0}to{background-position:0 100%;-webkit-mask-position:0 100%;mask-position:0 100%}}
+/* a picture you open gets the page to itself. Without this the chat shows through behind it */
+[role=dialog][data-cds-overlay]:has([data-testid=close-file-preview]){background:color-mix(in srgb,var(--dc-page) 12%,#0c0b0b)!important}
+[role=dialog][data-cds-overlay]:has([data-testid=close-file-preview]) img{border-radius:8px}
+@media (prefers-reduced-motion:no-preference){[role=dialog][data-cds-overlay]:has([data-testid=close-file-preview]) img{animation:dc-open-up .34s cubic-bezier(.2,.8,.2,1) both}@keyframes dc-open-up{from{opacity:0;scale:.95}}}
 /* green means one thing: something is happening */
 /* new words arrive warm and cool down */
 @keyframes dc-warm{from{color:var(--dc-mark)}}
@@ -59,7 +68,8 @@ main header button[aria-label*="rename"] *{font:inherit!important}
 nav[aria-label=Sidebar] :is(.kr-name,.kp-label,.kf-word,.cds-fade-words){font:400 16px/1.35 var(--dc-read)!important}
 nav[aria-label=Sidebar] .kf-item[data-current]{background:none!important}
 nav[aria-label=Sidebar] .kf-item[data-current] :is(.kr-name,.kp-label){font-weight:700!important;color:var(--dc-q)!important}
-[data-greeting-line]{font-family:var(--dc-show)!important;font-size:clamp(34px,3.6vw,54px)!important;letter-spacing:-.025em;color:var(--dc-q)}
+[data-greeting-line]{font-family:var(--dc-show)!important;font-size:clamp(34px,3.6vw,54px)!important;letter-spacing:-.025em;color:var(--dc-q)!important}
+[data-new-page-greeting-text]{-webkit-text-fill-color:var(--dc-q)}
 html[data-mode] [data-new-page-greeting-spark][data-new-page-greeting-spark] svg,html[data-mode] [data-new-page-greeting-spark][data-new-page-greeting-spark] svg path{fill:var(--dc-mark)!important}
 
 /* chat names wrap to two lines instead of being cut off */
@@ -78,6 +88,21 @@ main[data-layout=home]:not([data-holds-transcript]) [data-greets] div{text-align
 [data-greeting-seat]{justify-content:flex-start!important}
 fieldset[data-form=new] [data-cds=ChatComposerEditor],fieldset[data-form=new] [data-cds=ChatComposerEditor]>*{min-height:36px!important}
 
+/* on a phone it is as big as a title should be, and it and the star start where you write */
+@media (max-width:639px){
+  main[data-layout=home]:not([data-holds-transcript]) [data-greets]>*{padding-inline:32px 20px!important}
+  main[data-layout=home]:not([data-holds-transcript]) [data-greets]>*>*{padding-inline:0!important}
+  [data-new-page-greeting-text]{font-size:35px!important;line-height:1.12!important;text-wrap:balance}
+  main[data-layout=home]:not([data-holds-transcript]) [data-new-page-greeting-spark]{translate:calc(47px - 50vw) 0!important}
+  /* a notice belongs at the top, like any other notice on a phone, and not on top of the picture */
+  html[data-mode] main[data-layout=home]:not([data-holds-transcript]) #dock [data-cds-dock-card]{animation:none!important;transform:none!important}
+  html[data-mode] main[data-layout=home]:not([data-holds-transcript]) #dock [data-cds=Banner]{position:fixed!important;inset:calc(env(safe-area-inset-top) + 52px) 20px auto!important;z-index:5}
+}
+
+/* the page where you sign in */
+html:has([data-signin-column]) .root>div,[data-signin-nav] nav{background:var(--dc-page)!important}
+[data-signin-heading]{font-family:var(--dc-show)!important;color:var(--dc-q)!important}
+
 /* the scroll button waits in the margin, off the words */
 @media (min-width:1100px){#root:not(:has([data-pane-split])) button[aria-label="Scroll to bottom"]{translate:412px 0}}
 
@@ -95,6 +120,25 @@ fieldset[data-form=new] [data-cds-part=composer-card]::after{inset-inline:16px!i
 [data-testid=code-prompt-input]{font:400 17px/1.5 var(--dc-read)!important}
 /* Code tab side panels: warm, not blue */
 html[data-mode=dark][data-mode] [data-pane-root][data-code-theme-ground]{--cds-surface-0:#1d2021!important;--cds-surface-1:#242322!important;--cds-surface-panel:#242322!important;--cds-page-bg:#242322!important;--pane-tabs-ground:#242322!important;background-color:#242322!important}
+/* a new piece of work in Code is a home page too: the theme shows, the writing line is at the bottom, and there is no little orange animal on it */
+[data-testid=start-card-clawd]{display:none!important}
+html[data-mode]:has([data-code-composer-column=landing]) :is(main[data-perf-region=main],[data-tile-overflow-anchor],[data-testid=primary-pane],[data-code-composer-column=landing] [data-cds-part=composer-card],[data-testid=environment-bar-row] div){background:none!important}
+html[data-mode] [data-code-composer-column=landing] [data-cds=Banner][data-cds]{background:none!important;box-shadow:none!important;border-color:transparent!important;outline:0!important}
+html[data-mode] [data-code-composer-column=landing] :is([data-cds=Banner],[data-testid=environment-bar-row]) :is(span,p,div){text-shadow:0 0 2px var(--dc-page),0 0 6px var(--dc-page),0 0 12px var(--dc-page),0 0 18px var(--dc-page)}
+html[data-mode] [data-code-composer-column=landing] [data-cds=Banner] .text-secondary:not(button){color:var(--dc-a)!important}
+[data-code-composer-column=landing] [data-cds=ChatComposerEditor],[data-code-composer-column=landing] [data-cds=ChatComposerEditor]>*,[data-code-composer-column=landing] [data-testid=code-prompt-input]{min-height:30px!important}
+[data-epitaxy-chat-column]:has(>[data-code-composer-column=landing]){position:absolute!important;inset:auto 0 max(10px,env(safe-area-inset-bottom))!important;margin-inline:auto!important}
+@media (max-width:639px){
+  /* on a phone it stands exactly like the other home page: the greeting at the left, a notice at the top */
+  [data-quiet-greeting] [data-greeting-seat]{justify-content:flex-start!important;padding-inline-start:19px;box-sizing:border-box}
+  [data-quiet-greeting] [data-greeting-line]{text-align:start!important;width:100%}
+  [data-quiet-greeting]{translate:0 8px}
+  html[data-mode] [data-code-composer-column=landing]{contain:none!important}
+  html[data-mode] [data-code-composer-column=landing] [data-cds=Banner][data-cds]{position:fixed!important;inset:48px 12px auto!important;z-index:5;padding:2px 20px!important;gap:6px!important}
+  html[data-mode] [data-code-composer-column=landing] [data-cds=Banner] :is(div,span,p,button){font-size:13px!important;line-height:18px!important}
+  html[data-mode] [data-code-composer-column=landing] .epitaxy-band-enter{animation:none!important;transform:none!important}
+}
+[data-testid=code-prompt-input]{caret-color:var(--dc-head)}
 /* background tasks: each agent is a leaf. Bright is growing, deep is done, outline is still to come */
 html[data-mode] [data-task-piece]{background:var(--dc-sheet)!important}
 [data-task-piece] [data-cds=Separator]{background:transparent!important}
@@ -116,14 +160,42 @@ span:has(>.epitaxy-agent-cell){grid-template-columns:repeat(auto-fill,10px)!impo
 
 /* the chat stops where it ends. Without this the whole page slides on a little, writing line and all, and you see what is under it */
 html,body,[data-autoscroll-container]{overscroll-behavior-y:none!important}
+/* a small window has no lines to spare. Words stay whole until just before the writing line, and go out over the whole width */
+@media (max-width:1000px){
+  html body main[data-holds-transcript] #dock::after{top:-12px!important;-webkit-mask:linear-gradient(transparent,#000 15px)!important;mask:linear-gradient(transparent,#000 15px)!important}
+}
+/* there the row with the model moves up beside the other buttons, and the closed sidebar gives its strip back, so everything is in the middle */
+@media (max-width:1000px) and (pointer:fine){
+  main fieldset[data-form=reply] [data-cds=ChatComposerChin]{margin:-38px 104px 4px 56px!important;padding:0!important;min-height:32px;position:relative;z-index:1;display:flex!important;align-items:center!important;justify-content:space-between!important;gap:10px}
+  main fieldset[data-form=reply] [data-cds=ChatComposerChin] a,main fieldset[data-form=reply] [data-cds=ChatComposerChin] a *{white-space:normal!important;font-size:10.5px!important;line-height:12px!important;max-width:124px;text-align:left}
+}
+@media (max-width:1000px){
+  html:has(nav[aria-label=Sidebar]:is([data-closed],[data-cut-down],[data-cut-down] *):not([role=dialog] *)) main{margin-inline-start:-53px!important}
+  html:has(nav[aria-label=Sidebar]:is([data-closed],[data-cut-down],[data-cut-down] *):not([role=dialog] *)){--dc-rail:-9px}
+  nav[aria-label=Sidebar]:is([data-closed],[data-cut-down],[data-cut-down] *):not([role=dialog] *){z-index:21}
+  nav[aria-label=Sidebar]:is([data-closed],[data-cut-down],[data-cut-down] *):not(:hover){pointer-events:none}
+  nav[aria-label=Sidebar]:is([data-closed],[data-cut-down],[data-cut-down] *) :is(a,button){pointer-events:auto}
+}
 /* on a phone the writing line stands on a plain box. Take the box away, and let the theme fade the words out as it does on a computer */
 @media (max-width:639px){
   html body nav[aria-label=Sidebar]:not([data-closed],[data-cut-down],[data-cut-down] *){background:var(--dc-panel)!important} /* it covers the page there, so nothing should shine through */
   main[data-holds-transcript] #dock#dock{background:none!important;box-shadow:none!important;isolation:isolate;overflow:visible!important}
   #dock>:not([data-cds=Banner]),#dock :has([data-cds-part=composer-card]){background-color:transparent!important}
-  main[data-holds-transcript] #dock::after{content:"";display:block;position:absolute;inset:0;z-index:-1;pointer-events:none;background:var(--cds-surface-1)}
-  /* a screen this small has no lines to spare, so words stay whole until just before the writing line */
-  html body main[data-holds-transcript] #dock::after{top:-12px!important;-webkit-mask:linear-gradient(transparent,#000 15px)!important;mask:linear-gradient(transparent,#000 15px)!important}
+  main[data-holds-transcript] #dock::after{content:"";display:block;position:absolute;inset:0 0 -1px;z-index:-1;pointer-events:none;background:var(--cds-surface-1)}
+  /* a notice takes two small lines, not a sixth of the glass */
+  #dock [data-cds=Banner]{padding:2px 10px!important;gap:6px!important}
+  #dock [data-cds=Banner],#dock [data-cds=Banner] :is(div,span,p,button){font-size:13px!important;line-height:18px!important}
+  #dock [data-cds=Banner]>div{row-gap:1px!important}
+  #dock [data-cds=Banner] [data-cds-part=action] button{height:22px!important;min-height:0!important;padding:0!important;background:none!important}
+  #dock [data-cds=Banner] [data-cds-part=action] .cds-btn-back{display:none!important}
+  #dock [data-cds=Banner] [data-cds-part=action] .cds-btn-content{padding:0!important;text-decoration:underline;text-decoration-color:var(--dc-mute);text-underline-offset:3px;color:var(--dc-head)!important}
+  /* and it waits while Claude thinks, so it doesn't lie on the picture */
+  #dock [data-cds=Banner]{transition:opacity .3s}
+  main[data-holds-transcript] #dock[data-busy=true] [data-cds=Banner][data-banner-variant=neutral]{opacity:0!important;pointer-events:none}
+  /* every button along the top fits */
+  main header [data-action=share]>span:not([data-cds=Icon]){display:none!important}
+  main header [data-action=share]{width:32px!important;min-width:0!important;padding-inline:6px!important}
+  main header [data-activity-peek-zone]{padding-inline:8px!important}
   /* and the small print can be read over any picture */
   #dock :is(p,span,a,small,button):not(:has(svg,img)):not([data-cds-part=composer-card] *){color:var(--dc-a)!important;text-shadow:0 0 2px var(--dc-page),0 0 7px var(--dc-page),0 0 14px var(--dc-page)}
 }

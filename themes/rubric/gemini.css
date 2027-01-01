@@ -1,0 +1,21 @@
+/* Rubric, for Gemini. Written by tools/port.mjs from the theme's own rules. Change those, not this. */
+html:has(body.theme-host){color-scheme:light;
+  --dc-page:#dcd7ca;--dc-panel:#d2ccbd;--dc-deep:#c8c1b0;--dc-q:#17120e;--dc-a:#2a231d;--dc-mute:#625849;--dc-head:#9a2719;--dc-mark:#9a2719;--dc-sheet:#d2ccbd;--dc-line:#a99f8b;
+  --dc-read:"Iowan Old Style","Palatino Linotype",Palatino,"URW Palladio L",Georgia,serif;--dc-show:"Iowan Old Style","Palatino Linotype",Palatino,"URW Palladio L",Georgia,serif}
+html:has(body.theme-host) body{background:var(--dc-rb-skin) 0 0/690px 162px var(--dc-page)!important}
+.user-query-bubble-with-background{position:relative;padding-inline-start:62px!important;padding-block:9px 0!important;min-height:52px;font-weight:600!important;font-size:21px!important}
+.user-query-bubble-with-background::before{content:"";position:absolute;left:0;top:0;width:44px;height:51px;background:var(--dc-rb-q) 0 0/contain no-repeat;pointer-events:none}
+.input-area-container.is-zero-state{position:relative}
+.input-area-container.is-zero-state::before{content:"";position:absolute;z-index:1;left:-74px;top:-6px;width:68px;height:78px;background:var(--dc-rb-q) 0 0/contain no-repeat;pointer-events:none}
+@media (max-width:920px){.input-area-container.is-zero-state::before{display:none}
+}
+.zero-state-container h1{font-weight:400!important;letter-spacing:-.02em!important}
+message-content .markdown :is(h1,h2,h3,h4){color:var(--dc-head)!important;font-weight:600!important}
+message-content .markdown li::marker{color:var(--dc-head)}
+message-content .markdown{font-size:19.5px;line-height:1.6}
+message-content .markdown a{text-decoration-color:var(--dc-head)!important}
+message-content .markdown hr{border-color:var(--dc-line)!important}
+chat-window input-container::after{top:-26px!important;background:var(--dc-rb-skin) 0 0/690px 162px var(--dc-page)!important;-webkit-mask-image:linear-gradient(transparent,#000 30px);mask-image:linear-gradient(transparent,#000 30px)}
+html chat-window input-container.input-gradient-overlay input-area-v2,.input-area-container.is-zero-state input-area-v2{background:none!important;box-shadow:none!important}
+chat-app.side-nav-open bard-sidenav{background:color-mix(in srgb,var(--dc-panel) 96%,transparent)!important}
+#chat-history{scrollbar-color:#8a7f6a66 transparent}

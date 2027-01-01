@@ -5,7 +5,6 @@ html[data-mode]{color-scheme:dark;
   --dc-page:#2c0910;--dc-panel:#44121a;--dc-deep:#1f060a;--dc-q:#fff0c9;--dc-a:#f2e3c7;--dc-mute:#c9a088;--dc-head:#eac262;--dc-mark:#b98a35;--dc-sheet:#44121a;--dc-line:#a87a35;--dc-code-tint:#1f060a;
   --dc-read:Charter,"Bitstream Charter",Georgia,Cambria,serif;--dc-show:Didot,"Bodoni 72","Bodoni MT","Playfair Display",Georgia,serif}
 html[data-mode] body{background:var(--dc-ym-velvet) 0 0/256px,#2c0910!important}
-main span[style*="background-image"][style*="claude-ai/v2/assets"]{filter:hue-rotate(20deg) saturate(1.1) brightness(1.1)}
 .cds-message-bubble{font-family:var(--dc-read)!important;font-size:21px!important}
 article .standard-markdown :is(h1,h2,h3,h4){font-family:var(--dc-read)!important}
 
@@ -56,7 +55,7 @@ html:has(main[data-holds-transcript] #dock[data-busy=true]) [data-column]::after
 @keyframes dc-pop{from{transform:translateY(105%)}to{transform:none}}
 @keyframes dc-toot{0%,100%{transform:none}35%{transform:translateY(-3.5%)}}
 @keyframes dc-lilies{to{transform:translateY(720px)}}
-html:not(:has(main[data-layout=home])) :is([data-stage],[data-column])::before{display:none}
+html:not(:has(:is(main[data-layout=home],[data-code-composer-column=landing]))) :is([data-stage],[data-column])::before{display:none}
 
 /* ---- home ---- */
 [data-greeting-line]{font-weight:400!important;letter-spacing:-.02em!important}
@@ -72,3 +71,7 @@ nav[aria-label=Sidebar]:not([data-closed],[data-cut-down],[data-cut-down] *){bac
 @media (max-width:1100px){html:has(main[data-holds-transcript]) [data-column]::before{opacity:0}}
 :root:has([data-pane-split]) [data-column]::before,:root:has([data-pane-split]) [data-engine=hub]::before{display:none}
 @media (prefers-reduced-motion:reduce){:is(#root,[data-engine],[data-stage],[data-column])::before,:is([data-engine],[data-stage],[data-column])::after{animation:none!important;transition:none!important}[data-stage]::before{transform:translateX(calc(50vw - 50%))}}
+/* ChatGPT before you sign in has its list at the left, where a curtain would hang */
+@media (min-width:640px){html:has(#web-mobile-root) body::after,html:has(.input-area-container.is-zero-state) body::after{display:none}}
+@media (min-width:900px){html:has([data-signin-column]) [data-signin-stack]::before{left:17vw;right:-17vw}}
+@media (min-width:640px){html:has(chat-app.side-nav-open):has(.conversation-container):not(:has(.send-button.stop)) body::after,html:has(chat-app.side-nav-open):has(.conversation-container):not(:has(.send-button.stop)) main.chat-app::before{display:none}}

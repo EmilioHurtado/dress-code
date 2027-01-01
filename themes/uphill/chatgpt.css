@@ -26,7 +26,7 @@ html:has([data-turn-transcript]) main::before{background:var(--dc-up-go) 0 0/240
 @keyframes dc-turn{0%{transform:rotate(0deg)}5%{transform:rotate(18deg)}10%{transform:rotate(36deg)}15%{transform:rotate(54deg)}20%{transform:rotate(72deg)}25%{transform:rotate(90deg)}30%{transform:rotate(108deg)}35%{transform:rotate(126deg)}40%{transform:rotate(144deg)}45%{transform:rotate(162deg)}50%{transform:rotate(180deg)}55%{transform:rotate(198deg)}60%{transform:rotate(216deg)}65%{transform:rotate(234deg)}70%{transform:rotate(252deg)}75%{transform:rotate(270deg)}80%{transform:rotate(288deg)}85%{transform:rotate(306deg)}90%{transform:rotate(324deg)}95%{transform:rotate(342deg)}100%{transform:rotate(360deg)}}
 html:has([data-talvt-turn-state=in_progress] [data-response-body]) #root>div::before,html:has([data-turn-transcript]):not(:has([data-talvt-turn-state=in_progress])) #root>div::before{translate:-118vh 43vh;rotate:-760deg;transition:translate 1.2s cubic-bezier(.6,0,.9,.55),rotate 1.2s cubic-bezier(.6,0,.9,.55),opacity .1s 1.15s}
 html:has([data-talvt-turn-state=in_progress] [data-response-body]) #root>div::after,html:has([data-turn-transcript]):not(:has([data-talvt-turn-state=in_progress])) #root>div::after{translate:-118vh 43vh;transition:translate 1.2s cubic-bezier(.6,0,.9,.55),opacity .1s 1.15s}
-html:not(:has([data-chatgpt-composer])) #root::before,html:not(:has([data-chatgpt-composer])) #root>div::before,html:not(:has([data-chatgpt-composer])) main::before,html:not(:has([data-chatgpt-composer])) body::before,html:not(:has([data-chatgpt-composer])) #root::after,html:not(:has([data-chatgpt-composer])) #root>div::after{display:none}
+html:not(:has([data-chatgpt-composer],#web-mobile-root)) #root::before,html:not(:has([data-chatgpt-composer],#web-mobile-root)) #root>div::before,html:not(:has([data-chatgpt-composer],#web-mobile-root)) main::before,html:not(:has([data-chatgpt-composer],#web-mobile-root)) body::before,html:not(:has([data-chatgpt-composer],#web-mobile-root)) #root::after,html:not(:has([data-chatgpt-composer],#web-mobile-root)) #root>div::after{display:none}
 @media (min-width:640px){main:has([data-streamed-home-composer]) [data-anchor-first-row] :has(>*>:is(h1,h2)){translate:0 -9vh}
 }
 @media (min-width:640px){[data-streamed-home-composer]{translate:0 23vh}
@@ -36,7 +36,7 @@ html:not(:has([data-chatgpt-composer])) #root::before,html:not(:has([data-chatgp
 }
 [data-streamed-home-composer] [data-composer-surface-variant]{background:none!important}
 [data-thread-scroll-footer]::after{top:-40px!important;background:linear-gradient(transparent,var(--dc-page) 46px)!important}
-@media (max-width:639px){[data-thread-scroll-footer]::after{background:var(--dc-page)!important}
+@media (max-width:1000px){[data-thread-scroll-footer]::after{background:var(--dc-page)!important}
 }
 [data-thread-scroll-footer][data-thread-scroll-footer] [data-composer-surface-variant]{background:none!important;box-shadow:none!important}
 main:has([data-turn-transcript]) [data-app-shell-main-pane]::before,main:has([data-turn-transcript]) [data-app-shell-main-pane]::after{content:"";visibility:visible;pointer-events:none;position:absolute;background-repeat:no-repeat}
@@ -58,4 +58,37 @@ html:has([data-streamed-home-composer]){--dc-x:calc(100vw - 470*var(--dc-s));--d
 html:has([data-talvt-turn-state=in_progress]):not(:has([data-talvt-turn-state=in_progress] [data-response-body])){--dc-y:31vh}
 }
 @media (prefers-reduced-motion:reduce){#root::before,#root>div::before,main::before,main:has([data-turn-transcript]) [data-app-shell-main-pane]::before,main:has([data-turn-transcript]) [data-app-shell-main-pane]::after,#root::after,#root>div::after{animation:none!important;transition:none!important}
+}
+@media (max-width:1319px){html:has(chat-app.side-nav-open):has(.conversation-container):not(:has(.send-button.stop)) #app-root::before,html:has(chat-app.side-nav-open):has(.conversation-container):not(:has(.send-button.stop)) #app-root::after,html:has(chat-app.side-nav-open):has(.conversation-container):not(:has(.send-button.stop)) body::before,html:has(chat-app.side-nav-open):has(.conversation-container):not(:has(.send-button.stop)) chat-app::before,html:has(chat-app.side-nav-open):has(.conversation-container):not(:has(.send-button.stop)) chat-app::after,html:has(chat-app.side-nav-open):has(.conversation-container):not(:has(.send-button.stop)) main.chat-app::before,html:has(chat-app.side-nav-open):has(.conversation-container):not(:has(.send-button.stop)) main.chat-app::after{display:none}
+}
+html:has(chat-app.side-nav-open):has(.conversation-container):not(:has(.send-button.stop)) chat-app::before{display:none}
+html[data-conversation-stream-protocol]{color-scheme:dark;
+  --dc-page:#232527;--dc-panel:#2e3133;--dc-deep:#191a1c;--dc-q:#ece7da;--dc-a:#d0cdc2;--dc-mute:#969791;--dc-head:#a9bda6;--dc-mark:#728a74;--dc-sheet:#2e3133;--dc-line:#4a4e4e;--dc-code-tint:#191a1c;
+  --dc-read:Charter,"Bitstream Charter",Georgia,Cambria,serif;--dc-show:"Big Caslon","Libre Caslon Text",Baskerville,"Hoefler Text",Georgia,serif}
+html{--dc-s:.108vh;--dc-x:calc(100vw - 650*var(--dc-s));--dc-y:27vh;--dc-seen:0;--dc-go:paused;--dc-late:.95s;--dc-heave:2.1s}
+html:has([data-default-home][data-new-conversation]){--dc-x:calc(100vw - 380*var(--dc-s));--dc-y:11.5vh;--dc-seen:1;--dc-late:0s}
+html[data-conversation-stream-protocol] body{background:#232527!important}
+#web-mobile-root::before,#web-mobile-root::after,body::before,[data-testid=ds-document-layout]::before,[data-testid=ds-document-layout]::after,main[data-slot=conversation]::before{content:"";position:fixed;pointer-events:none;background-repeat:no-repeat;opacity:calc(var(--dc-seen)*var(--dc-room));
+  transition:opacity .8s var(--dc-late),left 3.4s cubic-bezier(.5,0,.2,1),bottom 3.4s cubic-bezier(.5,0,.2,1)}
+#web-mobile-root::before{z-index:-9;inset:0;background:var(--dc-up-sky) 0 0/calc(440*var(--dc-s)) auto repeat;filter:brightness(.42);opacity:calc(var(--dc-seen)*.62);mask-image:linear-gradient(200deg,#000 20%,transparent 78%)}
+#web-mobile-root::after{z-index:-8;left:calc(var(--dc-x) - 110vw);bottom:calc(var(--dc-y) - 282*var(--dc-s));width:calc(210vw + 924*var(--dc-s));height:calc(294*var(--dc-s));transform-origin:110vw calc(12*var(--dc-s));rotate:-20deg;background:var(--dc-up-hill) 0 0/calc(924*var(--dc-s)) 100% repeat-x;filter:brightness(.44)}
+html:has([data-app-shell]:not([data-new-conversation])) main[data-slot=conversation]::after{content:"";position:fixed;pointer-events:none;z-index:-3;right:0;bottom:0;width:30px;height:150px;background:linear-gradient(transparent,var(--dc-page) 46px);mask-image:linear-gradient(90deg,transparent,#000 60%)}
+body::before{z-index:-9;left:calc(var(--dc-x) - 110vw);bottom:calc(var(--dc-y) - 282*var(--dc-s) - 120vh);width:210vw;height:calc(120vh + 170*var(--dc-s));transform-origin:110vw calc(-112*var(--dc-s));rotate:-20deg;background:var(--dc-page)}
+[data-testid=ds-document-layout]::before,[data-testid=ds-document-layout]::after{z-index:-6;left:calc(var(--dc-x) + 228*var(--dc-s));bottom:calc(var(--dc-y) + 123*var(--dc-s));width:calc(321*var(--dc-s));height:calc(321*var(--dc-s));background:var(--dc-up-stone) 0 0/100% 100%;filter:brightness(.66)}
+[data-testid=ds-document-layout]::after{z-index:-5;background-image:var(--dc-up-shade);filter:brightness(.8)}
+main[data-slot=conversation]::before{--dc-f:calc(340*var(--dc-s));z-index:-4;left:calc(var(--dc-x) - 52*var(--dc-s));bottom:calc(var(--dc-y) - 60*var(--dc-s));width:var(--dc-f);height:calc(460*var(--dc-s));transform-origin:calc(52*var(--dc-s)) calc(400*var(--dc-s));rotate:4.1deg;background:var(--dc-up-rest) 0 0/1200% 100%;filter:brightness(.76);animation:dc-breathe 4.4s steps(12) infinite}
+html:has([data-app-shell]:not([data-new-conversation])) #web-mobile-root::after{animation:dc-climb calc(var(--dc-heave)*22) cubic-bezier(.45,.05,.55,.95) infinite var(--dc-go),dc-room 1s linear both;animation-timeline:auto,--dc-talk}
+html:has([data-app-shell]:not([data-new-conversation])) [data-testid=ds-document-layout]::before{animation:dc-turn calc(var(--dc-heave)*20) cubic-bezier(.45,.05,.55,.95) infinite var(--dc-go),dc-room 1s linear both;animation-timeline:auto,--dc-talk}
+html:has([data-app-shell]:not([data-new-conversation])) [data-testid=ds-document-layout]::after{animation:dc-room 1s linear both;animation-timeline:--dc-talk}
+html:has([data-app-shell]:not([data-new-conversation])) main[data-slot=conversation]::before{background:var(--dc-up-go) 0 0/2400% 100%;animation:dc-push var(--dc-heave) steps(24) infinite var(--dc-go),dc-room 1s linear both;animation-timeline:auto,--dc-talk}
+html:not(:has(#web-mobile-root)) #web-mobile-root::before,html:not(:has(#web-mobile-root)) [data-testid=ds-document-layout]::before,html:not(:has(#web-mobile-root)) main[data-slot=conversation]::before,html:not(:has(#web-mobile-root)) body::before,html:not(:has(#web-mobile-root)) #web-mobile-root::after,html:not(:has(#web-mobile-root)) [data-testid=ds-document-layout]::after{display:none}
+@media (max-height:620px){html{--dc-s:.092vh}
+html:has([data-default-home][data-new-conversation]){--dc-y:18vh}
+}
+@media (max-width:639px){html{--dc-s:.062vh;--dc-x:calc(100vw - 600*var(--dc-s))}
+html:has([data-default-home][data-new-conversation]){--dc-x:calc(100vw - 470*var(--dc-s));--dc-y:27vh}
+}
+@media (prefers-reduced-motion:reduce){#web-mobile-root::before,[data-testid=ds-document-layout]::before,main[data-slot=conversation]::before,#web-mobile-root::after,[data-testid=ds-document-layout]::after{animation:none!important;transition:none!important}
+}
+@media (max-width:1319px){html:has(chat-app.side-nav-open):has(.conversation-container):not(:has(.send-button.stop)) body::before{display:none}
 }

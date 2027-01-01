@@ -1,0 +1,2 @@
+/* Offshore, holding still. Written by tools/port.mjs. */
+html:has(body.theme-host){--dc-of-sea:var(--dc-of-still);--dc-flow:0s}

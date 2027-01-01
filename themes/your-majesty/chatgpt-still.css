@@ -1,3 +1,5 @@
 /* Your Majesty, holding still. Written by tools/port.mjs. */
 #root::before,body::before,#root>div::before,main::before,body::after,#root>div::after,main::after{animation:none!important;transition:none!important}
 #root>div::before{transform:translateX(calc(50vw - 50%))}
+#web-mobile-root::before,body::before,[data-testid=ds-document-layout]::before,main[data-slot=conversation]::before,body::after,[data-testid=ds-document-layout]::after,main[data-slot=conversation]::after{animation:none!important;transition:none!important}
+[data-testid=ds-document-layout]::before{transform:translateX(calc(50vw - 50%))}

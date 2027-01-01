@@ -5,7 +5,6 @@ html[data-mode=light]{--dc-page:#faf6ea;--dc-panel:#f1ead8;--dc-deep:#e9e0ca;--d
 /* green everywhere the Gruvbox base used orange */
 html[data-mode=dark][data-mode],html[data-mode=dark][data-mode] :is(.cds-root,[data-mode],[data-theme]){--cds-clay:#74893f!important;--cds-clay-emphasized:#5a6b30!important;--cds-fill-brand:#74893f!important;--cds-fill-brand-hover:#a9b665!important;--cds-fill-brand-icon-only:#74893f!important;--cds-fill-accent:#74893f!important;--cds-fill-accent-hover:#a9b665!important;--cds-fill-dot:#8a9a4b!important;--cds-role-accent-fill:#74893f!important;--cds-role-accent-fill-hover:#a9b665!important}
 /* the thinking dots are a picture, so they are tinted */
-main span[style*="background-image"][style*="claude-ai/v2/assets"]{filter:hue-rotate(55deg) saturate(.6) brightness(1.1)}
 
 /* Gruvbox Dark for claude.ai. Only applies while Claude is in dark mode. */
 

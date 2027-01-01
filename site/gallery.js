@@ -10,7 +10,7 @@ inside.addEventListener('close', () => { inside.querySelector('iframe').src = 'a
 inside.addEventListener('click', e => { if (e.target === inside) inside.close(); });
 
 const acts = (...a) => el('div', { className: 'acts' }, ...a), link = (text, href, more = {}) => el('a', { href, ...more }, text);
-const show = t => { const b = el('button', { type: 'button' }, 'Show someone'); Object.assign(b.dataset, { show: `wear/${t.id}/`, title: `${t.name}, a theme for Claude and ChatGPT` }); return b; };
+const show = t => { const b = el('button', { type: 'button' }, 'Show someone'); Object.assign(b.dataset, { show: `wear/${t.id}/`, title: `${t.name}, a theme for Claude, ChatGPT and Gemini` }); return b; };
 const all = [
   ...ours.map(t => ({ d: t, tags: t.tags, face: el('img', { src: `site/hang/${t.id}.webp`, alt: '', loading: 'lazy' }), src: `site/try.html?wear=${t.id}`, more: acts(el('span', {}, 'Comes with Dress Code'), show(t)) })),
   ...sent.toSorted((a, b) => (b.added > a.added) - (b.added < a.added)).map(t => ({ d: t, tags: [t.calm ? 'calm' : 'alive', isDark(t.colors.page) ? 'dark' : 'light'], face: mini(t), src: `site/try.html?dress=${t.id}`, more: acts(link('Download it', `gallery/${t.id}.json`, { download: `${t.id}.json` }), link('Remix it', `make.html?from=${t.id}`), show(t)) })),

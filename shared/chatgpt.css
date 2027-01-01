@@ -67,11 +67,60 @@ button[data-composer-primary-action]:not(:disabled):hover{background:color-mix(i
 @property --dc-room{syntax:"<number>";inherits:false;initial-value:1}
 html{timeline-scope:--dc-talk}
 :nth-last-child(1 of [data-virtualized-turn]) [data-user-message-bubble]{view-timeline:--dc-talk block}
-@keyframes dc-room{0%,58%{--dc-room:0}72%,100%{--dc-room:1}}
-@supports (animation-timeline:--dc-talk){html:has([data-talvt-turn-state=in_progress]) :is(body,#root,#root>div,main)::before,html:has([data-talvt-turn-state=in_progress]) :is(body,#root,#root>div,main)::after{--dc-room:0}}
+@keyframes dc-room{0%,51%{--dc-room:0}60%,100%{--dc-room:1}}
+@supports (animation-timeline:--dc-talk){html:has([data-talvt-turn-state=in_progress]) :is(body,#root,#root>div,main)::before,html:has([data-talvt-turn-state=in_progress]) :is(body,#root,#root>div,main)::after{--dc-room:0;animation-range:entry 100% exit 100%!important}}
 html:has([data-talvt-turn-state=in_progress]):not(:has([data-talvt-turn-state=in_progress] [data-response-body])) [data-virtualized-turn]{text-shadow:0 0 2px var(--dc-page),0 0 5px var(--dc-page),0 0 10px var(--dc-page),0 0 18px var(--dc-page)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important}}
 /* the small ones in the margins stand in front of that fade */
 [data-app-shell-main-pane]::before,[data-app-shell-main-pane]::after,[data-app-shell-focus-area]::before{z-index:21}
 /* the chat stops where it ends, and the writing line stays where it is */
 html,body,[data-app-action-timeline-scroll]{overscroll-behavior-y:none!important}
+html:has([data-talvt-turn-state=in_progress]) [data-talvt-turn-state=in_progress] :is([class*=shimmer],[class*=clip-text],[style*=background-clip]){color:var(--dc-a)!important;-webkit-text-fill-color:var(--dc-a)!important;background-image:none!important}
+
+/* ChatGPT before you sign in is another, much smaller page. This gives that one the theme too: the picture, the greeting, and the line you write on.
+   A theme's own rules are translated by port.js ("guest") and come after this. */
+html:has(#web-mobile-root){background:none!important}
+html:where(:has(#web-mobile-root)) body{background:var(--dc-page)!important}
+html:has(#web-mobile-root) :is([data-testid=ds-document-layout],[data-ds-top-chrome],[data-ds-top-chrome] header,[data-ds-top-chrome] header>span,main){background:none!important}
+html:has(#web-mobile-root) main{isolation:auto!important;z-index:auto!important}
+/* the top: quiet signs, no gray coins */
+[data-ds-top-chrome] header>button{background:none!important;box-shadow:none!important;border-color:transparent!important;color:var(--dc-a)!important}
+[data-ds-top-chrome] [data-header-wordmark],[data-ds-top-chrome] [data-header-wordmark] *{color:var(--dc-a)!important}
+[data-ds-top-chrome] [data-login-button]{background:none!important;color:var(--dc-head)!important;padding-inline:4px!important}
+[data-ds-top-chrome] [data-login-button] *{color:var(--dc-head)!important}
+@media (max-width:639px){
+  /* the greeting, as big as a title */
+  html:has([data-default-home][data-new-conversation]) [data-mobile-landing-heading]{position:fixed!important;inset:calc(env(safe-area-inset-top) + 21vh) 20px auto 32px!important;width:auto!important;max-width:none!important;margin:0!important;text-align:start!important;font:400 35px/1.12 var(--dc-show)!important;letter-spacing:-.02em!important;color:var(--dc-q)!important;text-wrap:balance}
+  /* you write at the bottom, above the small print */
+  html:has([data-default-home][data-new-conversation]) footer[data-ds-composer]{top:auto!important;bottom:calc(env(safe-area-inset-bottom) + 58px)!important;transform:none!important;height:auto!important;min-height:0!important;padding-block:0!important}
+}
+@media (min-width:640px){
+  /* on a computer the words stand at the left and the picture has the rest */
+  html:has([data-default-home][data-new-conversation]) footer[data-ds-composer] [data-slot=composer]{justify-self:start!important;width:min(600px,37vw)!important;max-width:none!important;margin-inline:28px auto!important;padding-inline:0!important}
+  html:has([data-default-home][data-new-conversation]) [data-mobile-landing-heading]{width:auto!important;max-width:min(440px,28vw)!important;margin-inline:18px auto!important;padding:0!important;text-align:start!important;font:400 clamp(34px,3.5vw,52px)/1.12 var(--dc-show)!important;letter-spacing:-.02em!important;color:var(--dc-q)!important;text-wrap:balance}
+  html:has([data-default-home][data-new-conversation]) [data-mobile-landing-heading]>span{padding:0!important}
+  html:has(#web-mobile-root) :is(div:has(>[data-slot=sidebar-rail]),#ds-sidebar,#ds-sidebar [data-slot=sidebar-header]>span,#ds-sidebar [data-slot=sidebar-actions]>span){background:none!important;border-color:transparent!important;box-shadow:none!important}
+  html:has(#web-mobile-root) #ds-sidebar [data-slot=sidebar-actions]:has([data-mobile-auth-entry-point=sidebar_bottom_unit]){display:none!important}
+  html:has(#web-mobile-root) :is([data-slot=sidebar-rail],#ds-sidebar) :is(a,button,svg){color:var(--dc-a)!important}
+  html:has(#web-mobile-root) [data-slot=sidebar-rail] nav a{font:400 15.5px/20px var(--dc-read)!important;background:none!important}
+  html:has(#web-mobile-root) [data-slot=sidebar-rail] nav a:hover{background:var(--dc-hover,color-mix(in srgb,var(--dc-a) 9%,transparent))!important}
+  html:has(#web-mobile-root) [data-slot=sidebar-rail] nav a[data-status=active]{color:var(--dc-q)!important}
+  [data-ds-top-chrome] [data-mobile-auth-entry-action=signup]{background:none!important;border-color:var(--dc-line)!important;box-shadow:none!important;color:var(--dc-a)!important}
+  [data-ds-top-chrome] [data-mobile-auth-entry-action=signup] *{color:inherit!important}
+}
+html:has([data-default-home][data-new-conversation]) [data-mobile-landing-heading] *{font:inherit!important;color:inherit!important;letter-spacing:inherit!important}
+html:has([data-default-home][data-new-conversation]) footer[data-ds-composer] :is([data-trending-slot],[data-no-auth-recent-chat]){display:none!important}
+html:has(#web-mobile-root) footer[data-ds-composer],html:has(#web-mobile-root) footer[data-ds-composer] :is(div,span,svg):not([data-mobile-composer] *),html:has(#web-mobile-root) footer[data-ds-composer]::before,html:has(#web-mobile-root) footer[data-ds-composer]::after,html:has(#web-mobile-root) footer[data-ds-composer] :is(div,span,svg):not([data-mobile-composer] *)::before,html:has(#web-mobile-root) footer[data-ds-composer] :is(div,span,svg):not([data-mobile-composer] *)::after{background:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+html:has(#web-mobile-root) [data-mobile-composer]{background:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;color:var(--dc-a)!important}
+[data-mobile-composer]::after{content:""!important;display:block!important;position:absolute!important;grid-area:auto!important;width:auto!important;inset:auto 18px 1px!important;height:2px!important;pointer-events:none;background:linear-gradient(90deg,var(--dc-mark),var(--dc-head)) 0 0/0 100% no-repeat var(--dc-line)!important;transition:background-size .7s cubic-bezier(.2,.7,.2,1)}
+[data-mobile-composer]:focus-within::after{background-size:12% 100%!important}
+html:has(#web-mobile-root) [data-mobile-composer] :is(textarea,[contenteditable=true]){font:400 18px/1.5 var(--dc-read)!important;color:var(--dc-q)!important;caret-color:var(--dc-head)!important}
+[data-mobile-composer] textarea::placeholder{font-style:italic;color:color-mix(in srgb,var(--dc-mute) 55%,var(--dc-a))!important;opacity:1}
+html:has(#web-mobile-root) [data-mobile-composer] :is(button[data-composer-action],button[data-start-dictation]),html:has(#web-mobile-root) [data-mobile-composer] :is(button[data-composer-action],button[data-start-dictation]) svg{color:var(--dc-a)!important}
+html:has(#web-mobile-root) [data-mobile-composer] :is([data-start-voice],[data-composer-submit]),html:has(#web-mobile-root) [data-mobile-composer] :is([data-start-voice],[data-composer-submit]) *{background:none!important;color:var(--dc-head)!important}
+html:has(#web-mobile-root) [data-mobile-composer] :is([data-start-voice],[data-composer-submit])::before{background:none!important;border-color:transparent!important}
+html:has(#web-mobile-root) [data-privacy-notice] :is(p,span,a){color:color-mix(in srgb,var(--dc-mute) 35%,var(--dc-a))!important;text-shadow:0 0 2px var(--dc-page),0 0 5px var(--dc-page),0 0 10px var(--dc-page),0 0 16px var(--dc-page)}
+/* and the answer is a page to read */
+html:has(#web-mobile-root) [data-mobile-thread-content]{font-family:var(--dc-read)!important;color:var(--dc-a)!important}
+html:has(#web-mobile-root) [data-mobile-thread-content] :is(p,li,h1,h2,h3,h4,strong){font-family:var(--dc-read)!important;color:inherit!important}
+html:has(#web-mobile-root) [data-mobile-thread-content] :is(p,li){font-size:18px!important;line-height:1.6!important}

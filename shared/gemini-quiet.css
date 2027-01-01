@@ -1,0 +1,7 @@
+/* Quiet, for Gemini: at rest you see only words. Move to them and their tools appear, in their usual places. */
+@media (hover:hover){
+message-actions,user-query .luminous-actions-container,input-area-v2 :is(.leading-actions-wrapper,.model-picker-container),.input-area-container chat-spark-toggle{transition:opacity .35s ease .25s}
+.conversation-container:not(:hover):not(:has(:focus-visible,[aria-expanded=true])) :is(message-actions,user-query .luminous-actions-container),
+.input-area-container:not(:hover):not(:has(button:focus-visible,[aria-expanded=true])) :is(input-area-v2 .model-picker-container,chat-spark-toggle){opacity:0}
+:is(.conversation-container,.input-area-container):hover :is(message-actions,.luminous-actions-container,.model-picker-container,chat-spark-toggle){transition:opacity .1s}
+}

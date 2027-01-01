@@ -1,0 +1,3 @@
+/* Swallowed, holding still. Written by tools/port.mjs. */
+html.chatgpt-theme{--dc-sw-yawn:var(--dc-sw-yawn-still);--dc-sw-fall:var(--dc-sw-fall-still)}
+html[data-conversation-stream-protocol]{--dc-sw-yawn:var(--dc-sw-yawn-still);--dc-sw-fall:var(--dc-sw-fall-still)}

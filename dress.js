@@ -107,7 +107,7 @@ const HOME = 'html:has(main[data-layout=home]:not([data-holds-transcript]))';
 const BUSY = 'html:has(main[data-holds-transcript] #dock[data-busy=true]):not(:has(article[data-perf-row-streaming=true] .standard-markdown))';
 const num = v => +v.toFixed(3);
 
-// A dress in, one stylesheet out. It goes on after shared/colors.css, shared/page.css and shared/picture.css.
+// A dress in, one stylesheet out. It goes on after shared/colors.css, shared/page.css, shared/sign.css and shared/picture.css.
 export function css(d) {
   const t = tones(d.colors), dark = isDark(t.page), font = FONTS[d.font][1], s = d.scene, out = [];
   out.push(`html[data-mode]{color-scheme:${dark ? 'dark' : 'light'};--dc-page:${t.page};--dc-panel:${t.panel};--dc-deep:${t.deep};--dc-q:${t.bright};--dc-a:${t.text};--dc-mute:${t.quiet};--dc-head:${t.head};--dc-mark:${t.mark};--dc-sheet:${t.panel};--dc-line:${t.line};--dc-code-tint:${t.deep};--dc-read:${font};--dc-show:${font}}`,
@@ -151,7 +151,7 @@ export function css(d) {
     out.push(`@media (max-width:639px){${HOME} #root::after{${size};left:${s.place === 'left' ? 0 : 'auto'}}${BUSY} ${one}{display:block;${size};left:${s.place === 'left' ? 0 : 'auto'};bottom:var(--dc-desk,146px);opacity:calc(var(--dc-seen)*var(--dc-room));animation:dc-room 1s linear both;animation-timeline:--dc-talk}}`); }
 
   if (s.place === 'bottom') { const one = s.busy ? '[data-stage]::after' : '#root::after', melt = 'linear-gradient(transparent,#000 34%,#000 78%,transparent)';
-    out.push(`@media (max-width:639px){main[data-holds-transcript] #dock::after{background:var(--dc-page)!important}html:has(main[data-holds-transcript]) :is(#root,[data-stage])::after{opacity:0;bottom:var(--dc-desk,146px);-webkit-mask:${melt};mask:${melt}}${BUSY} ${one}{opacity:calc(var(--dc-seen)*var(--dc-room));animation:dc-room 1s linear both;animation-timeline:--dc-talk}}`); }
+    out.push(`@media (max-width:1000px){main[data-holds-transcript] #dock::after{background:var(--dc-page)!important}}@media (max-width:639px){html:has(main[data-holds-transcript]) :is(#root,[data-stage])::after{opacity:0;bottom:var(--dc-desk,146px);-webkit-mask:${melt};mask:${melt}}${BUSY} ${one}{opacity:calc(var(--dc-seen)*var(--dc-room));animation:dc-room 1s linear both;animation-timeline:--dc-talk}}`); }
 
   // motion only when there is nothing to read, except breathing, which is slow enough to forget
   const alive = { breathe: ['dc-breathe 5.6s ease-in-out infinite alternate', '@keyframes dc-breathe{to{transform:scale(1.004,1.018)}}'], sway: ['dc-sway 7s ease-in-out infinite alternate', '@keyframes dc-sway{from{transform:rotate(-.7deg)}to{transform:rotate(.9deg)}}'], drift: ['dc-drift 70s ease-in-out infinite alternate', '@keyframes dc-drift{to{transform:scale(1.09) translate(-1.6%,-1%)}}'] }[s.life];
@@ -193,4 +193,4 @@ export function mini(d) {
 // where a finished theme goes
 export const FORM = 'https://github.com/EmilioHurtado/dress-code/issues/new?template=theme.yml';
 
-export const SHARED = ['shared/colors.css', 'shared/page.css', 'shared/picture.css'];
+export const SHARED = ['shared/colors.css', 'shared/page.css', 'shared/sign.css', 'shared/picture.css'];

@@ -1,0 +1,2 @@
+/* Vellum, holding still. Written by tools/port.mjs. */
+html:has(:is(main[data-layout=home]:not([data-holds-transcript]),[data-code-composer-column=landing])) #root::before{animation:none!important}

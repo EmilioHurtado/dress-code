@@ -1,3 +1,5 @@
 /* Night Road, holding still. Written by tools/port.mjs. */
 html{--dc-go:paused!important}
 #root::before,body::before,#root>div::before,main::before,main:has([data-turn-transcript]) [data-app-shell-main-pane]::before,main:has([data-turn-transcript]) [data-app-shell-main-pane]::after,#root::after,#root>div::after,main::after,main:has([data-turn-transcript]) [data-app-shell-focus-area]::before{animation:none!important;transition:none!important}
+html{--dc-go:paused!important}
+#web-mobile-root::before,body::before,[data-testid=ds-document-layout]::before,main[data-slot=conversation]::before,#web-mobile-root::after,[data-testid=ds-document-layout]::after,main[data-slot=conversation]::after{animation:none!important;transition:none!important}

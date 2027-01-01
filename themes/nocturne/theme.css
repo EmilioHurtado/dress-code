@@ -3,9 +3,8 @@
 html[data-mode]{color-scheme:dark;
   --dc-page:#263234;--dc-panel:#2f3c3e;--dc-deep:#1e292b;--dc-q:#f3efe0;--dc-a:#d9dbd1;--dc-mute:#98a5a3;--dc-head:#d8c593;--dc-mark:#94855a;--dc-sheet:#2f3c3e;--dc-line:#4a595a;--dc-code-tint:#18211f;--dc-veil:.84;
   --dc-read:"Avenir Next",Avenir,"Segoe UI","Nunito Sans",system-ui,sans-serif;--dc-show:"Avenir Next",Avenir,"Segoe UI","Nunito Sans",system-ui,sans-serif}
-html:has(main[data-layout=home]:not([data-holds-transcript])){--dc-veil:.35}
+html:has(:is(main[data-layout=home]:not([data-holds-transcript]),[data-code-composer-column=landing])){--dc-veil:.35}
 html[data-mode] body{background:var(--dc-page)!important}
-main span[style*="background-image"][style*="claude-ai/v2/assets"]{filter:saturate(.45) brightness(1.15) hue-rotate(12deg)}
 #root::after{content:"";--dc-w:max(150vw,178vh);position:fixed;z-index:-8;pointer-events:none;inset:0;background:var(--dc-nc-water) calc(13vw - .31*var(--dc-w)) calc(21vh - .18*var(--dc-w))/var(--dc-w) auto no-repeat}
 /* on a phone the moon hangs over the greeting, and is gone when there are words */
 @media (max-width:639px){#root::after{--dc-w:max(150vw,196vh);background-position:calc(78vw - .31*var(--dc-w)) calc(9.5vh - .18*var(--dc-w))}html:has(main[data-holds-transcript]){--dc-veil:.93}}

@@ -4,13 +4,12 @@ html[data-mode]{color-scheme:light;
   --dc-page:#b9c1c2;--dc-panel:#aeb7b8;--dc-deep:#a4aeb0;--dc-q:#14191b;--dc-a:#20272a;--dc-mute:#434e52;--dc-head:#1f4a42;--dc-mark:#1f4a42;--dc-sheet:#aeb7b8;--dc-line:#89959a;
   --dc-read:Charter,"Bitstream Charter",Georgia,Cambria,serif;--dc-show:Charter,"Bitstream Charter",Georgia,Cambria,serif}
 html[data-mode] body{background:var(--dc-co-paper) 0 0/528px auto var(--dc-page)!important}
-main span[style*="background-image"][style*="claude-ai/v2/assets"]{filter:grayscale(1) brightness(.42)}
 
 /* she takes the space beside the words, no more */
 html{--dc-side:0px;--dc-cat:clamp(100px,50vw - 412px - var(--dc-side),290px);--dc-up:0;--dc-right:max(14px,25vw - 206px - var(--dc-side)*.5 - var(--dc-cat)*.5)}
 /* an open sidebar moves the words over, and she makes room */
 html:has(nav[aria-label=Sidebar]:not([data-closed],[data-cut-down],[data-cut-down] *)){--dc-side:118px}
-html:has(main[data-layout=home]:not([data-holds-transcript])){--dc-cat:clamp(190px,21vw,360px);--dc-right:6vw}
+html:has(:is(main[data-layout=home]:not([data-holds-transcript]),[data-code-composer-column=landing])){--dc-cat:clamp(190px,21vw,360px);--dc-right:6vw}
 html:has(main[data-holds-transcript] #dock[data-busy=true]):not(:has(article[data-perf-row-streaming=true] .standard-markdown)){--dc-up:1}
 #root::after,[data-stage]::before,[data-stage]::after{content:"";position:fixed;pointer-events:none;background-repeat:no-repeat;right:var(--dc-right);width:var(--dc-cat);transition:opacity .28s}
 /* the blanket */
@@ -23,7 +22,7 @@ html:has(main[data-holds-transcript] #dock[data-busy=true]):not(:has(article[dat
 @keyframes dc-ear{0%{background-position-y:0%}42.857%{background-position-y:100%}57.143%{background-position-y:0%}}
 @media (max-width:1150px){html:has(main[data-holds-transcript]) :is(#root,[data-stage])::after,html:has(main[data-holds-transcript]) [data-stage]::before{display:none}}
 /* a phone: she sleeps above the line you write on */
-@media (max-width:639px){html:has(main[data-layout=home]:not([data-holds-transcript])) #root::after{bottom:calc(var(--dc-desk,146px) + 30px)}html:has(main[data-layout=home]:not([data-holds-transcript])) [data-stage]::before{bottom:calc(var(--dc-desk,146px) + 10px)}}
+@media (max-width:639px){html:has(:is(main[data-layout=home]:not([data-holds-transcript]),[data-code-composer-column=landing])) #root::after{bottom:calc(var(--dc-desk,146px) + 30px)}html:has(:is(main[data-layout=home]:not([data-holds-transcript]),[data-code-composer-column=landing])) [data-stage]::before{bottom:calc(var(--dc-desk,146px) + 10px)}}
 /* and when you ask something she is there, head up, until there is an answer to read */
 @media (max-width:639px){html:has(main[data-holds-transcript]){--dc-cat:47vw;--dc-right:7vw;--dc-here:0}html:has(main[data-holds-transcript] #dock[data-busy=true]):not(:has(article[data-perf-row-streaming=true] .standard-markdown)){--dc-here:1}
   html:has(main[data-holds-transcript]) :is(#root,[data-stage])::after,html:has(main[data-holds-transcript]) [data-stage]::before{display:block;bottom:calc(var(--dc-desk,146px) + 22px);transition:opacity .5s}html:has(main[data-holds-transcript]) [data-stage]::before{bottom:calc(var(--dc-desk,146px) + 3px);opacity:calc(.8*var(--dc-here)*var(--dc-room))}
@@ -37,3 +36,4 @@ main[data-holds-transcript] #dock::after{top:-26px!important;background:var(--dc
 main[data-holds-transcript] #dock#dock [data-cds-part=composer-card],fieldset[data-form=new] [data-cds-part=composer-card]{background:none!important;box-shadow:none!important}
 nav[aria-label=Sidebar]:not([data-closed],[data-cut-down],[data-cut-down] *){background:color-mix(in srgb,var(--dc-panel) 96%,transparent)!important}
 [data-autoscroll-container]{scrollbar-color:#5d6a6f66 transparent}
+@media (max-width:1319px){html:has(chat-app.side-nav-open):has(.conversation-container):not(:has(.send-button.stop)) #app-root::after,html:has(chat-app.side-nav-open):has(.conversation-container):not(:has(.send-button.stop)) chat-app::before,html:has(chat-app.side-nav-open):has(.conversation-container):not(:has(.send-button.stop)) chat-app::after{display:none}}

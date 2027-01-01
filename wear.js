@@ -1,17 +1,18 @@
-// Puts a theme on. It hands the browser styling for claude.ai, and for chatgpt.com if you asked for that, and nothing else:
+// Puts a theme on. It hands the browser styling for claude.ai, and for chatgpt.com and gemini.google.com if you asked for those, and nothing else:
 // no script of ours ever runs inside a chat.
 import { check, css, slug, SHARED, LIMIT, WEB as HOME } from './dress.js';
 export { HOME };
-import { port, still as pose } from './port.js';
+import { port, gemini, still as pose } from './port.js';
 
-const CLAUDE = 'https://claude.ai/', CHATGPT = 'https://chatgpt.com/';
-const STILL = { [CLAUDE]: 'shared/still.css', [CHATGPT]: 'shared/chatgpt-still.css' };
-const QUIET = { [CLAUDE]: 'shared/quiet.css', [CHATGPT]: 'shared/chatgpt-quiet.css' };
-// ChatGPT is only dressed once you have said yes to the browser's own question about it
-export const CHATGPT_TOO = { origins: [CHATGPT + '*'] };
-export const chatgptToo = () => chrome.permissions.contains(CHATGPT_TOO);
-export const sites = async () => await chatgptToo() ? [CLAUDE, CHATGPT] : [CLAUDE];
-const siteOf = url => [CLAUDE, CHATGPT].find(s => url?.startsWith(s));
+const CLAUDE = 'https://claude.ai/', CHATGPT = 'https://chatgpt.com/', GEMINI = 'https://gemini.google.com/';
+// what each site is called in our files, and how a theme written for Claude gets its names
+const KIND = { [CLAUDE]: { file: '', names: x => x }, [CHATGPT]: { file: 'chatgpt', names: port }, [GEMINI]: { file: 'gemini', names: gemini } };
+const own = (site, what) => `${KIND[site].file ? KIND[site].file + '-' : ''}${what}.css`;
+// The other two are only dressed once you have said yes to the browser's own question about them
+export const TOO = { chatgpt: { origins: [CHATGPT + '*'] }, gemini: { origins: [GEMINI + '*'] } };
+export const too = name => chrome.permissions.contains(TOO[name]);
+export const sites = async () => [CLAUDE, ...await too('chatgpt') ? [CHATGPT] : [], ...await too('gemini') ? [GEMINI] : []];
+const siteOf = url => [CLAUDE, CHATGPT, GEMINI].find(s => url?.startsWith(s));
 // Where a theme lives on the website. A theme you got from the gallery remembers which one it was.
 export const pageOf = async id => { const { pages } = await chrome.storage.local.get({ pages: {} }), at = id.startsWith('my-') ? pages[id] : id; return at ? `${HOME}wear/${at}/` : ''; };
 export async function copyPage(id, button) {
@@ -24,15 +25,15 @@ export const saved = () => chrome.storage.local.get({ theme: 'offshore', quiet: 
 // themes you added yourself, from a file or the gallery
 export const mine = async () => (await chrome.storage.local.get({ mine: {} })).mine;
 
-// what a theme that came with the extension puts on each site. On ChatGPT it is the same art, and its rules with ChatGPT's names in them (tools/port.mjs)
-const sheets = (t, site) => site === CLAUDE ? t.css : ['shared/chatgpt.css', ...t.css.filter(f => f.endsWith('/art.css')), `themes/${t.id}/chatgpt.css`];
+// what a theme that came with the extension puts on each site. On the other two it is the same art, and its rules with that site's names in them (tools/port.mjs)
+const sheets = (t, site) => site === CLAUDE ? t.css : [`shared/${KIND[site].file}.css`, ...t.css.filter(f => f.endsWith('/art.css')), `themes/${t.id}/${KIND[site].file}.css`];
 
 // what goes on after a theme: Claude's tools out of the way, and everything holding still, if you asked for those
-const after = (t, site, { quiet, still }) => [...(quiet ? [QUIET[site]] : []), ...(still ? [STILL[site], ...(t?.pose ? [`themes/${t.id}/${site === CLAUDE ? '' : 'chatgpt-'}still.css`] : [])] : [])];
+const after = (t, site, { quiet, still }) => [...(quiet ? [`shared/${own(site, 'quiet')}`] : []), ...(still ? [`shared/${own(site, 'still')}`, ...(t?.pose ? [`themes/${t.id}/${own(site, 'still')}`] : [])] : [])];
 
 export async function wear(change = {}) {
   await chrome.storage.local.set(change);
-  const want = await saved(), { theme } = want, ids = ['look', 'look-chatgpt'];
+  const want = await saved(), { theme } = want, ids = ['look', 'look-chatgpt', 'look-gemini'];
   const now = await chrome.scripting.getRegisteredContentScripts({ ids });
   if (now.length) await chrome.scripting.unregisterContentScripts({ ids: now.map(s => s.id) });
   const pick = (await themes()).find(t => t.id === theme);
@@ -40,7 +41,7 @@ export async function wear(change = {}) {
   // Some phone browsers can't keep a style file on standby. There, every theme goes on the way your own do: as the page loads
   try {
     await chrome.scripting.registerContentScripts((await sites()).map(site => ({
-      id: site === CLAUDE ? 'look' : 'look-chatgpt',
+      id: site === CLAUDE ? 'look' : `look-${KIND[site].file}`,
       matches: [site + '*'],
       css: [...sheets(pick, site), ...after(pick, site, want)],
       runAt: 'document_start',
@@ -53,15 +54,19 @@ export async function wear(change = {}) {
 // Claude also changes its address without loading a page, and the two look the same from here. So there are two copies, a and b:
 // put the new one on, then take the old one off. A page never wears more than one, and never goes without.
 const file = async f => (await fetch(chrome.runtime.getURL(f))).text();
-export async function dressTab(tabId, url) {
+// After an update the pages that are open get the new version at once, over the old one. The next time they load there is only the new one.
+export async function dressOpen() {
+  for (const t of await chrome.tabs.query({ url: (await sites()).map(s => s + '*') })) await dressTab(t.id, t.url, true).catch(() => {});
+}
+export async function dressTab(tabId, url, now_ = false) {
   const site = siteOf(url), now = await saved(), { theme } = now, d = theme.startsWith('my-') && (await mine())[theme];
   if (!site || !(await sites()).includes(site)) return;
   let sheet = '';
   if (d) {
-    const own = css(check(d)), shared = site === CLAUDE ? SHARED : ['shared/chatgpt.css'];
-    const held = now.still ? pose(own) : '';
-    sheet = [...await Promise.all([...shared, ...after(null, site, now)].map(file)), site === CLAUDE ? own : port(own), site === CLAUDE ? held : port(held)].join('\n');
-  } else if ((await chrome.storage.local.get('byHand')).byHand) {
+    const mine = css(check(d)), shared = site === CLAUDE ? SHARED : [`shared/${KIND[site].file}.css`], { names } = KIND[site];
+    const held = now.still ? pose(mine) : '';
+    sheet = [...await Promise.all([...shared, ...after(null, site, now)].map(file)), names(mine), names(held)].join('\n');
+  } else if (now_ || (await chrome.storage.local.get('byHand')).byHand) {
     const pick = (await themes()).find(t => t.id === theme);
     if (pick) sheet = (await Promise.all([...sheets(pick, site), ...after(pick, site, now)].map(file))).join('\n');
   }
@@ -91,7 +96,7 @@ const lastClaude = async () => (await chrome.tabs.query({ url: CLAUDE + '*' })).
 // Go to Claude and show it off: the tab you used last, or a new one.
 export async function showClaude() {
   const tab = await lastClaude();
-  if (!tab) return chrome.tabs.create({ url: CLAUDE + 'new' });
+  if (!tab) return open(CLAUDE + 'new');
   await chrome.tabs.reload(tab.id);
   await chrome.tabs.update(tab.id, { active: true });
   await chrome.windows.update?.(tab.windowId, { focused: true })?.catch?.(() => {});

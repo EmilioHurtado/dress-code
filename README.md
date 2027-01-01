@@ -1,6 +1,6 @@
 # Dress Code
 
-Outfits for your AI. Free themes for [Claude](https://claude.ai) and [ChatGPT](https://chatgpt.com), made from things people made.
+Outfits for your AI. Free themes for [Claude](https://claude.ai), [ChatGPT](https://chatgpt.com) and [Gemini](https://gemini.google.com), made from things people made.
 
 | [Try them on](https://emiliohurtado.github.io/dress-code/) | [Get it](#get-it) | [Make a theme](https://emiliohurtado.github.io/dress-code/make.html) | [Share a theme](https://github.com/EmilioHurtado/dress-code/issues/new?template=theme.yml) |
 | --- | --- | --- | --- |
@@ -20,7 +20,7 @@ It works on a computer, in Chrome, Brave, Edge and other browsers built on Chrom
 
 **To change it,** click the bow tie next to your address bar. If you can't see it, click the puzzle piece and pin Dress Code. You can also press Option+Shift+D on a Mac, or Alt+Shift+D elsewhere. That works when Claude has its own window, too.
 
-**For ChatGPT,** click the bow tie and turn on **Dress ChatGPT too**. Your browser asks you first. Every theme works on both.
+**For ChatGPT or Gemini,** click the bow tie and turn on **Dress ChatGPT too** or **Dress Gemini too**. Your browser asks you first. Every theme works on all three.
 
 **To show someone,** click the bow tie, then **Show someone this theme**. It copies a link to a page where they can try that theme on, without installing anything.
 
@@ -59,6 +59,7 @@ So every theme carries a label, the way a picture in a museum does. It says who 
 
 | | |
 | --- | --- |
+| **Vellum** | Ink on real calfskin from 1475, set the way reading studies suggest. [Why it looks like that](docs/vellum.md). |
 | **Nocturne** | A small moon, a quiet harbor, and room to think. |
 | **Fern** | A dark green page and one fern on the wall. |
 | **Rubric** | Black ink on real vellum. A red Q marks each question, so you can find your place. |
@@ -75,6 +76,7 @@ So every theme carries a label, the way a picture in a museum does. It says who 
 
 | | |
 | --- | --- |
+| **Swallowed** | Ask something and you get eaten: six painted mouths, one inside the other, all the way down. |
 | **Your Majesty** | Ask anything and Louis XIV struts in on red heels, with far too much curtain. |
 | **Divalicious** | A green velvet room with a burgundy door. Ask, and you walk through it. |
 | **Uphill** | You ask, and Sisyphus pushes. Your answer arrives, and the stone rolls back down. |
@@ -97,6 +99,8 @@ More hang in the [gallery](https://emiliohurtado.github.io/dress-code/gallery.ht
 | Rubric | The Codex Gigas, Bohemia, early 13th century, National Library of Sweden. The Q is from [this page](https://commons.wikimedia.org/wiki/File:CodexGigas_378_DebelloIudaico.jpg). |
 | Offshore | No original. The waves were worked out and rendered for this theme, in `tools/offshore`. The film is CC0: take it. |
 | Your Majesty | Hyacinthe Rigaud, [*Louis XIV*](https://collections.louvre.fr/en/ark:/53355/cl010066115), 1701, Louvre, Paris. Raphael, [the two cherubs](https://commons.wikimedia.org/wiki/File:Raffaels_Angels.jpg) of the *Sistine Madonna*, 1512–1513. Fra Angelico, an [angel with a trumpet](https://commons.wikimedia.org/wiki/Category:Linaioli_Tabernacle_by_Fra_Angelico_-_Musician_Angels), 1433. |
+| Swallowed | Joseph Ducreux, [*Self-Portrait, Yawning*](https://commons.wikimedia.org/wiki/File:Joseph_Ducreux_(French)_-_Self-Portrait,_Yawning_-_Google_Art_Project.jpg), by 1783, Getty Museum. Master of Catherine of Cleves, [*The Mouth of Hell*](https://commons.wikimedia.org/wiki/File:Creatures_detail,_from-_Master_of_Catherine_of_Cleves_-_Mouth_of_Hell;_Final_Absolution_-_Google_Art_Project_(cropped).jpg), about 1440, The Morgan Library & Museum. Simon Marmion, [*The Beast Acheron*](https://commons.wikimedia.org/wiki/File:Simon_Marmion_(Flemish,_active_1450_-_1489)_-_The_Beast_Acheron_-_Google_Art_Project.jpg), 1475, Getty Museum. Adriaen Brouwer, [*The Bitter Potion*](https://commons.wikimedia.org/wiki/File:The_Bitter_Potion_(SM_1076).png), about 1636–1638, Städel Museum. Mathäus Küsel after Ludovico Ottavio Burnacini, [*The hellmouth*](https://www.metmuseum.org/art/collection/search/341709), 1668, The Metropolitan Museum of Art. August Brauer, [the anglerfish](https://commons.wikimedia.org/wiki/File:Humpback_anglerfish.png), 1906. |
+| Vellum | The margin of the same leaf as the Beast Acheron, and a thistle painted on it. |
 | Divalicious | Orchids: Ernst Haeckel, *Kunstformen der Natur*, [plate 74](https://commons.wikimedia.org/wiki/File:Haeckel_Orchidae.jpg), 1904, put on stone by Adolf Giltsch. Fig: Elsie E. Lower, [*Royal Black*](https://commons.wikimedia.org/wiki/File:Pomological_Watercolor_POM00001045.jpg), 1910, U.S. Department of Agriculture Pomological Watercolor Collection. |
 | Eight Arms | Octopus and squid: Ernst Haeckel, *Kunstformen der Natur*, [plate 54](https://commons.wikimedia.org/wiki/File:Haeckel_Gamochonia.jpg), 1904, put on stone by Adolf Giltsch. Shells: plate 2. Water: James McNeill Whistler, [*Violet and Silver – The Deep Sea*](https://www.artic.edu/artworks/84088), 1893, The Art Institute of Chicago (CC0). |
 | Uphill | Gustave Doré, two engravings for canto 7 of Dante's *Inferno*, 1861. Scans from [Project Gutenberg](https://www.gutenberg.org/ebooks/8782). |
@@ -109,4 +113,4 @@ The pictures in the theme maker are listed with their museums in `site/shelf/she
 
 The code is under the [MIT License](LICENSE). The pictures in the themes that come with Dress Code are free for anyone to use, for anything. Themes people share in the gallery are under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/): wear them, change them, pass them on, and keep the maker's name on them. The type on the website is IM Fell Double Pica by Igino Marini, under the SIL Open Font License.
 
-Dress Code is unofficial. It is not made or endorsed by Anthropic or OpenAI.
+Dress Code is unofficial. It is not made or endorsed by Anthropic, OpenAI or Google.

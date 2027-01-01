@@ -1,0 +1,56 @@
+/* Night Shift, for Gemini. Written by tools/port.mjs from the theme's own rules. Change those, not this. */
+html:has(body.theme-host){color-scheme:light;
+  --dc-page:#f1e6d3;--dc-panel:#e8dbc4;--dc-deep:#ddcdb1;--dc-q:#1b1512;--dc-a:#2f2823;--dc-mute:#6d5f52;--dc-head:#94351f;--dc-mark:#7a2b1a;--dc-sheet:#e8dbc4;--dc-line:#bba98d;
+  --dc-read:Charter,"Bitstream Charter",Georgia,Cambria,serif;--dc-show:"Bodoni 72 Oldstyle","Bodoni 72","Bodoni MT",Didot,"Hoefler Text",Georgia,serif}
+.user-query-bubble-with-background{font-size:22.5px!important}
+html{--dc-v:.0477vh;--dc-p:.0585vh;--dc-base:23vh;--dc-seen:0;--dc-go:paused;--dc-x:0vw;--dc-off:0vw;--dc-drop:4vh}
+html:has(.input-area-container.is-zero-state){--dc-seen:1;--dc-base:25.5vh;--dc-drop:0vh}
+html:has(.send-button.stop):not(:has(.conversation-container:last-of-type .markdown p)){--dc-seen:1;--dc-drop:0vh;--dc-go:running;--dc-x:-30vw;--dc-off:26vw}
+html:has(body.theme-host) body{background:var(--dc-hl-paper) 0 0/790px auto,var(--dc-sheet-tint,#fff)!important;background-blend-mode:multiply!important}
+#app-root::after,chat-app::before,chat-app::after,main.chat-app::before{content:"";position:fixed;pointer-events:none;background-repeat:no-repeat;opacity:calc(var(--dc-seen)*var(--dc-room));transition:opacity .9s,translate 4.5s cubic-bezier(.45,0,.4,1),bottom 1.6s cubic-bezier(.4,0,.2,1)}
+#app-root::after{z-index:-8;left:0;right:0;bottom:calc(var(--dc-base) + 130*var(--dc-v) - var(--dc-drop));height:calc(834*var(--dc-v));background:var(--dc-hl-sky) 0 0/calc(1500*var(--dc-v)) 100% repeat-x;filter:var(--dc-lamp-sky,none)}
+chat-app::before{z-index:-7;left:0;width:calc(100vw + 900*var(--dc-v));height:calc(166*var(--dc-v));bottom:calc(var(--dc-base) - var(--dc-drop));background:var(--dc-hl-ground) 0 0/calc(900*var(--dc-v)) 100% repeat-x;animation:dc-road 9.4s linear infinite var(--dc-go),dc-room 1s linear both;animation-timeline:auto,--dc-talk;filter:var(--dc-lamp-sky,none)}
+@keyframes dc-road{to{transform:translate3d(calc(-900*var(--dc-v)),0,0)}}
+chat-app::after{z-index:-6;right:0;width:calc(275*var(--dc-p));height:calc(720*var(--dc-p));bottom:calc(var(--dc-base) + 62*var(--dc-p) - var(--dc-drop));background:var(--dc-hl-other) 0 0/100% 100%;translate:var(--dc-off) 0;transition-timing-function:ease,ease-in,ease;filter:var(--dc-lamp-far,none)}
+main.chat-app::before{--dc-f:calc(525*var(--dc-p));z-index:-5;right:calc(65*var(--dc-p));width:var(--dc-f);height:calc(930*var(--dc-p));bottom:calc(var(--dc-base) - 2*var(--dc-p) - var(--dc-drop));background:var(--dc-hl-stand) 0 0/1200% 100%;translate:var(--dc-x) 0;animation:dc-tremble 2.6s steps(12) infinite;filter:var(--dc-lamp,none)}
+html:has(.send-button.stop) main.chat-app::before{background:var(--dc-hl-walk) 0 0/1600% 100%;animation:dc-trudge 1.42s steps(16) infinite,dc-room 1s linear both;animation-timeline:auto,--dc-talk}
+html:has(.send-button.stop) #app-root::after,html:has(.send-button.stop) chat-app::after{animation:dc-room 1s linear both;animation-timeline:--dc-talk}
+@keyframes dc-tremble{to{background-position:calc(var(--dc-f)*-12) 0}}
+@keyframes dc-trudge{to{background-position:calc(var(--dc-f)*-16) 0}}
+html:not(:has(chat-window)) chat-app::before,html:not(:has(chat-window)) main.chat-app::before,html:not(:has(chat-window)) #app-root::after,html:not(:has(chat-window)) chat-app::after{display:none}
+@media (min-width:640px){.zero-state-container .top-section-container{translate:0 -13.5vh}
+}
+@media (min-width:640px){.input-area-container.is-zero-state{translate:0 36vh}
+}
+.zero-state-container h1{font-weight:400!important;letter-spacing:-.015em!important}
+.input-area-container.is-zero-state input-area-v2{background:none!important}
+chat-window input-container::after{top:-26px!important;background:var(--dc-hl-paper) 0 0/790px auto,var(--dc-sheet-tint,#fff)!important;background-blend-mode:multiply!important;mask-image:linear-gradient(transparent,#000 30px)}
+html chat-window input-container.input-gradient-overlay input-area-v2{background:none!important;box-shadow:none!important}
+html:has(.conversation-container) bard-sidenav-content::before{content:"";visibility:visible;pointer-events:none;position:absolute;background-repeat:no-repeat}
+html:has(.conversation-container) bard-sidenav-content::before{--dc-f:104px;left:34px;bottom:30px;width:var(--dc-f);height:184px;background:var(--dc-hl-stand) 0 0/1200% 100%;animation:dc-walkin 2.6s cubic-bezier(.3,.5,.4,1) both,dc-tremble 2.6s 2.6s steps(12) 3;filter:var(--dc-lamp-rest,none)}
+html:has(.send-button.stop) html:has(.conversation-container) bard-sidenav-content::before{background:var(--dc-hl-walk) 0 0/1600% 100%;animation:dc-walkin 2.6s cubic-bezier(.3,.5,.4,1) both,dc-trudge 1.42s steps(16) infinite}
+@keyframes dc-walkin{from{translate:-190px 0}to{translate:0 0}}
+html:has(.send-button.stop):not(:has(.conversation-container:last-of-type .markdown p)) html:has(.conversation-container) bard-sidenav-content::before{opacity:0;animation:none}
+@media (max-width:1150px){html:has(.conversation-container) bard-sidenav-content::before{display:none}
+}
+chat-app.side-nav-open bard-sidenav{background:color-mix(in srgb,var(--dc-panel) 96%,transparent)!important}
+#chat-history{scrollbar-color:#8a786066 transparent}
+@media (max-height:620px){html{--dc-v:.04vh;--dc-p:.049vh}
+html:has(.input-area-container.is-zero-state){--dc-base:32vh}
+html:has(.send-button.stop):not(:has(.conversation-container:last-of-type .markdown p)){--dc-base:30vh}
+}
+@media (max-height:620px) and (min-width:640px){.input-area-container.is-zero-state{translate:0 30vh}
+}
+@media (max-width:639px){html{--dc-v:.0295vh;--dc-p:.0385vh}
+html:has(.input-area-container.is-zero-state){--dc-base:23vh}
+html:has(.send-button.stop):not(:has(.conversation-container:last-of-type .markdown p)){--dc-base:26vh;--dc-x:-20vw}
+}
+@media (prefers-reduced-motion:reduce){chat-app::before,main.chat-app::before,html:has(.conversation-container) bard-sidenav-content::before,#app-root::after,chat-app::after{animation:none!important;transition:none!important}
+}
+@media (min-width:640px){html:has(.input-area-container.is-zero-state) #app-root::after,html:has(.input-area-container.is-zero-state) chat-app::before,html:has(.input-area-container.is-zero-state) chat-app::after,html:has(.input-area-container.is-zero-state) main.chat-app::before,html:has(#web-mobile-root [data-default-home]) #web-mobile-root::after,html:has(#web-mobile-root [data-default-home]) [data-testid=ds-document-layout]::before,html:has(#web-mobile-root [data-default-home]) [data-testid=ds-document-layout]::after,html:has(#web-mobile-root [data-default-home]) main[data-slot=conversation]::before{translate:0 21vh}
+html:has(.input-area-container.is-zero-state) #app-root::after,html:has(.input-area-container.is-zero-state) chat-app::before,html:has(#web-mobile-root [data-default-home]) #web-mobile-root::after,html:has(#web-mobile-root [data-default-home]) [data-testid=ds-document-layout]::before{-webkit-mask-image:linear-gradient(90deg,#0000 58vw,#000 84vw)!important;mask-image:linear-gradient(90deg,#0000 58vw,#000 84vw)!important}
+}
+html:has(body.theme-host){color-scheme:dark;
+  --dc-page:#25201a;--dc-panel:#302a24;--dc-deep:#1a1714;--dc-q:#e6d9c1;--dc-a:#cbbfa9;--dc-mute:#92877a;--dc-head:#c3a878;--dc-mark:#8d7750;--dc-sheet:#302a24;--dc-line:#4c443a;--dc-code-tint:#1a1714;
+  
+  --dc-sheet-tint:#272420;--dc-lamp-sky:sepia(.35) brightness(.32);--dc-lamp-far:sepia(.45) brightness(.46);--dc-lamp:sepia(.2) brightness(.64);--dc-lamp-rest:sepia(.2) brightness(.58)}

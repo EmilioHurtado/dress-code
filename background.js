@@ -1,7 +1,7 @@
-import { wear, dressTab, small } from './wear.js';
+import { wear, dressTab, dressOpen, small } from './wear.js';
 // The browser forgets the choice when the extension updates, so put it back on.
 chrome.runtime.onInstalled.addListener(({ reason }) => {
-  wear();
+  wear().then(() => reason === 'update' && dressOpen());
   if (reason === 'install') chrome.tabs.create({ url: 'welcome.html' });
 });
 chrome.runtime.onStartup.addListener(() => wear());
