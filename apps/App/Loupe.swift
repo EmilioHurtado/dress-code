@@ -25,6 +25,9 @@ final class Loupe: UIView, UIScrollViewDelegate, UIGestureRecognizerDelegate {
         let twice = UITapGestureRecognizer(target: self, action: #selector(closer))
         twice.numberOfTapsRequired = 2
         scroll.addGestureRecognizer(twice)
+        let once = UITapGestureRecognizer(target: self, action: #selector(beside))
+        once.require(toFail: twice)
+        scroll.addGestureRecognizer(once)
         let down = UIPanGestureRecognizer(target: self, action: #selector(pull))
         down.delegate = self
         down.maximumNumberOfTouches = 1
@@ -67,6 +70,14 @@ final class Loupe: UIView, UIScrollViewDelegate, UIGestureRecognizerDelegate {
         let big = min(scroll.maximumZoomScale, max(2.5, bounds.width / fit.width, bounds.height / fit.height)), at = tap.location(in: picture)
         let size = CGSize(width: scroll.bounds.width / big, height: scroll.bounds.height / big)
         scroll.zoom(to: CGRect(x: at.x - size.width / 2, y: at.y - size.height / 2, width: size.width, height: size.height), animated: true)
+    }
+
+    /// A tap beside the picture puts it away.
+    @objc private func beside(_ tap: UITapGestureRecognizer) {
+        guard scroll.zoomScale < 1.02, !leaving, !picture.bounds.insetBy(dx: -12, dy: -12).contains(tap.location(in: picture)) else { return }
+        leaving = true
+        UIView.animate(withDuration: 0.16) { self.scroll.alpha = 0 }
+        close()
     }
 
     @objc private func pull(_ pan: UIPanGestureRecognizer) {

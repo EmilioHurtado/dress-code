@@ -51,3 +51,7 @@ html:not([data-dc-write],[data-dc-away]) main[data-holds-transcript] [data-turns
 /* copy, edit and the rest wait under the newest answer. Tap any other message and its own come up */
 article[data-perf-row]:not([data-perf-row=assistant][data-perf-row-from-tail="0"]) [data-cds=MessageActions]{opacity:0;pointer-events:none;transition:opacity .3s}
 article[data-perf-row][data-dc-near] [data-cds=MessageActions]{opacity:1!important;pointer-events:auto!important}
+
+/* a button that had to come down from under the clock is as big as a thumb to touch, whatever it looks like */
+[data-dc-thumb]{overflow:visible!important;touch-action:manipulation}
+[data-dc-thumb]::after{content:""!important;position:absolute!important;inset:var(--dc-thumb,-12px)!important;background:none!important;border:0!important;pointer-events:auto!important}

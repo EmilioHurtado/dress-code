@@ -233,7 +233,28 @@
     return all.length === 1 ? all[0] : undefined; // several is a page with pictures on it, not a picture
   };
   const up_ = function* (e) { for (e = e.parentElement; e && e !== document.body; e = e.parentElement) yield e; };
+  // Some pages put the button that closes a thing under the clock, where the iPhone takes the tap for itself. It comes down to where a thumb can have it, and gets bigger to touch.
+  let clockLow = 0;
+  const reach = () => {
+    if (!clockLow) { const p = document.createElement('div'); p.style.cssText = 'position:fixed;visibility:hidden;height:env(safe-area-inset-top)'; document.documentElement.append(p); clockLow = p.getBoundingClientRect().height; p.remove(); if (!clockLow) return; }
+    for (const box of new Set([...document.querySelectorAll('[role=dialog],[aria-modal=true]'), shown()?.box].filter(Boolean))) for (const b of box.querySelectorAll('button,a[href]')) {
+      const r = b.getBoundingClientRect(); if (r.width < 8 || r.height < 8 || r.width > 120 || r.top + r.height / 2 > clockLow || r.bottom < 0 || r.right > innerWidth + 2 || r.left < 0) continue;
+      let row = b; while (row.parentElement && row.parentElement !== box && row.parentElement.offsetHeight < 96 && row.parentElement.offsetHeight > 0) row = row.parentElement;
+      const was = Number(row.dataset.dcReach ?? 0), by = was + Math.round(clockLow + 22 + 4 - (r.top + r.height / 2)); row.dataset.dcReach = by; row.style.setProperty('translate', `0 ${by}px`, 'important'); row.style.setProperty('z-index', '2147483000', 'important'); if (getComputedStyle(row).position === 'static') row.style.setProperty('position', 'relative', 'important');
+      b.toggleAttribute('data-dc-thumb', true); if (getComputedStyle(b).position === 'static') b.style.setProperty('position', 'relative', 'important');
+      b.style.setProperty('--dc-thumb', `${-Math.max(0, Math.ceil((48 - Math.min(r.width, r.height)) / 2))}px`);
+    }
+  };
+  // whatever lies over it, a tap on it or close beside it is a tap on it
+  document.addEventListener('click', e => {
+    if (!e.isTrusted) return;
+    for (const b of document.querySelectorAll('[data-dc-thumb]')) {
+      const r = b.getBoundingClientRect(), pad = Math.max(6, (52 - Math.min(r.width, r.height)) / 2); if (!r.width || e.clientX < r.left - pad || e.clientX > r.right + pad || e.clientY < r.top - pad || e.clientY > r.bottom + pad) continue;
+      if (!b.contains(e.target)) { e.preventDefault(); e.stopImmediatePropagation(); b.click(); } return;
+    }
+  }, true);
   const open_ = () => {
+    reach();
     const now = shown();
     if (!now) { if (pic) { pic.img.style.removeProperty('opacity'); pic = null; say('picture gone'); } return; }
     const { img, b, box } = now, src = img.currentSrc || img.src, rest = pic?.img === img && pic.src === src;
@@ -265,7 +286,10 @@
   const film = e => { for (let p = e, n = 0; p && n < 8 && !p.matches('main,article,body'); p = p.parentElement, n++) { const v = [...p.querySelectorAll('video')].find(v => !v.closest('[data-dc-film]')); if (v) return v; } };
   document.addEventListener('click', e => {
     const b = e.target.closest?.('button,[role=button]'), v = b && WHOLE.test(named(b)) && film(b); if (!v || !v.webkitEnterFullscreen) return;
-    e.preventDefault(); e.stopImmediatePropagation(); try { v.webkitEnterFullscreen(); } catch { v.addEventListener('loadeddata', () => { try { v.webkitEnterFullscreen(); } catch {} }, { once: true }); v.load(); }
+    e.preventDefault(); e.stopImmediatePropagation(); v.play()?.catch(() => {});
+    // it goes up once there is a first picture to show, or it comes out small
+    let up = false; const go = () => { if (up) return; up = true; try { v.webkitEnterFullscreen(); } catch {} };
+    if (v.readyState > 1) go(); else { v.addEventListener('loadeddata', () => setTimeout(go, 60), { once: true }); setTimeout(go, 1500); }
   }, true);
   document.addEventListener('webkitbeginfullscreen', () => say('whole on'), true); document.addEventListener('webkitendfullscreen', () => say('whole off'), true);
   const frame = () => {
