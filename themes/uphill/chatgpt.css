@@ -67,6 +67,7 @@ html[data-conversation-stream-protocol]{color-scheme:dark;
   --dc-read:Charter,"Bitstream Charter",Georgia,Cambria,serif;--dc-show:"Big Caslon","Libre Caslon Text",Baskerville,"Hoefler Text",Georgia,serif}
 html{--dc-s:.108vh;--dc-x:calc(100vw - 650*var(--dc-s));--dc-y:27vh;--dc-seen:0;--dc-go:paused;--dc-late:.95s;--dc-heave:2.1s}
 html:has([data-default-home][data-new-conversation]){--dc-x:calc(100vw - 380*var(--dc-s));--dc-y:11.5vh;--dc-seen:1;--dc-late:0s}
+html:has([data-message-role=assistant][data-message-streaming]):not(:has([data-message-role=assistant][data-message-streaming][data-assistant-content-started])){--dc-seen:1;--dc-go:running;--dc-late:0s}
 html[data-conversation-stream-protocol] body{background:#232527!important}
 #web-mobile-root::before,#web-mobile-root::after,body::before,[data-testid=ds-document-layout]::before,[data-testid=ds-document-layout]::after,main[data-slot=conversation]::before{content:"";position:fixed;pointer-events:none;background-repeat:no-repeat;opacity:calc(var(--dc-seen)*var(--dc-room));
   transition:opacity .8s var(--dc-late),left 3.4s cubic-bezier(.5,0,.2,1),bottom 3.4s cubic-bezier(.5,0,.2,1)}
@@ -81,12 +82,18 @@ html:has([data-app-shell]:not([data-new-conversation])) #web-mobile-root::after{
 html:has([data-app-shell]:not([data-new-conversation])) [data-testid=ds-document-layout]::before{animation:dc-turn calc(var(--dc-heave)*20) cubic-bezier(.45,.05,.55,.95) infinite var(--dc-go),dc-room 1s linear both;animation-timeline:auto,--dc-talk}
 html:has([data-app-shell]:not([data-new-conversation])) [data-testid=ds-document-layout]::after{animation:dc-room 1s linear both;animation-timeline:--dc-talk}
 html:has([data-app-shell]:not([data-new-conversation])) main[data-slot=conversation]::before{background:var(--dc-up-go) 0 0/2400% 100%;animation:dc-push var(--dc-heave) steps(24) infinite var(--dc-go),dc-room 1s linear both;animation-timeline:auto,--dc-talk}
+html:has([data-message-role=assistant][data-message-streaming][data-assistant-content-started]) [data-testid=ds-document-layout]::before,html:has([data-app-shell]:not([data-new-conversation])):not(:has([data-message-role=assistant][data-message-streaming])) [data-testid=ds-document-layout]::before{translate:-118vh 43vh;rotate:-760deg;transition:translate 1.2s cubic-bezier(.6,0,.9,.55),rotate 1.2s cubic-bezier(.6,0,.9,.55),opacity .1s 1.15s}
+html:has([data-message-role=assistant][data-message-streaming][data-assistant-content-started]) [data-testid=ds-document-layout]::after,html:has([data-app-shell]:not([data-new-conversation])):not(:has([data-message-role=assistant][data-message-streaming])) [data-testid=ds-document-layout]::after{translate:-118vh 43vh;transition:translate 1.2s cubic-bezier(.6,0,.9,.55),opacity .1s 1.15s}
 html:not(:has(#web-mobile-root)) #web-mobile-root::before,html:not(:has(#web-mobile-root)) [data-testid=ds-document-layout]::before,html:not(:has(#web-mobile-root)) main[data-slot=conversation]::before,html:not(:has(#web-mobile-root)) body::before,html:not(:has(#web-mobile-root)) #web-mobile-root::after,html:not(:has(#web-mobile-root)) [data-testid=ds-document-layout]::after{display:none}
+html:has([data-app-shell]:not([data-new-conversation])) footer[data-ds-composer]::after{top:-40px!important;background:linear-gradient(transparent,var(--dc-page) 46px)!important}
+@media (max-width:1000px){html:has([data-app-shell]:not([data-new-conversation])) footer[data-ds-composer]::after{background:var(--dc-page)!important}
+}
 @media (max-height:620px){html{--dc-s:.092vh}
 html:has([data-default-home][data-new-conversation]){--dc-y:18vh}
 }
 @media (max-width:639px){html{--dc-s:.062vh;--dc-x:calc(100vw - 600*var(--dc-s))}
 html:has([data-default-home][data-new-conversation]){--dc-x:calc(100vw - 470*var(--dc-s));--dc-y:27vh}
+html:has([data-message-role=assistant][data-message-streaming]):not(:has([data-message-role=assistant][data-message-streaming][data-assistant-content-started])){--dc-y:31vh}
 }
 @media (prefers-reduced-motion:reduce){#web-mobile-root::before,[data-testid=ds-document-layout]::before,main[data-slot=conversation]::before,#web-mobile-root::after,[data-testid=ds-document-layout]::after{animation:none!important;transition:none!important}
 }

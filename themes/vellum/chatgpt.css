@@ -46,5 +46,7 @@ html:has([data-default-home][data-new-conversation]) #web-mobile-root::before{op
 @media (max-width:639px){#web-mobile-root::before{width:15.5vh;height:35vh;right:5vw;bottom:calc(var(--dc-desk,146px) - 4px)}
 }
 [data-testid=ds-document-layout]::before{z-index:-9;inset:0;background:radial-gradient(ellipse 62vw 70vh at 50% 46%,#fff2d6d0,#fff2d600);opacity:0;transition:opacity 1.6s}
+html:has([data-message-role=assistant][data-message-streaming]):not(:has([data-message-role=assistant][data-message-streaming][data-assistant-content-started])) [data-testid=ds-document-layout]::before{animation:dc-breathe 11s ease-in-out infinite}
+html:has([data-app-shell]:not([data-new-conversation])) footer[data-ds-composer]::after{top:-22px!important;background:linear-gradient(var(--dc-lamp),var(--dc-lamp)),var(--dc-vl-skin) 0 0/540px auto,var(--dc-page)!important;-webkit-mask:linear-gradient(transparent,#000 26px),linear-gradient(90deg,transparent calc(50% - 410px),#000 calc(50% - 382px),#000 calc(50% + 382px),transparent calc(50% + 410px));-webkit-mask-composite:source-in;mask:linear-gradient(transparent,#000 26px) intersect,linear-gradient(90deg,transparent calc(50% - 410px),#000 calc(50% - 382px),#000 calc(50% + 382px),transparent calc(50% + 410px))}
 @media (prefers-reduced-motion:reduce){html:has([data-default-home][data-new-conversation]) #web-mobile-root::before{animation:none!important}
 }

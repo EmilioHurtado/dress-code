@@ -64,7 +64,7 @@ html:has(.conversation-container) input-container::after{content:"";position:abs
 @media (min-width:900px){html:has(.conversation-container) input-container::after{-webkit-mask:linear-gradient(#0000,#000 34px),linear-gradient(90deg,#0000,#000 90px calc(100% - 90px),#0000)!important;-webkit-mask-composite:source-in!important;mask:linear-gradient(#0000,#000 34px) intersect,linear-gradient(90deg,#0000,#000 90px calc(100% - 90px),#0000)!important}}
 html:has(.conversation-container) .input-area-container{width:100%!important;max-width:736px!important;margin-inline:auto!important}
 #chat-history{scrollbar-width:thin;scrollbar-color:#80766666 transparent}
-html:has(.conversation-container) #chat-history{-webkit-mask-image:linear-gradient(transparent 12px,#000 64px);mask-image:linear-gradient(transparent 12px,#000 64px)}
+html:has(.conversation-container) #chat-history{-webkit-mask-image:linear-gradient(#0000 12px,#000 64px calc(100% - 146px),#0000 calc(100% - 112px));mask-image:linear-gradient(#0000 12px,#000 64px calc(100% - 146px),#0000 calc(100% - 112px))}
 hallucination-disclaimer :is(p,a,span){color:color-mix(in srgb,var(--dc-mute) 40%,var(--dc-a))!important;text-shadow:0 0 2px var(--dc-page),0 0 5px var(--dc-page),0 0 10px var(--dc-page),0 0 16px var(--dc-page)}
 
 /* home: the greeting starts where the line starts */

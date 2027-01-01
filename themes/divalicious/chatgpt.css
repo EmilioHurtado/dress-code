@@ -64,11 +64,16 @@ body::before{z-index:-8;clip-path:var(--dc-hall);background:var(--dc-dv-nap) 0 0
 html:has([data-app-shell]:not([data-new-conversation])) #web-mobile-root::before,html:has([data-app-shell]:not([data-new-conversation])) body::before,html:not(:has(#web-mobile-root)) #web-mobile-root::before,html:not(:has(#web-mobile-root)) body::before{clip-path:inset(0 0 0 0 round 0px 0px 0 0)}
 #web-mobile-root::after{z-index:-7;bottom:var(--dc-foot);right:calc(var(--dc-right) + var(--dc-arch)*.5 - var(--dc-bw)*.5);width:var(--dc-bw);aspect-ratio:1000/1421;background:var(--dc-dv-orchids) 0 0/100% 100%;transform-origin:62% 100%;transition:right 1.25s cubic-bezier(.6,0,.2,1),opacity 1s,width 1.25s cubic-bezier(.6,0,.2,1)}
 html:has([data-app-shell]:not([data-new-conversation])) #web-mobile-root::after{--dc-bw:min(96vh,1300px)*.7038;width:calc(var(--dc-bw));right:calc(var(--dc-room-r) - var(--dc-bw));bottom:0;opacity:.72}
+html:has([data-message-role=assistant][data-message-streaming]):not(:has([data-message-role=assistant][data-message-streaming][data-assistant-content-started])) #web-mobile-root::after{opacity:1}
 html:not(:has(#web-mobile-root)) #web-mobile-root::after{display:none}
+html:has([data-message-role=assistant][data-message-streaming]):not(:has([data-message-role=assistant][data-message-streaming][data-assistant-content-started])){--dc-seen:1}
 [data-testid=ds-document-layout]::before,main[data-slot=conversation]::before{--dc-f:min(31vh,320px,40vw);left:calc(50% - var(--dc-f)*.5);bottom:26vh;width:calc(var(--dc-f)*.921);height:var(--dc-f);background:var(--dc-dv-fig) 0 0/100% 100%;opacity:calc(var(--dc-seen)*var(--dc-room));transition:opacity .7s;transform-origin:50% 92%}
 [data-testid=ds-document-layout]::before{z-index:-6}
 main[data-slot=conversation]::before{z-index:-5;background-image:var(--dc-dv-half);transform-origin:50% 96%}
+html:has([data-message-role=assistant][data-message-streaming]) [data-testid=ds-document-layout]::before{animation:dc-whole 8s cubic-bezier(.6,0,.25,1) infinite,dc-room 1s linear both;animation-timeline:auto,--dc-talk}
+html:has([data-message-role=assistant][data-message-streaming]) main[data-slot=conversation]::before{animation:dc-open 8s cubic-bezier(.6,0,.25,1) infinite,dc-room 1s linear both;animation-timeline:auto,--dc-talk}
 html:not(:has(#web-mobile-root)) [data-testid=ds-document-layout]::before,html:not(:has(#web-mobile-root)) main[data-slot=conversation]::before{display:none}
+html:has([data-app-shell]:not([data-new-conversation])) footer[data-ds-composer]::after{top:-30px!important;background:var(--dc-dv-nap) 0 0/192px,var(--dc-page)!important;-webkit-mask:linear-gradient(transparent,#000 34px),linear-gradient(90deg,transparent calc(50% - 410px),#000 calc(50% - 382px),#000 calc(50% + 382px),transparent calc(50% + 410px));-webkit-mask-composite:source-in;mask:linear-gradient(transparent,#000 34px) intersect,linear-gradient(90deg,transparent calc(50% - 410px),#000 calc(50% - 382px),#000 calc(50% + 382px),transparent calc(50% + 410px))}
 @media (max-width:1040px){html:has([data-app-shell]:not([data-new-conversation])) #web-mobile-root::after{display:none}
 }
 @media (prefers-reduced-motion:reduce){#web-mobile-root::before,body::before,[data-testid=ds-document-layout]::before,main[data-slot=conversation]::before,#web-mobile-root::after{animation:none!important;transition:none!important}

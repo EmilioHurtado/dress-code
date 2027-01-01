@@ -110,7 +110,7 @@ html:has(#web-mobile-root) main{isolation:auto!important;z-index:auto!important}
 }
 html:has([data-default-home][data-new-conversation]) [data-mobile-landing-heading] *{font:inherit!important;color:inherit!important;letter-spacing:inherit!important}
 html:has([data-default-home][data-new-conversation]) footer[data-ds-composer] :is([data-trending-slot],[data-no-auth-recent-chat]){display:none!important}
-html:has(#web-mobile-root) footer[data-ds-composer],html:has(#web-mobile-root) footer[data-ds-composer] :is(div,span,svg):not([data-mobile-composer] *),html:has(#web-mobile-root) footer[data-ds-composer]::before,html:has(#web-mobile-root) footer[data-ds-composer]::after,html:has(#web-mobile-root) footer[data-ds-composer] :is(div,span,svg):not([data-mobile-composer] *)::before,html:has(#web-mobile-root) footer[data-ds-composer] :is(div,span,svg):not([data-mobile-composer] *)::after{background:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+html:has(#web-mobile-root) footer[data-ds-composer],html:has(#web-mobile-root) footer[data-ds-composer] :is(div,span,svg):not([data-mobile-composer] *),html:has(#web-mobile-root) footer[data-ds-composer]::before,html:has([data-default-home][data-new-conversation]) footer[data-ds-composer]::after,html:has(#web-mobile-root) footer[data-ds-composer] :is(div,span,svg):not([data-mobile-composer] *)::before,html:has(#web-mobile-root) footer[data-ds-composer] :is(div,span,svg):not([data-mobile-composer] *)::after{background:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
 html:has(#web-mobile-root) [data-mobile-composer]{background:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;color:var(--dc-a)!important}
 [data-mobile-composer]::after{content:""!important;display:block!important;position:absolute!important;grid-area:auto!important;width:auto!important;inset:auto 18px 1px!important;height:2px!important;pointer-events:none;background:linear-gradient(90deg,var(--dc-mark),var(--dc-head)) 0 0/0 100% no-repeat var(--dc-line)!important;transition:background-size .7s cubic-bezier(.2,.7,.2,1)}
 [data-mobile-composer]:focus-within::after{background-size:12% 100%!important}
@@ -120,6 +120,16 @@ html:has(#web-mobile-root) [data-mobile-composer] :is(button[data-composer-actio
 html:has(#web-mobile-root) [data-mobile-composer] :is([data-start-voice],[data-composer-submit]),html:has(#web-mobile-root) [data-mobile-composer] :is([data-start-voice],[data-composer-submit]) *{background:none!important;color:var(--dc-head)!important}
 html:has(#web-mobile-root) [data-mobile-composer] :is([data-start-voice],[data-composer-submit])::before{background:none!important;border-color:transparent!important}
 html:has(#web-mobile-root) [data-privacy-notice] :is(p,span,a){color:color-mix(in srgb,var(--dc-mute) 35%,var(--dc-a))!important;text-shadow:0 0 2px var(--dc-page),0 0 5px var(--dc-page),0 0 10px var(--dc-page),0 0 16px var(--dc-page)}
+/* in a chat your question is the headline, and words go out before they reach the line you write on */
+html:has(#web-mobile-root) [data-message-role=user] [data-submit-message-animation-target]{flex-direction:column!important;align-items:stretch!important;padding-top:12px!important}
+html:has(#web-mobile-root) [data-message-role=user] :is([data-submit-message-animation-target]>*,[data-octane-hydrate-id],[data-user-message-bubble]){width:100%!important;max-width:100%!important;text-align:start!important}
+html:has(#web-mobile-root) [data-user-message-bubble],html:has(#web-mobile-root) [data-user-message-bubble] p{font:600 21px/1.45 var(--dc-show)!important;letter-spacing:-.006em!important;color:var(--dc-q)!important;text-align:start!important;text-wrap:pretty}
+html:has([data-app-shell]:not([data-new-conversation])) footer[data-ds-composer]::after{content:"";position:absolute;inset:-26px 0 0;z-index:-1;pointer-events:none;background:linear-gradient(transparent,var(--dc-page) 30px)!important}
+html:has(#web-mobile-root) [data-streaming-dot]{background:var(--dc-head)!important}
+html:has(#web-mobile-root){scrollbar-width:none}
+html:has(#web-mobile-root) [data-ds-top-chrome] header{background:none!important}
+html:has(#web-mobile-root){--dc-rail:-9px}
+@media (min-width:768px){html:has(#web-mobile-root){--dc-rail:251px}html:has([data-app-shell]:not([data-new-conversation])) body footer[data-ds-composer]::after{-webkit-mask:linear-gradient(#0000,#000 34px),linear-gradient(90deg,#0000,#000 90px)!important;-webkit-mask-composite:source-in!important;mask:linear-gradient(#0000,#000 34px) intersect,linear-gradient(90deg,#0000,#000 90px)!important}}
 /* and the answer is a page to read */
 html:has(#web-mobile-root) [data-mobile-thread-content]{font-family:var(--dc-read)!important;color:var(--dc-a)!important}
 html:has(#web-mobile-root) [data-mobile-thread-content] :is(p,li,h1,h2,h3,h4,strong){font-family:var(--dc-read)!important;color:inherit!important}

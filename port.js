@@ -42,13 +42,16 @@ const NAMES = [
   ['html[data-mode]', 'html.chatgpt-theme'],
 ];
 // Before you sign in, ChatGPT is another page altogether. There it is only about the picture and the colors, on the home screen
-const HI = '[data-default-home][data-new-conversation]', GUEST = [
+const HI = '[data-default-home][data-new-conversation]', TALK = '[data-app-shell]:not([data-new-conversation])', PEN = '[data-message-role=assistant][data-message-streaming]', GUEST = [
+  [':has(main[data-holds-transcript] #dock[data-busy=true])', `:has(${PEN})`], [':has(#dock[data-busy=true])', `:has(${PEN})`],
+  [':has(article[data-perf-row-streaming=true] .standard-markdown)', `:has(${PEN}[data-assistant-content-started])`],
+  ['main[data-holds-transcript] #dock#dock', `html:has(${TALK}) footer[data-ds-composer]`], ['main[data-holds-transcript] #dock', `html:has(${TALK}) footer[data-ds-composer]`],
   [':has(:is(main[data-layout=home]:not([data-holds-transcript]),[data-code-composer-column=landing]))', `:has(${HI})`],
   [':has(:is(main[data-layout=home],[data-code-composer-column=landing]))', ':has(#web-mobile-root)'],
-  [':has(main[data-holds-transcript])', ':has([data-app-shell]:not([data-new-conversation]))'],
+  [':has(main[data-holds-transcript])', `:has(${TALK})`],
   ['#root', '#web-mobile-root'], ['[data-engine=hub]', 'body'], ['[data-engine]', 'body'], ['[data-stage]', '[data-testid=ds-document-layout]'], ['[data-column]', 'main[data-slot=conversation]'],
   ['html[data-mode]', 'html[data-conversation-stream-protocol]'],
-], GUEST_ART = /^(html(?![\w-])[^ ]*$|html[^ ]* body$|.*(#web-mobile-root|ds-document-layout\]|slot=conversation\]|body\)?)[^ ]*::(before|after)$)/;
+], GUEST_ART = /^(html(?![\w-])[^ ]*$|html[^ ]* body$|.*(#web-mobile-root|ds-document-layout\]|slot=conversation\]|ds-composer\]|body\)?)[^ ]*::(before|after)$)/;
 // Claude's own front door, before you sign in, is one more page. Only the apps dress it: in a browser you have usually been let in long ago.
 const DOOR = '[data-signin-column]', FRONT = [
   [':has(:is(main[data-layout=home]:not([data-holds-transcript]),[data-code-composer-column=landing]))', `:has(${DOOR})`],
