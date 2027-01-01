@@ -12,11 +12,24 @@ h1{font-size:clamp(44px,6.4vw,96px)}
 #themes b{display:block;font-weight:400;font-size:22px;line-height:1.2;margin-top:11px;color:var(--ink)}#themes small{display:block;font-size:16.5px;line-height:1.35;color:var(--soft);margin-top:2px;text-wrap:pretty}
 #on{position:sticky;bottom:0;z-index:3;display:flex;align-items:center;gap:22px;padding:15px var(--in) 17px;background:var(--ink);color:var(--page)}#on[hidden]{display:none}#on p{margin:0;font-size:22px}
 #on button{font:inherit;font-size:21px;line-height:1.2;color:var(--ink);background:var(--page);border:0;border-radius:3px;padding:10px 20px 11px;cursor:pointer}#on button:hover{background:var(--text);color:var(--page)}#on button:focus-visible{outline:2px solid var(--page);outline-offset:3px}
-.how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px clamp(26px,4vw,72px);padding:clamp(40px,8vh,90px) var(--in) 20px}
+/* which ones you use, as big as they are important */
+.use{border:0;margin:18px 0 0;padding:0;display:flex;flex-wrap:wrap;align-items:center;gap:10px 30px}.use legend{float:left;padding:0;margin-right:26px;font-size:26px;color:var(--soft)}
+.use label{display:flex;align-items:center;gap:11px;font-size:30px;line-height:1.2;color:var(--ink);cursor:pointer}.use input{appearance:none;width:24px;height:24px;margin:0;border:2px solid var(--soft);border-radius:4px;display:grid;place-items:center;cursor:pointer}
+.use input:checked{background:var(--mark);border-color:var(--mark)}.use input:checked::after{content:"";width:6px;height:12px;margin-top:-3px;border:solid var(--page);border-width:0 2.5px 2.5px 0;rotate:42deg}.use input:disabled{cursor:default}.use label:has(:disabled){cursor:default}.use label:has(:focus-visible){outline:2px solid var(--ink);outline-offset:6px}
+.lead{font-size:20px;color:var(--soft);max-width:39em;text-wrap:pretty}
+#on{flex-wrap:wrap;gap:10px 22px}.go{display:flex;flex-wrap:wrap;gap:10px}#on .later{margin-left:auto;font-size:18.5px}#on .later a{color:inherit}
+/* the bow tie, and how to get it out from behind the puzzle piece */
+.tie{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:30px clamp(30px,6vw,100px);align-items:center;padding:clamp(48px,9vh,100px) var(--in) 10px;scroll-margin-top:0}
+.tie h2{font-size:clamp(34px,3.6vw,54px)}.tie ol{margin:18px 0 14px;padding-left:1.2em;font-size:23px}.tie li{margin-top:7px;padding-left:.25em}.tie p{font-size:21px;max-width:27em;text-wrap:pretty}.tie .done{display:none;margin:16px 0 8px;font-size:23px;color:var(--ink)}
+.bar{position:relative;display:flex;align-items:center;gap:18px;padding:26px 30px 118px;background:color-mix(in srgb,var(--ink) 8%,transparent);color:var(--ink)}
+.bar .url{flex:1;border-radius:99px;background:color-mix(in srgb,var(--ink) 11%,transparent);padding:11px 22px;font:17px/1.3 ui-sans-serif,system-ui,sans-serif;color:var(--soft)}
+.bar i{display:flex;position:relative;padding:9px;border-radius:50%;background:color-mix(in srgb,var(--mark) 36%,transparent)}.bar i b{position:absolute;right:-9px;top:-9px;width:23px;height:23px;border-radius:50%;background:var(--mark);color:var(--page);font:600 14px/23px ui-sans-serif,system-ui,sans-serif;text-align:center}
+.bar .list{position:absolute;right:26px;top:84px;display:flex;align-items:center;gap:12px;width:292px;box-sizing:border-box;padding:12px 14px 12px 16px;background:var(--ink);color:var(--page);border-radius:9px;font:16px/1.3 ui-sans-serif,system-ui,sans-serif}.bar .list span{flex:1}.bar .list img,.bar .pinned{border-radius:6px}.bar .pinned{display:none}
+body[data-out] .tie :is(ol,.list,.puzzle b){display:none}body[data-out] .tie .done{display:block}body[data-out] .bar{padding-bottom:26px}body[data-out] .bar .puzzle{background:none}body[data-out] .bar .pinned{display:block;box-shadow:0 0 0 7px color-mix(in srgb,var(--mark) 45%,transparent)}
+.tie[hidden]{display:none}
+.how{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px clamp(26px,4vw,72px);padding:clamp(40px,8vh,90px) var(--in) 20px}
 .how h2{font-size:29px;margin:20px 0 6px}.how p{margin:0 0 6px;text-wrap:pretty;max-width:27em}
 .shot{display:block;aspect-ratio:2.35;overflow:hidden}.shot img{width:100%;height:100%;object-fit:cover}
-.bar{aspect-ratio:2.35;display:flex;align-items:center;gap:14px;padding:0 9%;background:color-mix(in srgb,var(--ink) 9%,transparent);color:var(--ink)}
-.bar .url{flex:1;border-radius:99px;background:color-mix(in srgb,var(--ink) 11%,transparent);padding:8px 18px;font:15px/1.3 ui-sans-serif,system-ui,sans-serif;color:var(--soft)}.bar i{display:flex}.bar img{box-shadow:0 0 0 7px color-mix(in srgb,var(--mark) 45%,transparent);border-radius:5px}
 footer{padding:26px var(--in) 34px;color:var(--soft);font-size:17px}footer p{max-width:44em}
-@media (max-width:1000px){#themes{grid-template-columns:repeat(2,minmax(0,1fr))}.how{grid-template-columns:1fr}}
+@media (max-width:1000px){#themes{grid-template-columns:repeat(2,minmax(0,1fr))}.how,.tie{grid-template-columns:1fr}#on .later{margin-left:0}}
 @media (prefers-reduced-motion:reduce){body,#themes img{transition:none}}

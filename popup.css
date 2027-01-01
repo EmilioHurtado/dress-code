@@ -5,7 +5,7 @@ body{width:460px;margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 u
 header{position:sticky;top:0;z-index:2;padding:15px 18px 11px;background:var(--bg)}
 h1{margin:0;font:600 21px/1.15 "Gill Sans","Gill Sans MT",Optima,ui-sans-serif,sans-serif}
 #said{margin:3px 0 0;color:var(--soft)}
-form{padding:3px 18px 0}
+form{padding:8px 18px 0}fieldset{border:0;padding:0;min-width:0}
 #wearing{padding:0 18px}
 nav{position:sticky;bottom:0;z-index:2;display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:12px 18px 14px;background:var(--bg);border-top:1px solid var(--edge)}
 button{font:500 14px/1.2 inherit;font-family:inherit;color:var(--bg);background:var(--ink);border:0;border-radius:6px;padding:10px 12px;cursor:pointer}
@@ -20,7 +20,9 @@ a{color:inherit;text-decoration-color:var(--on);text-underline-offset:2px}a:hove
 .label p{margin:3px 0 0;text-wrap:pretty}.label .line{color:var(--ink);margin-bottom:7px}
 .label summary{cursor:pointer;margin-top:3px;width:max-content}
 
-fieldset{border:0;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:14px 12px}
+/* which ones are dressed */
+.use{display:flex;gap:8px;margin:11px 0 2px}.use label{flex:1;display:flex;align-items:center;justify-content:center;gap:7px;padding:8px 6px;border:1px solid var(--edge);border-radius:6px;cursor:pointer;font-weight:500}.use input{accent-color:var(--on);margin:0;width:15px;height:15px}.use label:has(:checked){border-color:var(--on)}.use label:has(:disabled){cursor:default}.use label:has(:focus-visible){outline:2px solid var(--ink);outline-offset:2px}
+#themes{border:0;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:14px 12px}
 legend{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .look{display:block;cursor:pointer;min-width:0}
 .look input{position:absolute;opacity:0}
@@ -35,7 +37,7 @@ legend{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50
 .switch input{accent-color:var(--on);width:16px;height:16px;margin:2px 0 0;flex:none}
 .switch small{display:block;color:var(--soft);font-size:12.5px}
 /* on a phone the menu is a sheet as wide as the screen */
-@media (hover:none) and (pointer:coarse){body{width:auto}fieldset{grid-template-columns:repeat(2,1fr)}#key{display:none}}
+@media (hover:none) and (pointer:coarse){body{width:auto}#themes{grid-template-columns:repeat(2,1fr)}#key{display:none}}
 /* on its own, in a small window */
 @media (min-width:470px){body{width:auto}}
 #key{margin:12px 18px 0;color:var(--soft);font-size:12.5px;text-align:center}#key:empty{display:none}

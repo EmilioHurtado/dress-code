@@ -22,7 +22,7 @@ It works on a computer, in Chrome, Brave, Edge and other browsers built on Chrom
 
 **To change it,** click the bow tie next to your address bar. If you can't see it, click the puzzle piece and pin Dress Code. You can also press Option+Shift+D on a Mac, or Alt+Shift+D elsewhere. That works when Claude has its own window, too.
 
-**For ChatGPT or Gemini,** click the bow tie and turn on **Dress ChatGPT too** or **Dress Gemini too**. Your browser asks you first. Every theme works on all three.
+**For ChatGPT or Gemini,** click the bow tie and tick it at the top. Your browser asks you first. Every theme works on all three.
 
 **To show someone,** click the bow tie, then **Show someone this theme**. It copies a link to a page where they can try that theme on, without installing anything.
 

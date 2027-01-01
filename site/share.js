@@ -1,3 +1,4 @@
+import './store.js';
 // Show someone. On a phone it opens the phone's own share sheet; on a computer it copies the link. Nothing is counted or sent anywhere.
 const phone = matchMedia('(pointer:coarse)').matches && navigator.share;
 addEventListener('click', async e => {

@@ -196,9 +196,33 @@
     if (!b || b.disabled || !(/^send\b/i.test(b.getAttribute('aria-label') ?? '') || b.dataset.testid === 'send-button')) return;
     say('sent'); setTimeout(() => writing()?.blur(), 60);
   }, true);
-  // A swipe in from the right edge opens the themes, and one from the left edge opens your chats.
+  // Three pages side by side: your chats, the chat, the themes. From the chat, a swipe in from the right edge opens the themes and one from the left edge opens your chats.
+  // With your chats open, a swipe to the left anywhere pushes them away again, under your finger, and you are back in the chat. Another one is needed for the themes.
+  let push = null;
+  const list = () => {
+    const nav = [...document.querySelectorAll('nav')].find(n => { const r = n.getBoundingClientRect(); return r.width > innerWidth * .6 && r.height > innerHeight * .5 && r.left > -20 && r.left < innerWidth * .3 && n.contains(document.elementFromPoint(r.left + r.width / 2, innerHeight * .5)); }); if (!nav) return;
+    let panel = nav; for (let p = nav.parentElement; p && p !== document.body && !p.querySelector('main') && Math.abs(p.getBoundingClientRect().width - nav.getBoundingClientRect().width) < 4; p = p.parentElement) panel = p;
+    const shut = panel.querySelector('[data-phone-sheet-close]') ?? [...panel.querySelectorAll('button')].find(b => /^(close|hide)\b/i.test(b.getAttribute('aria-label') ?? '') && b.offsetWidth); return shut && { panel, shut };
+  };
+  const moved = (x, time) => { const s = push.panel.style; s.setProperty('transition', time ? `translate ${time}ms cubic-bezier(.3,.75,.3,1)` : 'none', 'important'); s.setProperty('translate', typeof x === 'number' ? `${x}px 0` : x, 'important'); };
+  const clear = p => { for (const k of ['transition', 'translate']) p.style.removeProperty(k); };
+  const letGo = e => {
+    if (!push) return; const was = push, t = e.changedTouches?.[0], by = t ? t.clientX - was.x : 0;
+    if (was.on) {
+      if (e.type === 'touchend' && (by < innerWidth * -.3 || was.speed < -.35)) { say('drawer'); moved('-104% 0', 190); setTimeout(() => { was.shut.click(); setTimeout(() => clear(was.panel), 600); }, 180); }
+      else { moved(0, 260); setTimeout(() => clear(was.panel), 280); }
+    }
+    push = null;
+  };
+  document.addEventListener('touchstart', e => { const t = e.touches[0], open = e.touches.length === 1 && list(); push = open ? { ...open, x: t.clientX, y: t.clientY, at: t.clientX, time: e.timeStamp, speed: 0, on: false } : null; }, { capture: true, passive: true });
+  document.addEventListener('touchmove', e => {
+    if (!push) return; const t = e.touches[0], by = t.clientX - push.x, down = Math.abs(t.clientY - push.y);
+    if (!push.on) { if (down > 14 && down > -by) { push = null; return; } if (by > -12 || -by < down * 1.3) return; push.on = true; }
+    const ms = e.timeStamp - push.time; if (ms > 0) push.speed = push.speed * .4 + (t.clientX - push.at) / ms * .6; push.at = t.clientX; push.time = e.timeStamp; moved(Math.min(0, by + 12));
+  }, { capture: true, passive: true });
+  document.addEventListener('touchend', letGo, { capture: true, passive: true }); document.addEventListener('touchcancel', letGo, { capture: true, passive: true });
   let edge = null;
-  document.addEventListener('touchstart', e => { const t = e.touches[0]; edge = e.touches.length > 1 ? null : t.clientX > innerWidth - 24 ? [-1, t.clientX, t.clientY] : t.clientX < 24 ? [1, t.clientX, t.clientY] : null; }, { capture: true, passive: true });
+  document.addEventListener('touchstart', e => { const t = e.touches[0]; edge = push ? null : e.touches.length > 1 ? null : t.clientX > innerWidth - 24 ? [-1, t.clientX, t.clientY] : t.clientX < 24 ? [1, t.clientX, t.clientY] : null; }, { capture: true, passive: true });
   document.addEventListener('touchmove', e => {
     if (!edge) return; const t = e.touches[0], [way, x, y] = edge, across = (t.clientX - x) * way, down = Math.abs(t.clientY - y);
     if (down > 26 && down > across) edge = null; else if (across > 46) { edge = null; if (way < 0) say('wardrobe'); else { say('drawer'); window.dressCode.drawer(); } }
@@ -207,7 +231,14 @@
   const ROOM = '[data-autoscroll-container],[data-app-action-timeline-scroll]', FOOT = '#dock,[data-thread-scroll-footer]';
   let quiet = 0, away = false, hid = 0, keep = 0, aim = 0, run = 0, at = null, down = false, until = 0, tap = null;
   const draft = () => [...document.querySelectorAll('[data-cds-part=composer-card] :is([contenteditable=true],textarea),[data-composer-surface-variant] :is([contenteditable=true],textarea)')].some(e => e.dataset.docEmpty !== 'true' && (e.value ?? e.textContent).trim());
-  const aside = on => { if (on !== away) { away = on; document.documentElement.toggleAttribute('data-dc-away', on); } };
+  let slide = null;
+  const aside = on => {
+    if (on === away) return; away = on;
+    const root = document.documentElement, foot = document.querySelector(FOOT), top = () => foot?.getBoundingClientRect().top ?? 0, was = top(), low = foot && /sticky|absolute|fixed/.test(getComputedStyle(foot).position);
+    slide?.cancel(); slide = null;
+    if (on) { if (foot) root.style.setProperty('--dc-low', `${foot.offsetHeight + 52}px`); root.setAttribute('data-dc-away', low ? 'low' : ''); } else root.removeAttribute('data-dc-away');
+    const by = was - top(); if (foot && Math.abs(by) > 1 && !matchMedia('(prefers-reduced-motion:reduce)').matches) slide = foot.animate([{ translate: `0 ${by}px` }, { translate: '0 0' }], { duration: 420, easing: 'cubic-bezier(.3,.85,.3,1)' });
+  };
   document.addEventListener('touchstart', e => { down = true; tap = [e.touches[0].clientX, e.touches[0].clientY]; }, { capture: true, passive: true });
   document.addEventListener('touchend', e => {
     down = false; until = Date.now() + 1400;

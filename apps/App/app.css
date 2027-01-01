@@ -1,6 +1,6 @@
 /* Only in the app, after everything else: the last few things that give a web page away. */
 /* up and down, never sideways. Code and tables still scroll inside their own box */
-html,body,[data-autoscroll-container],[data-app-action-timeline-scroll]{touch-action:pan-y!important}
+html,body,nav,nav *,[data-autoscroll-container],[data-app-action-timeline-scroll]{touch-action:pan-y!important}
 [data-autoscroll-container],[data-app-action-timeline-scroll]{overflow-x:hidden!important}
 header,nav,[role=navigation],[role=toolbar]{-webkit-user-select:none;user-select:none}
 img,svg{-webkit-user-drag:none}
@@ -11,8 +11,9 @@ img,svg{-webkit-user-drag:none}
   @keyframes dc-sent{from{translate:0 40px;opacity:0}}
 }
 /* scroll, and the writing line steps aside */
-main[data-holds-transcript] #dock,[data-thread-scroll-footer]{transition:translate .42s cubic-bezier(.3,.85,.3,1)}
-html[data-dc-away] main[data-holds-transcript] #dock,html[data-dc-away] [data-thread-scroll-footer]{translate:0 calc(100% + 52px)}
+/* It sinks by sticking lower, below the glass, and the app slides it there. Pushing it down instead would make the page longer for a moment, and at the end of a chat you would land on that and be thrown back */
+html[data-dc-away=low] main[data-holds-transcript] #dock,html[data-dc-away=low] [data-thread-scroll-footer]{bottom:calc(0px - var(--dc-low,200px))!important}
+html[data-dc-away=""] main[data-holds-transcript] #dock,html[data-dc-away=""] [data-thread-scroll-footer]{translate:0 calc(100% + 52px)}
 /* its notices ride on top of it, so they go too */
 main[data-holds-transcript] #dock [data-cds=Banner]{transition:opacity .2s}
 html[data-dc-away] main[data-holds-transcript] #dock [data-cds=Banner]{opacity:0!important;pointer-events:none}

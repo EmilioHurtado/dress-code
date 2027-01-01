@@ -1,12 +1,13 @@
 import { wear, dressTab, dressOpen, small } from './wear.js';
 // The browser forgets the choice when the extension updates, so put it back on.
 chrome.runtime.onInstalled.addListener(({ reason }) => {
-  wear().then(() => reason === 'update' && dressOpen());
+  wear().then(() => (reason === 'update' || reason === 'install') && dressOpen());
   if (reason === 'install') chrome.tabs.create({ url: 'welcome.html' });
 });
 chrome.runtime.onStartup.addListener(() => wear());
 // You said yes or no to ChatGPT in the browser's own question. The menu may have closed behind it, so this part listens for the answer.
-chrome.permissions.onAdded.addListener(() => wear());
+// The pages you have open are dressed there and then, so there is nothing to refresh.
+chrome.permissions.onAdded.addListener(() => wear().then(dressOpen));
 chrome.permissions.onRemoved.addListener(() => wear());
 // Only the pages we dress have an address we can see from here.
 chrome.tabs.onUpdated.addListener((id, change, tab) => {

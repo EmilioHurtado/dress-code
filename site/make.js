@@ -172,7 +172,7 @@ $('#wear').addEventListener('click', orSay(async () => {
   now.id = await app.keep(JSON.stringify(dress('wear')), now.id ?? 'my-' + Date.now().toString(36));
   await app.wear({ theme: now.id }); now.unsaved = false; $('#see').hidden = false; $('#wear').textContent = 'Update it'; say('It’s on. Keep changing things and press Update it.');
 }));
-$('#see').addEventListener('click', orSay(() => app.showClaude()));
+$('#see').addEventListener('click', orSay(() => app.showOn('claude')));
 $('#share').addEventListener('click', orSay(async () => {
   if (busyStill()) return;
   for (const l of document.querySelectorAll('.missing')) l.classList.remove('missing');

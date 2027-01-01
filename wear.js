@@ -92,11 +92,14 @@ export async function drop(id) {
   if ((await saved()).theme === id) await wear({ theme: 'off' });
 }
 
-const lastClaude = async () => (await chrome.tabs.query({ url: CLAUDE + '*' })).sort((a, b) => (b.lastAccessed ?? 0) - (a.lastAccessed ?? 0))[0];
-// Go to Claude and show it off: the tab you used last, or a new one.
-export async function showClaude() {
-  const tab = await lastClaude();
-  if (!tab) return open(CLAUDE + 'new');
+// The three we dress, in the order we list them. Claude is always on. The other two are on once you say so.
+export const PLACES = [['claude', 'Claude', CLAUDE + 'new'], ['chatgpt', 'ChatGPT', CHATGPT], ['gemini', 'Gemini', GEMINI + 'app']];
+export const on = async id => id === 'claude' || await too(id);
+// Go and show it off: the tab you used last, or a new one.
+export async function showOn(id) {
+  const url = PLACES.find(p => p[0] === id)[2], site = siteOf(url);
+  const tab = (await chrome.tabs.query({ url: site + '*' })).sort((a, b) => (b.lastAccessed ?? 0) - (a.lastAccessed ?? 0))[0];
+  if (!tab) return chrome.tabs.create({ url });
   await chrome.tabs.reload(tab.id);
   await chrome.tabs.update(tab.id, { active: true });
   await chrome.windows.update?.(tab.windowId, { focused: true })?.catch?.(() => {});

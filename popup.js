@@ -1,4 +1,5 @@
-import { themes, saved, mine, wear, refresh, open, small, pageOf, copyPage, too, TOO } from './wear.js';
+import { themes, saved, mine, wear, refresh, open, small, pageOf, copyPage } from './wear.js';
+import { using } from './use.js';
 import { label, mini } from './dress.js';
 
 const $ = s => document.querySelector(s);
@@ -9,7 +10,7 @@ $('#quiet').checked = now.quiet; $('#move').checked = !now.still;
 const card = (id, name, face) => el('label', { className: 'look' }, el('input', { type: 'radio', name: 'theme', value: id, checked: id === now.theme }), face, el('b', {}, name));
 for (const [id, d] of Object.entries(yours)) $('#themes').append(card(id, d.name, mini(d)));
 for (const t of ours) $('#themes').append(card(t.id, t.name, el('img', { src: `themes/${t.id}/preview.webp`, alt: '' })));
-$('#themes').append(el('label', { className: 'look plain' }, el('input', { type: 'radio', name: 'theme', value: 'off', checked: now.theme === 'off' }), el('b', {}, 'None. Show me Claude’s own look')));
+$('#themes').append(el('label', { className: 'look plain' }, el('input', { type: 'radio', name: 'theme', value: 'off', checked: now.theme === 'off' }), el('b', {}, 'None. Take it all off')));
 
 // who made what you're wearing, and what it was made from
 const credit = async id => {
@@ -19,20 +20,12 @@ const credit = async id => {
 };
 await credit(now.theme);
 
-// ChatGPT and Gemini are other sites, so the browser asks you about them, in its own words. Turning one off gives the permission back.
-for (const [id, name] of [['chatgpt', 'ChatGPT'], ['gemini', 'Gemini']]) {
-  const box = $(`#${id}`); box.checked = await too(id);
-  box.addEventListener('change', async e => {
-    e.stopPropagation();
-    box.checked = box.checked ? await chrome.permissions.request(TOO[id]) : !(await chrome.permissions.remove(TOO[id]));
-    $(`#${id}-said`).textContent = box.checked ? `On. Open ${name}, or refresh it, to see it.` : `Off. ${name} goes back to its own look when you refresh it.`;
-  });
-}
+await using($('.use'), (name, yes) => { $('#said').textContent = yes ? `${name} is dressed.` : `${name} goes back to its own look when you refresh it.`; });
 $('form').addEventListener('change', async () => {
   const theme = $('[name=theme]:checked').value;
   credit(theme);
   await wear({ theme, quiet: $('#quiet').checked, still: !$('#move').checked });
-  $('#said').textContent = await refresh() ? 'Changed. Other tabs change when you refresh them.' : 'It’s on. Open Claude, or refresh it, to see it.';
+  $('#said').textContent = await refresh() ? 'Changed. Other tabs change when you refresh them.' : 'It’s on. Open your AI, or refresh it, to see it.';
 });
 $('#make').addEventListener('click', () => open('make.html'));
 $('#more').addEventListener('click', async () => {

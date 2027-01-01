@@ -8,16 +8,24 @@
 <link rel="stylesheet" href="welcome.css">
 <body data-wear="offshore">
 <main>
-  <h1>What should Claude wear?</h1>
-  <p class="lead">Pick one to put it on. You can change it whenever you like.</p>
+  <h1>What should your AI wear?</h1>
+  <fieldset class="use"><legend>I use</legend></fieldset>
+  <p class="lead" id="ask">Use ChatGPT or Gemini? Tick it, and your browser asks if that’s all right. It says “read and change” about anything that changes how a page looks.</p>
   <form id="themes"></form>
 </main>
-<div id="on" role="status" hidden><p></p><button type="button">See it on Claude</button></div>
+<div id="on" role="status"><p></p><div class="go"></div><p class="later"></p></div>
+<section class="tie" id="tie">
+  <div class="bar" aria-hidden="true"><span class="url">claude.ai</span><i class="puzzle"><svg viewBox="0 0 24 24" width="26" height="26"><path d="M20 11h-1.4V7.4A1.4 1.4 0 0 0 17.2 6h-3.6V4.6a2.1 2.1 0 1 0-4.2 0V6H5.8a1.4 1.4 0 0 0-1.4 1.4v3.2h1.3a2.3 2.3 0 0 1 0 4.6H4.4v3.4A1.4 1.4 0 0 0 5.8 20h3.4v-1.4a2.3 2.3 0 0 1 4.6 0V20h3.4a1.4 1.4 0 0 0 1.4-1.4v-3.4H20a2.1 2.1 0 1 0 0-4.2z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg><b>1</b></i>
+    <div class="list"><img src="icons/128.png" width="26" height="26" alt=""><span>Dress Code</span><i><svg viewBox="0 0 24 24" width="22" height="22"><path d="M9 3h6l-1 6 3 3v2H7v-2l3-3-1-6zM12 14v7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/></svg><b>2</b></i></div>
+    <img class="pinned" src="icons/128.png" width="30" height="30" alt=""></div>
+  <div><h2>Keep the bow tie in sight</h2>
+    <ol><li>Click the puzzle piece at the top right of your browser.</li><li>Click the pin next to Dress Code.</li></ol>
+    <p class="done">There it is, at the top right.</p>
+    <p>Click it whenever you want to change your outfit. <span id="key"></span></p></div>
+</section>
 <section class="how">
-  <div><div class="bar" aria-hidden="true"><span class="url">claude.ai</span><i class="puzzle"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M20 11h-1.4V7.4A1.4 1.4 0 0 0 17.2 6h-3.6V4.6a2.1 2.1 0 1 0-4.2 0V6H5.8a1.4 1.4 0 0 0-1.4 1.4v3.2h1.3a2.3 2.3 0 0 1 0 4.6H4.4v3.4A1.4 1.4 0 0 0 5.8 20h3.4v-1.4a2.3 2.3 0 0 1 4.6 0V20h3.4a1.4 1.4 0 0 0 1.4-1.4v-3.4H20a2.1 2.1 0 1 0 0-4.2z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg></i><img src="icons/128.png" width="24" height="24" alt=""></div>
-    <h2>To change it</h2><p>Click the bow tie next to your address bar. If it isn’t there, click the puzzle piece, find Dress Code, and click the pin beside it.</p><p id="key"></p></div>
-  <div><a class="shot" href="panel.html" tabindex="-1" aria-hidden="true"><img src="site/hang/nocturne.webp" alt=""></a><h2>To find more</h2><p>Other people’s themes are in the gallery. Each one says who made it and what it was made from.</p><p><a href="panel.html">Browse the gallery</a></p></div>
-  <div><a class="shot" href="make.html" tabindex="-1" aria-hidden="true"><img src="site/shelf/lilies.webp" alt=""></a><h2>To make your own</h2><p>Pick a painting or a photo of yours. That’s all it takes. No code.</p><p><a href="make.html">Make a theme</a></p></div>
+  <div><a class="shot" href="make.html" tabindex="-1" aria-hidden="true"><img src="site/shelf/lilies.webp" alt=""></a><h2>Make your own</h2><p>Pick a painting, or a photo of yours. That’s all it takes. No code.</p><p><a href="make.html">Make a theme</a></p></div>
+  <div><a class="shot" href="panel.html" tabindex="-1" aria-hidden="true"><img src="site/hang/nocturne.webp" alt=""></a><h2>Find more</h2><p>Other people’s themes are in the gallery. Each one says who made it and what it was made from.</p><p><a href="panel.html">Browse the gallery</a></p></div>
 </section>
 <footer><p>Dress Code adds styling and pictures. It runs no code in your chats and collects nothing. It is unofficial, and not made or endorsed by Anthropic, OpenAI or Google.</p></footer>
 <script type="module" src="welcome.js"></script>
