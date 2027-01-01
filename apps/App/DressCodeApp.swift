@@ -10,6 +10,16 @@ extension Notification.Name { static let quick = Notification.Name("quick") }
 
 /// Press and hold the icon: Claude, ChatGPT, or the themes.
 final class Door: NSObject, UIApplicationDelegate {
+    /// The app stands upright. Only a video that fills the glass may be turned on its side.
+    private static var turns = false
+    func application(_ application: UIApplication, supportedInterfaceOrientationsFor window: UIWindow?) -> UIInterfaceOrientationMask { Self.turns ? .allButUpsideDown : .portrait }
+    static func sideways(_ on: Bool, in scene: UIWindowScene?) {
+        guard turns != on else { return }
+        turns = on
+        for window in scene?.windows ?? [] { window.rootViewController?.setNeedsUpdateOfSupportedInterfaceOrientations() }
+        if !on { scene?.requestGeometryUpdate(.iOS(interfaceOrientations: .portrait)) { _ in } }
+    }
+
     func application(_ application: UIApplication, configurationForConnecting session: UISceneSession, options: UIScene.ConnectionOptions) -> UISceneConfiguration {
         let scene = UISceneConfiguration(name: nil, sessionRole: session.role)
         scene.delegateClass = Porch.self

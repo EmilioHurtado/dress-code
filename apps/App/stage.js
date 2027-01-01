@@ -259,6 +259,39 @@
     const was = pic; setTimeout(() => { if (pic === was && pic) { pic.img.style.removeProperty('opacity'); pic.sent = false; say('picture gone'); } }, 900); // it stayed open: then it is the page's own again
   };
 
+  // A video. The page draws its own player in a wide box, whatever shape the video is, and its full-screen button asks for something a page on an iPhone can't have.
+  // So the box takes the shape of the video, as big as there is room for, and the button opens the iPhone's own player.
+  const WHOLE = /full.?screen|pantalla completa/i, named = b => `${b.getAttribute('aria-label') ?? ''} ${b.title ?? ''}`;
+  const film = e => { for (let p = e, n = 0; p && n < 8 && !p.matches('main,article,body'); p = p.parentElement, n++) { const v = [...p.querySelectorAll('video')].find(v => !v.closest('[data-dc-film]')); if (v) return v; } };
+  document.addEventListener('click', e => {
+    const b = e.target.closest?.('button,[role=button]'), v = b && WHOLE.test(named(b)) && film(b); if (!v || !v.webkitEnterFullscreen) return;
+    e.preventDefault(); e.stopImmediatePropagation(); try { v.webkitEnterFullscreen(); } catch { v.addEventListener('loadeddata', () => { try { v.webkitEnterFullscreen(); } catch {} }, { once: true }); v.load(); }
+  }, true);
+  document.addEventListener('webkitbeginfullscreen', () => say('whole on'), true); document.addEventListener('webkitendfullscreen', () => say('whole off'), true);
+  const frame = () => {
+    for (const v of document.querySelectorAll('video')) {
+      if (!v.videoWidth || v.closest('[data-dc-film]')) continue;
+      const b = v.getBoundingClientRect(), shape = v.videoWidth / v.videoHeight, all = [v];
+      if (b.width < innerWidth * .5 || b.height < 60 || b.bottom < 0 || b.top > innerHeight || getComputedStyle(v).objectFit === 'cover') continue;
+      for (let p = v.parentElement; p && p !== document.body; p = p.parentElement) { const r = p.getBoundingClientRect(); if (Math.abs(r.width - b.width) > 3 || Math.abs(r.height - b.height) > 3) break; all.push(p); }
+      const host = all[all.length - 1], put = (e, o) => { for (const k in o) e.style.setProperty(k, o[k], 'important'); };
+      if (Math.abs(b.width / b.height / shape - 1) > .03) for (const e of all) {
+        if (/absolute|fixed/.test(getComputedStyle(e).position)) continue;
+        put(e, { 'aspect-ratio': `${v.videoWidth}/${v.videoHeight}`, height: 'auto', 'max-height': 'none', width: e === host ? `min(100%,${Math.round(innerHeight * .72 * shape)}px)` : '100%' }); if (e === host) put(e, { 'margin-inline': 'auto', flex: 'none' });
+      }
+      // a player with no such button gets one
+      const own = host.querySelector('.dc-whole'), theirs = [...host.querySelectorAll('button')].some(x => x !== own && WHOLE.test(named(x)));
+      if (own && (theirs || v.controls)) own.remove(); else if (!own && !theirs && !v.controls && host !== v && v.webkitEnterFullscreen) {
+        const k = document.createElement('button'); k.type = 'button'; k.className = 'dc-whole'; k.setAttribute('aria-label', 'Full screen'); k.innerHTML = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-7 7M10 20H4v-6M4 20l7-7"/></svg>';
+        put(k, { position: 'absolute', right: '4px', bottom: '4px', width: '44px', height: '44px', display: 'grid', 'place-items': 'center', background: 'none', border: '0', 'z-index': '5', filter: 'drop-shadow(0 1px 3px #000)' }); if (getComputedStyle(host).position === 'static') put(host, { position: 'relative' }); host.append(k);
+      }
+    }
+  };
+  document.addEventListener('loadedmetadata', e => { if (e.target.matches?.('video')) requestAnimationFrame(frame); }, true);
+
+  // You left while it was still answering. The app waits here for as long as the iPhone lets it, and rings when the answer is done.
+  window.dressCode.done = () => new Promise(yes => { let calm = 0; const t = setInterval(() => { sign(); calm = kind === 'busy' ? 0 : calm + 1; if (calm > 2) { clearInterval(t); yes(true); } }, 400); });
+
   // Where nothing scrolls, a swipe down puts the keyboard away.
   let pull = null;
   document.addEventListener('touchstart', e => { const t = e.touches[0]; pull = e.touches.length === 1 && writing() && !e.target.closest?.(`${ROOM},[contenteditable=true],textarea,input,[role=dialog],[role=menu],[role=listbox]`) ? [t.clientX, t.clientY] : null; }, { capture: true, passive: true });
@@ -402,6 +435,7 @@
     if (lifted && !(beat % 3) && !held?.isConnected) window.dressCode.lift(lifted);
     if (since < 3 || (!typing && !(beat % 6))) peek();
     if (!typing && (pic || !(beat % 3))) open_();
+    if (!typing && beat % 3 === 1) frame();
     // while it works, is there still nothing where the picture stands?
     if (kind === 'busy' && !(beat % 3)) { const e = rows?.all[rows.all.length - 1], b = e?.getBoundingClientRect(); let low = 0; if (b) for (const k of e.querySelectorAll('button,span,p,img')) { const c = k.getBoundingClientRect(); if (c.width > 4 && c.height > 4 && c.top < innerHeight) low = Math.max(low, c.bottom); } document.documentElement.toggleAttribute('data-dc-full', low > innerHeight * .46); }
     else if (kind !== 'busy') document.documentElement.removeAttribute('data-dc-full');

@@ -27,6 +27,8 @@ final class Wardrobe: ObservableObject {
     @Published var size = UserDefaults.standard.object(forKey: "size") as? Double ?? 1 { didSet { UserDefaults.standard.set(size, forKey: "size"); room.resize() } }
     /// The bow tie at the side: always there, only on a new page, or not at all.
     @Published var tie = UserDefaults.standard.integer(forKey: "bow") { didSet { UserDefaults.standard.set(tie, forKey: "bow"); room.place() } }
+    /// Tell you when an answer is ready, if you have left.
+    @Published var rings = UserDefaults.standard.object(forKey: "rings") as? Bool ?? true { didSet { UserDefaults.standard.set(rings, forKey: "rings"); if rings { Bell.ask() } } }
     var look: Look { looks.first { $0.id == on } ?? looks[0] }
     /// The page itself. It stays awake while you look at pictures, so going back is instant.
     lazy var room = Room(self)

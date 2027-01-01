@@ -35,6 +35,9 @@ main span[style*="background-image"][style*="claude-ai/v2/assets"]{height:auto!i
 [role=dialog][data-cds-overlay]:has([data-testid=close-file-preview]){background:color-mix(in srgb,var(--dc-page) 12%,#0c0b0b)!important}
 [role=dialog][data-cds-overlay]:has([data-testid=close-file-preview]) img{border-radius:8px}
 @media (prefers-reduced-motion:no-preference){[role=dialog][data-cds-overlay]:has([data-testid=close-file-preview]) img{animation:dc-open-up .34s cubic-bezier(.2,.8,.2,1) both}@keyframes dc-open-up{from{opacity:0;scale:.95}}}
+/* a video is as big as there is room for, in its own shape, and not in a wide black box */
+:is([role=region],section)[aria-label]:has(>video):has(input[type=range]):not(:fullscreen){aspect-ratio:auto!important;width:fit-content!important;max-width:100%!important;height:auto!important;margin-inline:auto!important}
+:is([role=region],section)[aria-label]:has(input[type=range]):not(:fullscreen)>video{position:static!important;display:block;width:auto!important;height:auto!important;max-width:100%!important;max-height:72svh!important}
 /* green means one thing: something is happening */
 /* new words arrive warm and cool down */
 @keyframes dc-warm{from{color:var(--dc-mark)}}

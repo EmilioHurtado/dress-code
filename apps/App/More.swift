@@ -41,6 +41,12 @@ struct More: View {
                         Text("You can also swipe in from the right edge to open this, anywhere.").foregroundStyle(look.color("mute"))
                     }
                 }
+                if room != nil {
+                    part("When an answer is ready") {
+                        Toggle("Tell me if I’ve left the app", isOn: $wardrobe.rings).foregroundStyle(look.color("a"))
+                        Text("This works for about half a minute after you leave. An iPhone doesn’t let an app listen longer than that. For long jobs, keep notifications on in the official \(wardrobe.site.name) app.").foregroundStyle(look.color("mute"))
+                    }
+                }
                 part("The icon on your Home Screen") {
                     HStack(spacing: 14) {
                         ForEach(icons, id: \.picture) { icon in

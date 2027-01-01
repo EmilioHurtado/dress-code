@@ -1,6 +1,7 @@
 import SafariServices
 import SwiftUI
 import UIKit
+import UserNotifications
 import WebKit
 
 /// Claude or ChatGPT, edge to edge and dressed, with a bow tie at the side to change what it wears.
@@ -18,6 +19,8 @@ final class Room: UIViewController {
     private var reachesEdge: Set<Site> = [], secondTry: Set<Site> = [], seen: Set<Site> = []
     private let cover = UIImageView(image: UIImage(named: "icon-tie.jpg"))
     private let tick = UIImpactFeedbackGenerator(style: .soft)
+    private let bell = Bell()
+    private var working: Set<Site> = []
     private var writing = false, fresh = true, tucked = false
     /// Pages that may start behind the clock, and keep what you can press out from under it by themselves.
     private var full: Set<Site> = [.claude]
@@ -102,6 +105,9 @@ final class Room: UIViewController {
         }
         paint(wardrobe.look.door, wardrobe.look.door)
         show(wardrobe.site)
+        for name in [UIApplication.didEnterBackgroundNotification, UIApplication.willEnterForegroundNotification] {
+            NotificationCenter.default.addObserver(forName: name, object: nil, queue: .main) { [weak self] _ in MainActor.assumeIsolated { self?.left(name == UIApplication.didEnterBackgroundNotification) } }
+        }
     }
 
     override func viewDidLayoutSubviews() {
@@ -153,6 +159,7 @@ final class Room: UIViewController {
     private func makePage(_ site: Site) -> WKWebView {
         let setup = WKWebViewConfiguration()
         setup.allowsInlineMediaPlayback = true
+        setup.preferences.isElementFullscreenEnabled = true
         setup.mediaTypesRequiringUserActionForPlayback = []
         setup.userContentController.add(Ear(self, site), contentWorld: world, name: "stage")
         let page = Glass(frame: view.bounds, configuration: setup)
@@ -363,6 +370,12 @@ final class Room: UIViewController {
         }
     }
 
+    /// You left, or you came back. If an answer was on its way, listen for it.
+    private func left(_ gone: Bool) {
+        guard gone, wardrobe.rings, let site = ([wardrobe.site] + Site.allCases).first(where: { working.contains($0) }), let page = pages[site] else { bell.hush(); return }
+        bell.wait(for: site.name) { [world] in (try? await page.callAsyncJavaScript("return await window.dressCode?.done()", arguments: [:], in: nil, contentWorld: world)) as? Bool ?? false }
+    }
+
     private func tellPage(_ line: String) { page.evaluateJavaScript(line, in: nil, in: world) { _ in } }
 
     private func putAway() {
@@ -391,8 +404,11 @@ final class Room: UIViewController {
             return
         }
         if text == "film" { roll(site); return }
+        // a video has the whole glass: it may be turned on its side, and nothing else may
+        if text.hasPrefix("whole ") { Door.sideways(text == "whole on", in: view.window?.windowScene); return }
         if text == "picture gone" { if site == wardrobe.site { putAway() }; return }
         reveal(site)
+        if text.hasPrefix("busy") { if working.insert(site).inserted { bell.offer(wardrobe.rings) { [weak self] in self?.working.contains(site) == true } } } else { working.remove(site) }
         if text.contains(" edge") { reachesEdge.insert(site) } else { reachesEdge.remove(site) }
         if text.contains(" full") { full.insert(site) } else { full.remove(site) }
         (pages[site] as? Glass)?.full = full.contains(site)
@@ -773,6 +789,47 @@ private extension UIView {
     func leaveKeyboardAlone() {
         if let scroll = self as? UIScrollView, scroll.keyboardDismissMode != .none { scroll.keyboardDismissMode = .none }
         subviews.forEach { $0.leaveKeyboardAlone() }
+    }
+}
+
+/// "Your answer is ready", when it gets ready soon after you leave. An iPhone gives an app about half a minute once you have gone, so a long job can finish without us.
+/// It happens on this phone alone: nothing is sent anywhere, and the note doesn't say what the answer is.
+@MainActor final class Bell {
+    private var awake = UIBackgroundTaskIdentifier.invalid, listening: Task<Void, Never>?
+
+    /// The first time an answer takes a while, ask if you'd like to be told. The iPhone asks only once, ever.
+    func offer(_ wanted: Bool, still: @escaping () -> Bool) {
+        guard wanted, !UserDefaults.standard.bool(forKey: "offered to ring") else { return }
+        Task { @MainActor in
+            try? await Task.sleep(for: .seconds(6))
+            guard still(), UIApplication.shared.applicationState == .active else { return }
+            UserDefaults.standard.set(true, forKey: "offered to ring")
+            Self.ask()
+        }
+    }
+    static func ask() { Task { _ = try? await UNUserNotificationCenter.current().requestAuthorization(options: [.alert, .sound]) } }
+
+    func wait(for name: String, until done: @escaping () async -> Bool) {
+        hush()
+        awake = UIApplication.shared.beginBackgroundTask(withName: "waiting for the answer") { [weak self] in MainActor.assumeIsolated { self?.hush(false) } }
+        listening = Task { @MainActor [weak self] in
+            let ready = await done()
+            guard !Task.isCancelled, ready, UIApplication.shared.applicationState != .active else { self?.hush(false); return }
+            let note = UNMutableNotificationContent()
+            note.title = name
+            note.body = "Your answer is ready."
+            note.sound = .default
+            try? await UNUserNotificationCenter.current().add(UNNotificationRequest(identifier: "ready", content: note, trigger: nil))
+            self?.hush(false)
+        }
+    }
+
+    /// Stop listening. When you are back, the note goes too.
+    func hush(_ back: Bool = true) {
+        listening?.cancel()
+        listening = nil
+        if back { UNUserNotificationCenter.current().removeDeliveredNotifications(withIdentifiers: ["ready"]) }
+        if awake != .invalid { UIApplication.shared.endBackgroundTask(awake); awake = .invalid }
     }
 }
 
