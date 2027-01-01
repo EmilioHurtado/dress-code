@@ -14,7 +14,7 @@ html{--dc-foot:0px;--dc-seen:0;--dc-room-r:max(0px,50vw - 430px);
   --dc-cw:min(38vw,56vh);          /* a curtain */
   --dc-ch:min(27vh,250px);         /* the cherubs */
   --dc-kh:min(56vh,560px)}         /* the king */
-@media (max-width:639px){html:has(main[data-holds-transcript]){--dc-cw:23vw!important}html{--dc-foot:128px;--dc-cw:31vw;--dc-ch:min(17vh,33vw);--dc-kh:46vh}}
+@media (max-width:639px){html:has(main[data-holds-transcript]){--dc-cw:23vw!important}html{--dc-foot:var(--dc-desk,146px);--dc-cw:31vw;--dc-ch:min(17vh,33vw);--dc-kh:46vh}}
 #root::before,#root::after,[data-engine=hub]::before,[data-engine=hub]::after,[data-stage]::before,[data-stage]::after,[data-column]::before,[data-column]::after{content:"";position:fixed;pointer-events:none;background-repeat:no-repeat}
 
 /* the curtains, one on each side. They draw back to the margins once there is something to read */

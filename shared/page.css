@@ -118,6 +118,7 @@ span:has(>.epitaxy-agent-cell){grid-template-columns:repeat(auto-fill,10px)!impo
 html,body,[data-autoscroll-container]{overscroll-behavior-y:none!important}
 /* on a phone the writing line stands on a plain box. Take the box away, and let the theme fade the words out as it does on a computer */
 @media (max-width:639px){
+  html body nav[aria-label=Sidebar]:not([data-closed],[data-cut-down],[data-cut-down] *){background:var(--dc-panel)!important} /* it covers the page there, so nothing should shine through */
   main[data-holds-transcript] #dock#dock{background:none!important;box-shadow:none!important;isolation:isolate;overflow:visible!important}
   #dock>:not([data-cds=Banner]),#dock :has([data-cds-part=composer-card]){background-color:transparent!important}
   main[data-holds-transcript] #dock::after{content:"";display:block;position:absolute;inset:0;z-index:-1;pointer-events:none;background:var(--cds-surface-1)}

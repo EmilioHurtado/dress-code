@@ -2,7 +2,7 @@
  {
   "id": "offshore",
   "name": "Offshore",
-  "line": "A real sea after sunset. The tide comes in while Claude thinks and goes out when you read.",
+  "line": "A real sea after sunset. The tide comes in while Claude thinks, and goes out when you read.",
   "tags": [
    "alive",
    "dark"
@@ -34,7 +34,7 @@
  {
   "id": "your-majesty",
   "name": "Your Majesty",
-  "line": "Ask anything and Louis XIV struts across your screen in red heels. Trumpets, gold lilies and far too much curtain.",
+  "line": "Ask anything and Louis XIV struts in on red heels, with far too much curtain.",
   "tags": [
    "funny",
    "alive",
@@ -260,7 +260,7 @@
  {
   "id": "rubric",
   "name": "Rubric",
-  "line": "Black ink on real vellum. A red Q marks each question, so you can find your place. Nothing moves.",
+  "line": "Black ink on real vellum. A red Q marks each question. Nothing moves.",
   "tags": [
    "calm",
    "light"
@@ -386,7 +386,7 @@
  {
   "id": "night-road",
   "name": "Night Road",
-  "line": "A man drives home in the dark. He sets off when you ask, and he is home when your answer arrives.",
+  "line": "A man drives home in the dark. He is home when your answer arrives.",
   "tags": [
    "alive",
    "dark"

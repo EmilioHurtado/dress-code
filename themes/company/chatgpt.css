@@ -15,13 +15,13 @@ html:has([data-talvt-turn-state=in_progress]):not(:has([data-talvt-turn-state=in
 @keyframes dc-ear{0%{background-position-y:0%}42.857%{background-position-y:100%}57.143%{background-position-y:0%}}
 @media (max-width:1150px){html:has([data-turn-transcript]) #root::after,html:has([data-turn-transcript]) #root>div::after,html:has([data-turn-transcript]) #root>div::before{display:none}
 }
-@media (max-width:639px){html:has([data-streamed-home-composer]) #root::after{bottom:178px}
-html:has([data-streamed-home-composer]) #root>div::before{bottom:158px}
+@media (max-width:639px){html:has([data-streamed-home-composer]) #root::after{bottom:calc(var(--dc-desk,146px) + 30px)}
+html:has([data-streamed-home-composer]) #root>div::before{bottom:calc(var(--dc-desk,146px) + 10px)}
 }
 @media (max-width:639px){html:has([data-turn-transcript]){--dc-cat:47vw;--dc-right:7vw;--dc-here:0}
 html:has([data-talvt-turn-state=in_progress]):not(:has([data-talvt-turn-state=in_progress] [data-response-body])){--dc-here:1}
-html:has([data-turn-transcript]) #root::after,html:has([data-turn-transcript]) #root>div::after,html:has([data-turn-transcript]) #root>div::before{display:block;bottom:166px;transition:opacity .5s}
-html:has([data-turn-transcript]) #root>div::before{bottom:147px;opacity:calc(.8*var(--dc-here)*var(--dc-room))}
+html:has([data-turn-transcript]) #root::after,html:has([data-turn-transcript]) #root>div::after,html:has([data-turn-transcript]) #root>div::before{display:block;bottom:calc(var(--dc-desk,146px) + 22px);transition:opacity .5s}
+html:has([data-turn-transcript]) #root>div::before{bottom:calc(var(--dc-desk,146px) + 3px);opacity:calc(.8*var(--dc-here)*var(--dc-room))}
 html:has([data-turn-transcript]) #root::after{opacity:0}
 html:has([data-turn-transcript]) #root>div::after{opacity:calc(var(--dc-here)*var(--dc-room))}
 html:has([data-talvt-turn-state=in_progress]):not(:has([data-talvt-turn-state=in_progress] [data-response-body])) #root>div::before{animation:dc-room 1s linear both;animation-timeline:--dc-talk}

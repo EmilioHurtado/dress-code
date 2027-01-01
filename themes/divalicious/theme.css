@@ -18,7 +18,7 @@ html{--dc-side:0px;--dc-top:9vh;--dc-foot:0px;--dc-shift:clamp(0px,50vw - 420px,
   --dc-seen:0;--dc-bw:min(var(--dc-arch)*1.2,(100vh - var(--dc-top) - var(--dc-foot))*.55);--dc-room-r:max(0px,50vw - 424px - var(--dc-side))}
 /* a narrower window has room for the door under the words, and a phone between the greeting and the writing line */
 @media (max-width:1000px){html{--dc-top:52vh;--dc-arch:min(38vw,34vh)}}
-@media (max-width:639px){html{--dc-top:40vh;--dc-foot:132px;--dc-arch:min(68vw,44vh);--dc-right:calc(50vw - var(--dc-arch)*.5)}}
+@media (max-width:639px){html{--dc-top:40vh;--dc-foot:var(--dc-desk,146px);--dc-arch:min(68vw,44vh);--dc-right:calc(50vw - var(--dc-arch)*.5)}}
 html:has(nav[aria-label=Sidebar]:not([data-closed],[data-cut-down],[data-cut-down] *)){--dc-side:90px}
 #root::before,[data-engine=hub]::before,#root::after,[data-stage]::before,[data-column]::before{content:"";position:fixed;pointer-events:none;background-repeat:no-repeat}
 #root::before,[data-engine=hub]::before{inset:0;transition:clip-path 1.25s cubic-bezier(.6,0,.2,1)}

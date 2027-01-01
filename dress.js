@@ -144,14 +144,14 @@ export function css(d) {
     'main[data-holds-transcript] #dock::after{top:-46px!important;background:linear-gradient(transparent,var(--dc-page) 50px,color-mix(in srgb,var(--dc-page) 78%,transparent))!important;-webkit-mask:linear-gradient(90deg,transparent calc(50% - 600px),#000 calc(50% - 340px),#000 calc(50% + 340px),transparent calc(50% + 600px));mask:linear-gradient(90deg,transparent calc(50% - 600px),#000 calc(50% - 340px),#000 calc(50% + 340px),transparent calc(50% + 600px))}');
 
   // on a phone the writing line is at the bottom of the home screen, so the picture stands above it and not under your words
-  if (s.place !== 'page') out.push(`@media (max-width:639px){${HOME} #root::after{bottom:172px${s.place === 'bottom' ? ';-webkit-mask:linear-gradient(transparent,#000 34%,#000 78%,transparent);mask:linear-gradient(transparent,#000 34%,#000 78%,transparent)' : ''}}}`);
+  if (s.place !== 'page') out.push(`@media (max-width:639px){${HOME} #root::after{bottom:calc(var(--dc-desk,146px) + 22px)${s.place === 'bottom' ? ';-webkit-mask:linear-gradient(transparent,#000 34%,#000 78%,transparent);mask:linear-gradient(transparent,#000 34%,#000 78%,transparent)' : ''}}}`);
 
   // at the side there is no room for words and a picture on a phone. So it is bigger there, and shows while there is nothing to read
   if (s.place === 'left' || s.place === 'right') { const one = s.busy ? '[data-stage]::after' : '#root::after', size = `width:min(${num(s.size * 88 + 8)}vw,${num(42 * wide)}vh)`;
-    out.push(`@media (max-width:639px){${HOME} #root::after{${size};left:${s.place === 'left' ? 0 : 'auto'}}${BUSY} ${one}{display:block;${size};left:${s.place === 'left' ? 0 : 'auto'};bottom:146px;opacity:calc(var(--dc-seen)*var(--dc-room));animation:dc-room 1s linear both;animation-timeline:--dc-talk}}`); }
+    out.push(`@media (max-width:639px){${HOME} #root::after{${size};left:${s.place === 'left' ? 0 : 'auto'}}${BUSY} ${one}{display:block;${size};left:${s.place === 'left' ? 0 : 'auto'};bottom:var(--dc-desk,146px);opacity:calc(var(--dc-seen)*var(--dc-room));animation:dc-room 1s linear both;animation-timeline:--dc-talk}}`); }
 
   if (s.place === 'bottom') { const one = s.busy ? '[data-stage]::after' : '#root::after', melt = 'linear-gradient(transparent,#000 34%,#000 78%,transparent)';
-    out.push(`@media (max-width:639px){html:has(main[data-holds-transcript]) :is(#root,[data-stage])::after{opacity:0;bottom:140px;-webkit-mask:${melt};mask:${melt}}${BUSY} ${one}{opacity:calc(var(--dc-seen)*var(--dc-room));animation:dc-room 1s linear both;animation-timeline:--dc-talk}}`); }
+    out.push(`@media (max-width:639px){html:has(main[data-holds-transcript]) :is(#root,[data-stage])::after{opacity:0;bottom:var(--dc-desk,146px);-webkit-mask:${melt};mask:${melt}}${BUSY} ${one}{opacity:calc(var(--dc-seen)*var(--dc-room));animation:dc-room 1s linear both;animation-timeline:--dc-talk}}`); }
 
   // motion only when there is nothing to read, except breathing, which is slow enough to forget
   const alive = { breathe: ['dc-breathe 5.6s ease-in-out infinite alternate', '@keyframes dc-breathe{to{transform:scale(1.004,1.018)}}'], sway: ['dc-sway 7s ease-in-out infinite alternate', '@keyframes dc-sway{from{transform:rotate(-.7deg)}to{transform:rotate(.9deg)}}'], drift: ['dc-drift 70s ease-in-out infinite alternate', '@keyframes dc-drift{to{transform:scale(1.09) translate(-1.6%,-1%)}}'] }[s.life];

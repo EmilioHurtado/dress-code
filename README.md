@@ -75,7 +75,7 @@ So every theme carries a label, the way a picture in a museum does. It says who 
 
 | | |
 | --- | --- |
-| **Your Majesty** | Ask anything and Louis XIV struts across your screen in red heels. Trumpets, gold lilies and far too much curtain. |
+| **Your Majesty** | Ask anything and Louis XIV struts in on red heels, with far too much curtain. |
 | **Divalicious** | A green velvet room with a burgundy door. Ask, and you walk through it. |
 | **Uphill** | You ask, and Sisyphus pushes. Your answer arrives, and the stone rolls back down. |
 | **Eight Arms** | An octopus is on it. You ask, he dives, and all eight arms get to work. |
