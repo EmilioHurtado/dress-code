@@ -99,6 +99,32 @@ fieldset[data-form=new] [data-cds=ChatComposerEditor],fieldset[data-form=new] [d
   html[data-mode] main[data-layout=home]:not([data-holds-transcript]) #dock [data-cds=Banner]{position:fixed!important;inset:calc(env(safe-area-inset-top) + 52px) 20px auto!important;z-index:5}
 }
 
+/* a private chat on a phone: the same page without a frame around it. Its name and the way out stay at the top, and what it promises stands under them */
+@media (max-width:639px){
+  [data-testid=incognito-frame]:not(:has(>button)){display:none!important}
+  html:has([data-testid=incognito-frame]) [data-engine=hub]{margin:0!important;border-radius:0!important;box-shadow:none!important}
+  html:has([data-testid=incognito-frame]) :is([data-stage],[data-column],main){border-radius:0!important;box-shadow:none!important}
+  html:has([data-testid=incognito-frame]) main[data-layout=home]:not([data-holds-transcript]){padding-top:48px!important}
+  [data-testid=incognito-frame]:has(>button){inset:env(safe-area-inset-top) auto auto 12px!important;width:auto!important;padding:0!important;gap:8px!important;justify-content:flex-start!important;background:none!important;color:var(--dc-a)!important;font:italic 400 17px/1.3 var(--dc-read)!important;z-index:30!important}
+  [data-testid=incognito-frame]>*{color:var(--dc-a)!important}
+  [data-testid=incognito-frame]>button{order:-1}
+  [data-incognito-note]{position:fixed!important;inset:calc(env(safe-area-inset-top) + 56px) 40px auto 32px!important;margin:0!important;padding:0!important;text-align:start!important;font:400 15.5px/1.45 var(--dc-read)!important;color:var(--dc-a)!important;text-shadow:0 0 2px var(--dc-page),0 0 6px var(--dc-page),0 0 12px var(--dc-page)}
+  html:has([data-testid=incognito-frame]) main[data-layout=home]:not([data-holds-transcript]) #dock [data-cds=Banner]{display:none!important}
+  [data-incognito-note] a{display:inline!important;margin:0 0 0 .3em!important;color:inherit!important;text-decoration:underline;text-decoration-color:var(--dc-line)}
+}
+
+/* the menu, when it covers the page: set like a page of contents */
+@media (max-width:899px){
+  html[data-mode] body [data-testid=sidebar][role=dialog][data-testid],html[data-mode] body [data-testid=sidebar][role=dialog] :is(nav,header,footer,[data-sidebar-top-bar],[data-sidebar-foot],.dframe-sidebar-foot,nav~*){background:var(--dc-page)!important;border-color:transparent!important;box-shadow:none!important}
+  html[data-mode] [data-testid=sidebar][role=dialog] [data-row]:is([data-current],[data-active],[data-selected],[aria-current],:has([aria-current=page]),[data-row-current=true]){background:none!important}
+  [data-testid=sidebar][role=dialog] [data-row]>span:not([data-cds],[class*=leading]),[data-testid=sidebar][role=dialog] [data-row]>a>span,[data-testid=sidebar][role=dialog] [data-row]>a{font:400 17px/1.35 var(--dc-read)!important;color:var(--dc-a)!important}
+  [data-testid=sidebar][role=dialog] [data-row][data-current]>a>span,[data-testid=sidebar][role=dialog] [data-row]:has([aria-current=page])>a>span{font-weight:700!important;color:var(--dc-q)!important}
+  [data-testid=sidebar][role=dialog] button[data-action=search]{background:none!important;box-shadow:none!important;border-radius:0!important}
+  [data-testid=sidebar][role=dialog] button[data-action=search]::after{content:"";position:absolute;inset:auto 8px 0;height:2px;background:var(--dc-line);opacity:.7}
+  [data-testid=sidebar][role=dialog] button[data-action=search]>span:not([data-cds]){font:italic 400 17px/1.35 var(--dc-read)!important;color:color-mix(in srgb,var(--dc-mute) 50%,var(--dc-a))!important}
+  [data-testid=sidebar][role=dialog] [data-compact-mode-switcher]{background:none!important;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--dc-line) 70%,transparent)!important}
+}
+
 /* the page where you sign in */
 html:has([data-signin-column]) .root>div,[data-signin-nav] nav{background:var(--dc-page)!important}
 [data-signin-heading]{font-family:var(--dc-show)!important;color:var(--dc-q)!important}

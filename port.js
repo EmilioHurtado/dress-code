@@ -101,7 +101,11 @@ function name(sel, names) {
   if (m) return list(m[2]).flatMap(x => name(m[1] + x.trim() + m[3], names));
   for (const [a, b] of names) sel = sel.replaceAll(a, b);
   if (names !== FRONT && /data-signin/.test(sel)) return [];
-  if (names === FRONT) return ONLY.test(sel.replace(/\[data-mode[^\]]*\]/g, '')) || !FRONT_ART.test(sel) ? [] : [sel];
+  if (names === FRONT) {
+    if (ONLY.test(sel.replace(/\[data-mode[^\]]*\]/g, '')) || !FRONT_ART.test(sel)) return [];
+    // only ever on that page: other pages have parts with the same plain names
+    return sel.includes(DOOR) ? [sel] : /^html(?![\w-])/.test(sel) ? [] : [`html:has(${DOOR}) ${sel}`];
+  }
   return ONLY.test(sel) || (names === GUEST && (!GUEST_ART.test(sel) || /nav\[aria-label/.test(sel))) ? [] : [sel];
 }
 
