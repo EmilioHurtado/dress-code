@@ -1,6 +1,8 @@
 # Dress Code
 
-Outfits for your AI. Free themes for [Claude](https://claude.ai), [ChatGPT](https://chatgpt.com) and [Gemini](https://gemini.google.com), made from things people made.
+Outfits for your AI. A free, open source marketplace of themes for [Claude](https://claude.ai), [ChatGPT](https://chatgpt.com) and [Gemini](https://gemini.google.com), made from things people made.
+
+Anyone can make one from a painting, a photo or a kid's drawing. Your name goes on the label next to the artist's, with one link to a cause you care about.
 
 | [Try them on](https://emiliohurtado.github.io/dress-code/) | [Get it](#get-it) | [Make a theme](https://emiliohurtado.github.io/dress-code/make.html) | [Share a theme](https://github.com/EmilioHurtado/dress-code/issues/new?template=theme.yml) |
 | --- | --- | --- | --- |
