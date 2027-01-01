@@ -61,3 +61,5 @@ html:has(main[data-holds-transcript] #dock[data-busy=true]) [data-dc-act=busy][d
 /* ChatGPT before you sign in keeps its list at the left, so he stands a little further over */
 @media (min-width:900px){html:has(#web-mobile-root) #web-mobile-root::before,html:has(chat-window) #app-root::before{left:calc(50vw + 2vw)}}
 @media (max-width:899px){html:has([data-signin-column]) body>[data-platform]::before{--dc-dh:58vh;top:54vh;left:calc(50vw - var(--dc-dh)*.42)}}
+/* ChatGPT before you sign in: the page itself scrolls, so the ground under the writing line has to be whole */
+html:has(#web-mobile-root) body footer[data-ds-composer]::after{background:linear-gradient(transparent,var(--dc-page) 30px)!important}

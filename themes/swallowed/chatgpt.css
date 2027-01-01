@@ -56,6 +56,7 @@ html[data-dc-film] #root::before{opacity:0!important;transition:none}
 html:has([data-talvt-turn-state=in_progress]) [data-dc-act=busy][data-on]{opacity:calc(var(--dc-in)*var(--dc-room));animation:dc-room 1s linear both;animation-timeline:--dc-talk}
 @media (min-width:900px){html:has(#web-mobile-root) #web-mobile-root::before,html:has(chat-window) #app-root::before{left:calc(50vw + 2vw)}
 }
+html:has(#web-mobile-root) body footer[data-ds-composer]::after{background:linear-gradient(transparent,var(--dc-page) 30px)!important}
 html[data-conversation-stream-protocol]{color-scheme:dark;
   --dc-page:#1b0f10;--dc-panel:#2c191a;--dc-deep:#120809;--dc-q:#fbeedb;--dc-a:#eaddca;--dc-mute:#b39a8b;--dc-head:#e8c38a;--dc-mark:#c8323c;--dc-sheet:#2c191a;--dc-line:#7c4a46;--dc-code-tint:#120809;
   --dc-read:Charter,"Bitstream Charter",Georgia,Cambria,serif;--dc-show:"Hoefler Text","Big Caslon",Baskerville,"Iowan Old Style",Georgia,serif;--dc-in:0;--dc-gape:54px}
@@ -88,3 +89,4 @@ html[data-dc-film]{--dc-sw-yawn:none;--dc-sw-fall:none}
 html[data-dc-film] #web-mobile-root::before{opacity:0!important;transition:none}
 @media (min-width:900px){html:has(#web-mobile-root) #web-mobile-root::before{left:calc(50vw + 2vw)}
 }
+html:has(#web-mobile-root) body footer[data-ds-composer]::after{background:linear-gradient(transparent,var(--dc-page) 30px)!important}

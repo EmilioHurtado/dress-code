@@ -126,7 +126,16 @@ html:has(#web-mobile-root) [data-message-role=user] :is([data-submit-message-ani
 html:has(#web-mobile-root) [data-user-message-bubble],html:has(#web-mobile-root) [data-user-message-bubble] p{font:600 21px/1.45 var(--dc-show)!important;letter-spacing:-.006em!important;color:var(--dc-q)!important;text-align:start!important;text-wrap:pretty}
 html:has([data-app-shell]:not([data-new-conversation])) footer[data-ds-composer]::after{content:"";position:absolute;inset:-26px 0 0;z-index:-1;pointer-events:none;background:linear-gradient(transparent,var(--dc-page) 30px)!important}
 html:has([data-app-shell]:not([data-new-conversation])) footer[data-ds-composer]::before{content:"";position:absolute;inset:-22px 0 0;z-index:-2;pointer-events:none;background:linear-gradient(transparent,var(--dc-page) 34px)!important;-webkit-mask-image:linear-gradient(90deg,#0000,#000 70px calc(100% - 70px),#0000);mask-image:linear-gradient(90deg,#0000,#000 70px calc(100% - 70px),#0000)}
-html:has([data-message-streaming]:not([data-assistant-content-started])) body footer[data-ds-composer]::before{opacity:0}
+html:has([data-app-shell]:not([data-new-conversation])) footer[data-ds-composer]::before,html:has([data-app-shell]:not([data-new-conversation])) footer[data-ds-composer]::after{transition:opacity .7s}
+html:has([data-message-streaming]:not([data-assistant-content-started])) body footer[data-ds-composer]::before,html:has([data-message-streaming]:not([data-assistant-content-started])) body footer[data-ds-composer]::after{opacity:0!important}
+/* lines go out before they reach the buttons at the top, and the invitation to log in is a line of type, not a grey box */
+@media (max-width:767px){html:has(#web-mobile-root):has([data-app-shell]:not([data-new-conversation])) [data-ds-top-chrome]::before{content:"";position:absolute;inset:0 0 -14px;z-index:-1;pointer-events:none;background:linear-gradient(var(--dc-page) 62%,transparent);transition:opacity .7s}
+html:has([data-message-streaming]:not([data-assistant-content-started])) [data-ds-top-chrome]::before{opacity:0}}
+html:has(#web-mobile-root) [data-recurring-login-banner] aside{background:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;padding:2px 6px 10px!important;gap:6px!important}
+html:has(#web-mobile-root) [data-recurring-login-banner] aside p{font:italic 400 15px/1.45 var(--dc-read)!important;color:var(--dc-a)!important}
+html:has(#web-mobile-root) [data-recurring-login-banner] aside button{background:none!important;border:0!important;border-bottom:1px solid var(--dc-line)!important;border-radius:0!important;box-shadow:none!important;padding:4px 0!important;margin-right:18px!important;min-height:0!important;height:auto!important;color:var(--dc-head)!important;font:500 16px/1.4 var(--dc-read)!important}
+html:has(#web-mobile-root) [data-recurring-login-banner] aside button::before{display:none!important}
+html:has([data-recurring-login-banner] aside[aria-hidden=false]) [data-mobile-composer] textarea{transform:translateY(5px)}
 html:has(#web-mobile-root) [data-streaming-dot]{background:var(--dc-head)!important}
 html:has(#web-mobile-root){scrollbar-width:none}
 html:has(#web-mobile-root) [data-ds-top-chrome] header{background:none!important}

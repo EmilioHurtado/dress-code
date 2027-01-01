@@ -56,3 +56,4 @@ html[data-dc-film] #app-root::before{opacity:0!important;transition:none}
 html:has(.send-button.stop) [data-dc-act=busy][data-on]{opacity:calc(var(--dc-in)*var(--dc-room));animation:dc-room 1s linear both;animation-timeline:--dc-talk}
 @media (min-width:900px){html:has(#web-mobile-root) #web-mobile-root::before,html:has(chat-window) #app-root::before{left:calc(50vw + 2vw)}
 }
+html:has(#web-mobile-root) body footer[data-ds-composer]::after{background:linear-gradient(transparent,var(--dc-page) 30px)!important}
