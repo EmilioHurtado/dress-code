@@ -27,6 +27,13 @@ const link = (v, what, needed) => {
   let u; try { u = new URL(v); } catch { fail(`${what} isn’t a web address.`); }
   return u.protocol === 'https:' && !u.username && !u.password ? u.href : fail(`${what} should start with https://`);
 };
+// A tip goes straight to the maker, on a site people know. Anything else has to wait outside.
+const TIPS = ['buymeacoffee.com', 'ko-fi.com', 'patreon.com', 'liberapay.com', 'opencollective.com', 'github.com/sponsors', 'paypal.me', 'paypal.com/paypalme'];
+const tip = v => {
+  const u = link(v, 'Your tip link'); if (!u) return '';
+  const at = u.replace(/^https:\/\/(www\.)?/i, '').toLowerCase();
+  return TIPS.some(t => at.startsWith(t + '/') && at.length > t.length + 1) ? u : fail('Your tip link should be a page of yours on Buy Me a Coffee, Ko-fi, Patreon, Liberapay, Open Collective, GitHub Sponsors or PayPal.Me.');
+};
 const color = (v, what) => /^#[0-9a-f]{6}$/i.test(v) ? v.toLowerCase() : fail(`${what} should be a color like #263234.`);
 const number = (v, lo, hi, or) => typeof v === 'number' && isFinite(v) ? Math.min(hi, Math.max(lo, v)) : or;
 const oneOf = (v, set, or) => Object.hasOwn(set, v) ? v : or;
@@ -68,7 +75,10 @@ export function check(raw) {
   if (scene && !source.length && !own) fail('Say where the picture is from. Every dress names its original.');
   return {
     dress: 1, ...(own ? { private: true } : {}), thumb: raw.thumb ? picture(raw.thumb, 'The small picture') : null, name: words(raw.name, 40, 'a name', true), line: words(raw.line, 140, 'the line under the name'),
-    by: { name: words(raw.by?.name, 60, 'who made it', true), link: link(raw.by?.link, 'Your link') },
+    by: {
+      name: words(raw.by?.name, 60, 'who made it', true), link: link(raw.by?.link, 'Your link'), also: link(raw.by?.also, 'Your other link'), tip: tip(raw.by?.tip), about: words(raw.by?.about, 280, 'the words about you'),
+      user: /^[a-z\d][a-z\d-]{0,38}$/i.test(raw.by?.user ?? '') ? raw.by.user : '', // their GitHub name, written in by GitHub when they send a theme
+    },
     colors, font: oneOf(raw.font, FONTS, 'charter'), scene, source,
     cause: raw.cause?.name || raw.cause?.link ? { name: words(raw.cause.name, 90, 'the name of the cause', true), link: link(raw.cause.link, 'The link to the cause', true) } : null,
     making: raw.making?.text || raw.making?.link ? { text: words(raw.making.text, 1200, 'how it was made'), link: link(raw.making.link, 'The link to how it was made') } : null,
@@ -136,6 +146,13 @@ export function css(d) {
   // on a phone the writing line is at the bottom of the home screen, so the picture stands above it and not under your words
   if (s.place !== 'page') out.push(`@media (max-width:639px){${HOME} #root::after{bottom:172px${s.place === 'bottom' ? ';-webkit-mask:linear-gradient(transparent,#000 34%,#000 78%,transparent);mask:linear-gradient(transparent,#000 34%,#000 78%,transparent)' : ''}}}`);
 
+  // at the side there is no room for words and a picture on a phone. So it is bigger there, and shows while there is nothing to read
+  if (s.place === 'left' || s.place === 'right') { const one = s.busy ? '[data-stage]::after' : '#root::after', size = `width:min(${num(s.size * 88 + 8)}vw,${num(42 * wide)}vh)`;
+    out.push(`@media (max-width:639px){${HOME} #root::after{${size};left:${s.place === 'left' ? 0 : 'auto'}}${BUSY} ${one}{display:block;${size};left:${s.place === 'left' ? 0 : 'auto'};bottom:146px;opacity:calc(var(--dc-seen)*var(--dc-room));animation:dc-room 1s linear both;animation-timeline:--dc-talk}}`); }
+
+  if (s.place === 'bottom') { const one = s.busy ? '[data-stage]::after' : '#root::after', melt = 'linear-gradient(transparent,#000 34%,#000 78%,transparent)';
+    out.push(`@media (max-width:639px){html:has(main[data-holds-transcript]) :is(#root,[data-stage])::after{opacity:0;bottom:140px;-webkit-mask:${melt};mask:${melt}}${BUSY} ${one}{opacity:calc(var(--dc-seen)*var(--dc-room));animation:dc-room 1s linear both;animation-timeline:--dc-talk}}`); }
+
   // motion only when there is nothing to read, except breathing, which is slow enough to forget
   const alive = { breathe: ['dc-breathe 5.6s ease-in-out infinite alternate', '@keyframes dc-breathe{to{transform:scale(1.004,1.018)}}'], sway: ['dc-sway 7s ease-in-out infinite alternate', '@keyframes dc-sway{from{transform:rotate(-.7deg)}to{transform:rotate(.9deg)}}'], drift: ['dc-drift 70s ease-in-out infinite alternate', '@keyframes dc-drift{to{transform:scale(1.09) translate(-1.6%,-1%)}}'] }[s.life];
   if (alive) out.push(alive[1], s.life === 'breathe' ? `${both}{animation:${alive[0]};transform-origin:50% 100%}` : `${both}{animation:${alive[0]} paused}${HOME} #root::after,${BUSY} :is(#root,[data-stage])::after{animation-play-state:running}`);
@@ -145,16 +162,23 @@ export function css(d) {
 // a name for the file, the gallery and the web address
 export const slug = s => s.normalize('NFKD').replace(/\p{M}/gu, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 50) || 'theme';
 
+// Everyone who shares a theme gets a page with all of theirs on it: by/<this>/
+export const WEB = 'https://emiliohurtado.github.io/dress-code/';
+export const maker = by => by.user ? by.user.toLowerCase() : slug(by.name);
+export const site = href => { const h = new URL(href).hostname.replace(/^www\./, ''); return { 'instagram.com': 'Instagram', 'github.com': 'GitHub', 'behance.net': 'Behance', 'dribbble.com': 'Dribbble', 'youtube.com': 'YouTube', 'tiktok.com': 'TikTok', 'x.com': 'X', 'bsky.app': 'Bluesky', 'etsy.com': 'Etsy', 'are.na': 'Are.na', 'artstation.com': 'ArtStation', 'deviantart.com': 'DeviantArt', 'codepen.io': 'CodePen' }[h] ?? h; };
+
 // The label beside a picture: who made it, what it came from, who keeps that, and who it asks you to help.
 // Built from elements, never from text, so nothing in a dress can turn into markup.
 const el = (tag, props = {}, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids.filter(k => k != null && k !== '')); return e; };
 const go = (text, href) => !/^https:\/\//i.test(href) ? text : el('a', { href, target: '_blank', rel: 'noopener noreferrer' }, text);
 export function label(d, { heading = 'h3', extra = [] } = {}) {
-  const by = d.by.link ? go(d.by.name, d.by.link) : d.by.name;
+  // a theme that hangs in the gallery sends you to its maker's page. One that came in a file only knows their link
+  const page = d.id && !d.id.startsWith('my-') ? WEB + `by/${maker(d.by)}/` : d.by.link, by = page ? go(d.by.name, page) : d.by.name;
   const from = d.source.map(s => el('p', { className: 'from' }, s.own ? 'Made from ' : 'After ', s.artist, ', ', s.link ? go(s.title, s.link) : el('i', {}, s.title), s.year ? `, ${s.year}` : '', '.', s.keeper ? ` ${s.keeper}.` : ''));
   if (d.private && !from.length) from.push(el('p', { className: 'from' }, 'Only you can see this one. Say where the picture is from when you want to share it.'));
   return el('div', { className: 'label' }, el(heading, {}, d.name), d.line ? el('p', { className: 'line' }, d.line) : null, ...from,
     el('p', { className: 'by' }, 'Theme by ', by, '.', ...(d.after ? [` Remixed from ${d.after.name}`, d.after.by ? ` by ${d.after.by}` : '', '.'] : [])),
+    d.by.tip ? el('p', { className: 'tip' }, go(`Buy ${d.by.name} a coffee`, d.by.tip)) : null,
     d.cause ? el('p', { className: 'cause' }, 'Asks you to support ', go(d.cause.name, d.cause.link), '.') : null,
     d.making?.text ? el('details', {}, el('summary', {}, 'How it was made'), el('p', {}, d.making.text, d.making.link ? ' ' : '', d.making.link ? go('See the steps', d.making.link) : '')) : null, ...extra);
 }

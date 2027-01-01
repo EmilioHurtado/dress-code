@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Dress Code",
-  "version": "0.11.0",
+  "version": "0.12.0",
   "description": "Outfits for your AI. Themes for Claude and ChatGPT, styling and pictures only. Unofficial, not made by Anthropic or OpenAI.",
   "minimum_chrome_version": "116",
   "permissions": [

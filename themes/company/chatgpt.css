@@ -18,6 +18,15 @@ html:has([data-talvt-turn-state=in_progress]):not(:has([data-talvt-turn-state=in
 @media (max-width:639px){html:has([data-streamed-home-composer]) #root::after{bottom:178px}
 html:has([data-streamed-home-composer]) #root>div::before{bottom:158px}
 }
+@media (max-width:639px){html:has([data-turn-transcript]){--dc-cat:47vw;--dc-right:7vw;--dc-here:0}
+html:has([data-talvt-turn-state=in_progress]):not(:has([data-talvt-turn-state=in_progress] [data-response-body])){--dc-here:1}
+html:has([data-turn-transcript]) #root::after,html:has([data-turn-transcript]) #root>div::after,html:has([data-turn-transcript]) #root>div::before{display:block;bottom:166px;transition:opacity .5s}
+html:has([data-turn-transcript]) #root>div::before{bottom:147px;opacity:calc(.8*var(--dc-here)*var(--dc-room))}
+html:has([data-turn-transcript]) #root::after{opacity:0}
+html:has([data-turn-transcript]) #root>div::after{opacity:calc(var(--dc-here)*var(--dc-room))}
+html:has([data-talvt-turn-state=in_progress]):not(:has([data-talvt-turn-state=in_progress] [data-response-body])) #root>div::before{animation:dc-room 1s linear both;animation-timeline:--dc-talk}
+html:has([data-talvt-turn-state=in_progress]):not(:has([data-talvt-turn-state=in_progress] [data-response-body])) #root>div::after{animation:dc-breath 6.4s steps(20) infinite,dc-ear 19.2s step-end infinite,dc-room 1s linear both;animation-timeline:auto,auto,--dc-talk}
+}
 [data-anchor-first-row] :is(h1,h2){font-weight:400!important}
 [data-thread-scroll-footer]::after{top:-26px!important;background:var(--dc-co-paper) 0 0/528px auto var(--dc-page)!important;-webkit-mask:linear-gradient(transparent,#000 30px),linear-gradient(90deg,transparent calc(50% - 410px),#000 calc(50% - 382px),#000 calc(50% + 382px),transparent calc(50% + 410px));-webkit-mask-composite:source-in;mask:linear-gradient(transparent,#000 30px) intersect,linear-gradient(90deg,transparent calc(50% - 410px),#000 calc(50% - 382px),#000 calc(50% + 382px),transparent calc(50% + 410px))}
 [data-thread-scroll-footer][data-thread-scroll-footer] [data-composer-surface-variant],[data-streamed-home-composer] [data-composer-surface-variant]{background:none!important;box-shadow:none!important}

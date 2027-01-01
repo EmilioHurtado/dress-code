@@ -24,7 +24,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           bash tools/cards.sh && node tools/pages.mjs
-          git add gallery wear sitemap.xml && git diff --cached --quiet && exit 0
+          git add gallery wear by sitemap.xml && git diff --cached --quiet && exit 0
           git config user.name "dress-code gallery"
           git config user.email "actions@users.noreply.github.com"
           git commit -m "Update the gallery list and its pages" && git push

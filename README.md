@@ -41,6 +41,8 @@ It adds styling and pictures. It runs no code in your chats and collects nothing
 3. Change anything you like, then click **Put it on Claude**.
 4. Click **Share it** when you want other people to have it. You fill in the label, drop the file in a form, and a person takes a look before it goes in the gallery.
 
+**You get a page of your own** with everything you make on it, your words, your links, and a tip button if you want one. Tips go straight to you. [This is what one looks like](https://emiliohurtado.github.io/dress-code/by/emiliohurtado/).
+
 You can also send the file straight to a friend. They click **Browse the gallery**, then **Add a theme file**.
 
 Want to write one in CSS, or help in another way? Read [how to add things](CONTRIBUTING.md).

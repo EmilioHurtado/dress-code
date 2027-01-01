@@ -1,6 +1,7 @@
 // Puts a theme on. It hands the browser styling for claude.ai, and for chatgpt.com if you asked for that, and nothing else:
 // no script of ours ever runs inside a chat.
-import { check, css, slug, SHARED, LIMIT } from './dress.js';
+import { check, css, slug, SHARED, LIMIT, WEB as HOME } from './dress.js';
+export { HOME };
 import { port, still as pose } from './port.js';
 
 const CLAUDE = 'https://claude.ai/', CHATGPT = 'https://chatgpt.com/';
@@ -11,7 +12,6 @@ export const CHATGPT_TOO = { origins: [CHATGPT + '*'] };
 export const chatgptToo = () => chrome.permissions.contains(CHATGPT_TOO);
 export const sites = async () => await chatgptToo() ? [CLAUDE, CHATGPT] : [CLAUDE];
 const siteOf = url => [CLAUDE, CHATGPT].find(s => url?.startsWith(s));
-export const HOME = 'https://emiliohurtado.github.io/dress-code/';
 // Where a theme lives on the website. A theme you got from the gallery remembers which one it was.
 export const pageOf = async id => { const { pages } = await chrome.storage.local.get({ pages: {} }), at = id.startsWith('my-') ? pages[id] : id; return at ? `${HOME}wear/${at}/` : ''; };
 export async function copyPage(id, button) {

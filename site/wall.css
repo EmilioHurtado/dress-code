@@ -11,7 +11,7 @@
 .label{width:min(100%,21em);margin-top:20px;padding:15px 17px 16px;background:#f5efe2;color:#3a302a;font-size:16.5px;line-height:1.38;box-shadow:0 1px 0 #fff inset,0 1px 2px #1b080888,0 6px 12px -6px #1b0808aa}
 .label :is(h2,h3){margin:0;font-size:24px;line-height:1.1;letter-spacing:-.008em;color:#1c1512;font-weight:400}
 .label p{margin:7px 0 0;text-wrap:pretty}.label .line{color:#1c1512}.label :is(.from,.by,.cause,details){color:#5b4e45;font-size:15px}
-.label a{color:inherit;text-decoration-color:#a8473a;text-decoration-thickness:1px;text-underline-offset:2px}.label a:hover{color:#8c2f23}
+.label .tip{font-size:15px}.label a{color:inherit;text-decoration-color:#a8473a;text-decoration-thickness:1px;text-underline-offset:2px}.label a:hover{color:#8c2f23}
 .label details{margin-top:7px}.label summary{cursor:pointer;width:max-content}
 .label .acts{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:12px;font-size:15.5px}
 .label :is(.acts a,.acts button){font:inherit;color:#8c2f23;background:none;border:0;padding:0;cursor:pointer;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}

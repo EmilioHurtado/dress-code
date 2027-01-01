@@ -5,6 +5,9 @@ html.chatgpt-theme{color-scheme:dark;
 html:has([data-streamed-home-composer]){--dc-veil:.35}
 html.chatgpt-theme body{background:var(--dc-page)!important}
 #root::after{content:"";--dc-w:max(150vw,178vh);position:fixed;z-index:-8;pointer-events:none;inset:0;background:var(--dc-nc-water) calc(13vw - .31*var(--dc-w)) calc(21vh - .18*var(--dc-w))/var(--dc-w) auto no-repeat}
+@media (max-width:639px){#root::after{--dc-w:max(150vw,196vh);background-position:calc(78vw - .31*var(--dc-w)) calc(9.5vh - .18*var(--dc-w))}
+html:has([data-turn-transcript]){--dc-veil:.93}
+}
 #root>div::before{content:"";position:fixed;z-index:-7;pointer-events:none;inset:0;background:linear-gradient(90deg,transparent calc(50% - 560px),color-mix(in srgb,var(--dc-page) 50%,transparent) calc(50% - 400px),var(--dc-page) calc(50% - 220px),var(--dc-page) calc(50% + 270px),color-mix(in srgb,var(--dc-page) 50%,transparent) calc(50% + 450px),transparent calc(50% + 620px));opacity:var(--dc-veil);transition:opacity 1.2s}
 @media (max-width:1040px){#root>div::before{background:var(--dc-page)}
 }

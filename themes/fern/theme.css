@@ -14,7 +14,8 @@ html:has(nav[aria-label=Sidebar]:not([data-closed],[data-cut-down],[data-cut-dow
 @media (max-width:1040px){html:has(main[data-holds-transcript]) #root::after{display:none}}@media (max-width:940px){#root::after{display:none}}
 @media (max-width:1240px){html:has(nav[aria-label=Sidebar]:not([data-closed],[data-cut-down],[data-cut-down] *)) #root::after{display:none}}
 /* a phone has a wall too, between the greeting and the line */
-@media (max-width:639px){html:has(main[data-layout=home]:not([data-holds-transcript])) #root::after{display:block;--dc-w:88vw;top:auto;bottom:158px;right:-34vw}}
+@media (max-width:639px){html:has(main[data-layout=home]:not([data-holds-transcript])) #root::after{display:block;--dc-w:88vw;top:auto;bottom:158px;right:-34vw}
+  html:has(main[data-holds-transcript] #dock[data-busy=true]):not(:has(article[data-perf-row-streaming=true] .standard-markdown)) #root::after{display:block;--dc-w:88vw;top:auto;bottom:140px;right:-34vw;opacity:var(--dc-room);animation:dc-room 1s linear both;animation-timeline:--dc-talk}}
 :root:has([data-pane-split]) #root::after{display:none}
 [data-greeting-line]{font-weight:400!important}
 

@@ -63,12 +63,17 @@ async function repack() { // picture work is slow, so only the last request coun
   if (me === wanted) { packed = { scene, busy, thumb }; show(); }
 }
 
+/* ---- you. Kept in this browser, so the next theme already knows who made it ---- */
+const ME = [['#by', 'name'], ['#about', 'about'], ['#bylink', 'link'], ['#also', 'also'], ['#tip', 'tip']];
+try { const me = JSON.parse(localStorage.getItem('me') ?? '{}'); for (const [id, k] of ME) if (typeof me[k] === 'string') $(id).value = me[k]; } catch { /* a private window */ }
+for (const [id] of ME) $(id).addEventListener('change', () => { try { localStorage.setItem('me', JSON.stringify(Object.fromEntries(ME.map(([i, k]) => [k, $(i).value.trim()])))); } catch { /* fine */ } });
+
 /* ---- the theme, as it stands ---- */
 const val = id => $(id).value.trim();
 // 'try' is the chat on the right, 'wear' is for you, 'share' has to have a finished label
 function dress(why) {
   const share = why === 'share', own = $('#ownart').checked;
-  return { dress: 1, name: val('#name') || (share ? '' : val('#s-title').slice(0, 40) || 'My theme'), line: val('#line'), by: { name: val('#by') || (share ? '' : 'you'), link: why === 'try' ? '' : val('#bylink') }, colors: now.colors, font: now.font, thumb: packed.thumb, private: !share && !ready(),
+  return { dress: 1, name: val('#name') || (share ? '' : val('#s-title').slice(0, 40) || 'My theme'), line: val('#line'), by: { name: val('#by') || (share ? '' : 'you'), ...(why === 'try' ? {} : { link: val('#bylink'), also: val('#also'), tip: val('#tip'), about: val('#about') }) }, colors: now.colors, font: now.font, thumb: packed.thumb, private: !share && !ready(),
     scene: packed.scene ? { picture: packed.scene, busy: packed.busy ?? null, place: now.place, life: now.life, size: now.size, strength: now.strength, x: now.x, y: now.y, quiet: now.quiet, cut: now.cut } : null,
     source: packed.scene && why !== 'try' ? [{ title: val('#s-title'), artist: own ? val('#by') : val('#s-artist'), year: val('#s-year'), keeper: own ? '' : val('#s-keeper'), link: own ? '' : val('#s-link'), own }] : [],
     cause: why !== 'try' && val('#c-name') && val('#c-link') ? { name: val('#c-name'), link: val('#c-link') } : null, making: val('#making') ? { text: val('#making') } : null, after: now.after };
@@ -149,7 +154,7 @@ async function openDress(file, remix) {
   if (s) { now.image = await load(await (await fetch(s.picture.data)).blob()); now.busy = null; now.busyData = s.busy; now.picks = paints(now.image); $('#focus img').src = s.picture.data; for (const k of ['place', 'life', 'size', 'strength', 'x', 'y', 'quiet', 'cut']) now[k] = s[k]; now.already = s.cut; packed = { scene: s.picture, busy: s.busy, thumb: d.thumb ?? s.picture }; }
   now.colors = d.colors; now.font = d.font; now.after = remix ? { name: d.name, by: d.by.name } : d.after;
   $('#ownart').checked = !!o.own; for (const k of ['artist', 'title', 'year', 'keeper', 'link']) $('#s-' + k).value = o[k] ?? '';
-  $('#name').value = remix ? '' : d.name; $('#line').value = remix ? '' : d.line; $('#by').value = remix || d.by.name === 'you' ? '' : d.by.name; $('#bylink').value = remix ? '' : d.by.link; $('#making').value = d.making?.text ?? ''; $('#c-name').value = d.cause?.name ?? ''; $('#c-link').value = d.cause?.link ?? '';
+  $('#name').value = remix ? '' : d.name; $('#line').value = remix ? '' : d.line; if (!remix) for (const [id, k] of ME) if (d.by[k]) $(id).value = k === 'name' && d.by.name === 'you' ? '' : d.by[k]; $('#making').value = d.making?.text ?? ''; $('#c-name').value = d.cause?.name ?? ''; $('#c-link').value = d.cause?.link ?? '';
   settle(); show(); if (remix) say(`Remixing ${d.name} by ${d.by.name}. Their name stays on the label.`);
 }
 $('#open').addEventListener('change', e => { if (e.target.files[0]) openDress(e.target.files[0]); });

@@ -27,7 +27,8 @@ html:not(:has([data-chatgpt-composer])) #root>div::before,html:not(:has([data-ch
 @media (min-width:640px){[data-streamed-home-composer]{translate:0 35vh}
 }
 [data-anchor-first-row] :is(h1,h2){font-weight:400!important;letter-spacing:-.01em!important}
-main:has([data-streamed-home-composer]) [data-anchor-first-row] :is(h1,h2){max-width:min(560px,46vw)}
+@media (min-width:640px){main:has([data-streamed-home-composer]) [data-anchor-first-row] :is(h1,h2){max-width:min(560px,46vw)}
+}
 [data-streamed-home-composer] [data-composer-surface-variant]{background:none!important}
 [data-thread-scroll-footer]::after{top:-40px!important;background:linear-gradient(#10202e00,#0f1f2d 44px,#0d1b28)!important;mask-image:linear-gradient(90deg,transparent,#000 min(90px,5%),#000 calc(100% - min(90px,5%)),transparent)}
 [data-thread-scroll-footer][data-thread-scroll-footer] [data-composer-surface-variant]{background:none!important;box-shadow:none!important}

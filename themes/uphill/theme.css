@@ -48,7 +48,7 @@ html:not(:has(main[data-layout=home])) :is(#root,[data-stage],[data-column],[dat
 @media (min-width:640px){main[data-layout=home]:not([data-holds-transcript]) [data-greets]{translate:0 -9vh}}
 @media (min-width:640px){main[data-layout=home]:not([data-holds-transcript]) form:has(>fieldset[data-form=new]){translate:0 23vh}}
 [data-greeting-line]{font-weight:400!important;letter-spacing:-.012em!important}
-main[data-layout=home]:not([data-holds-transcript]) [data-greeting-line]{max-width:min(520px,44vw)}
+@media (min-width:640px){main[data-layout=home]:not([data-holds-transcript]) [data-greeting-line]{max-width:min(520px,44vw)}}
 fieldset[data-form=new] [data-cds-part=composer-card]{background:none!important}
 #dock::before,main[data-layout=home]:not([data-holds-transcript]) #dock::after{background:none!important}
 

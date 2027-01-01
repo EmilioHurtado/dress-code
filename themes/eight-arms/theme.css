@@ -36,7 +36,7 @@ html:not(:has(main[data-layout=home])) :is([data-stage],[data-column],[data-engi
 @media (min-width:640px){main[data-layout=home]:not([data-holds-transcript]) [data-greets]{translate:0 -9vh}}
 @media (min-width:640px){main[data-layout=home]:not([data-holds-transcript]) form:has(>fieldset[data-form=new]){translate:0 35vh}}
 [data-greeting-line]{font-weight:400!important;letter-spacing:-.01em!important}
-main[data-layout=home]:not([data-holds-transcript]) [data-greeting-line]{max-width:min(560px,46vw)}
+@media (min-width:640px){main[data-layout=home]:not([data-holds-transcript]) [data-greeting-line]{max-width:min(560px,46vw)}}
 fieldset[data-form=new] [data-cds-part=composer-card]{background:none!important}
 #dock::before,main[data-layout=home]:not([data-holds-transcript]) #dock::after{background:none!important}
 

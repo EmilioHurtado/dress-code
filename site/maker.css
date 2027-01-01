@@ -1,0 +1,14 @@
+/* One person's page: their name, their words, their links, and everything of theirs on the wall. */
+body.wall{--in:clamp(20px,5.4vw,96px);min-height:100vh}
+body.wall>header{padding:18px var(--in) 0}
+.who{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);align-items:end;gap:18px clamp(32px,7vw,130px);padding:clamp(36px,9vh,110px) var(--in) clamp(30px,6vh,70px)}
+.who h1{font-size:clamp(52px,9vw,150px);line-height:.94;letter-spacing:-.025em;text-wrap:balance;overflow-wrap:anywhere}
+.who .about-them{font-size:clamp(21px,1.9vw,27px);line-height:1.4;text-wrap:pretty;max-width:27em}
+.ways{display:flex;flex-wrap:wrap;gap:6px 24px;margin-top:16px}.ways a,.ways .show{font-size:20px}
+.ways .show{padding:0;border:0;background:none;color:var(--ink);font:inherit;font-size:20px;cursor:pointer;text-decoration:underline;text-decoration-color:var(--mark);text-decoration-thickness:1px;text-underline-offset:.2em}.ways .show:hover{color:var(--mark)}
+.door{display:inline-block;margin-top:22px;color:#3b1517;background:var(--mark);padding:12px 24px 14px;font-size:23px;text-decoration:none;border-radius:2px}.door:hover{background:var(--ink);color:#3b1517}
+.theirs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(48px,8vh,92px) clamp(28px,4.4vw,76px);padding:clamp(20px,4vh,40px) var(--in) clamp(70px,12vh,140px);align-items:start}
+.theirs .hang img{aspect-ratio:1200/630}.theirs .hang:nth-child(even){margin-top:clamp(0px,7vw,104px)}.theirs.one-of{grid-template-columns:minmax(0,1fr)}
+.theirs .label h2 a{text-decoration-color:transparent}.theirs .label h2 a:hover{text-decoration-color:currentColor}
+body.wall>footer{padding:26px var(--in) 34px;font-size:17px;color:var(--soft)}
+@media (max-width:760px){.who{display:block}.who>div{margin-top:20px}.theirs{display:block}.theirs .hang,.theirs .hang:nth-child(even){margin:0 0 54px}}

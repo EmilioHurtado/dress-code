@@ -49,8 +49,13 @@
     <label class="line">Name<input id="c-name" maxlength="90" placeholder="The museum, a cause, a friend’s shop"></label><label class="line">Link<input id="c-link" type="url" placeholder="https://"></label>
     <h3>Your theme</h3>
     <label class="line">Name of the theme<input id="name" maxlength="40"></label><label class="line">One line about it<input id="line" maxlength="140"></label>
-    <div class="two"><label class="line">Your name<input id="by" maxlength="60"></label><label class="line">Your link<input id="bylink" type="url" placeholder="https://"></label></div>
-    <label class="line">How did you make it?<textarea id="making" rows="4" maxlength="1200" placeholder="So the next person can learn from it"></textarea></label></section>
+    <label class="line">How did you make it?<textarea id="making" rows="4" maxlength="1200" placeholder="So the next person can learn from it"></textarea></label>
+    <h3>You</h3>
+    <p class="note">When you share a theme you get a page of your own, with every theme you make and the links you put here. Only your name is needed.</p>
+    <label class="line">Your name<input id="by" maxlength="60" autocomplete="name"></label>
+    <label class="line">A little about you<textarea id="about" rows="3" maxlength="280" placeholder="What you make, and where you are"></textarea></label>
+    <div class="two"><label class="line">Your page or portfolio<input id="bylink" type="url" placeholder="https://"></label><label class="line">Instagram or elsewhere<input id="also" type="url" placeholder="https://"></label></div>
+    <label class="line">Where people can tip you<input id="tip" type="url" placeholder="https://buymeacoffee.com/you"></label></section>
 
   <footer><p id="said" role="status"></p>
     <button type="button" id="wear" hidden>Put it on Claude</button><button type="button" id="see" class="quiet" hidden>See it in Claude</button><button type="button" id="save">Save the file</button><button type="button" id="share" class="second">Share it</button></footer>

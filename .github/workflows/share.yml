@@ -23,6 +23,7 @@ jobs:
       - id: read
         env:
           BODY: ${{ github.event.issue.body }}
+          AUTHOR: ${{ github.event.issue.user.login }}
         run: node tools/gallery/inbox.mjs read
       - name: Photograph it
         if: steps.read.outputs.ok == 'yes'
@@ -74,13 +75,13 @@ jobs:
             node tools/gallery/inbox.mjs accept
             node tools/gallery/index.mjs
             bash tools/cards.sh && node tools/pages.mjs   # a page of its own, and the picture a link to it shows
-            id=$(sed -n 's/^id=//p' "$GITHUB_OUTPUT" | tail -1)
-            git add gallery wear sitemap.xml && git commit -q --allow-empty -m "Add a theme from post $NUMBER"
+            id=$(sed -n 's/^id=//p' "$GITHUB_OUTPUT" | tail -1); maker=$(sed -n 's/^maker=//p' "$GITHUB_OUTPUT" | tail -1)
+            git add gallery wear by sitemap.xml && git commit -q --allow-empty -m "Add a theme from post $NUMBER"
             if git push -q origin "HEAD:$GITHUB_REF_NAME"; then up=yes; break; fi
             sleep "$try"
           done
           [ "$up" = yes ]
           # a push made here doesn't rebuild the website by itself
           gh api -X POST "repos/$REPO/pages/builds" >/dev/null || true
-          gh issue comment "$NUMBER" --repo "$REPO" --body "It's in [the gallery](https://emiliohurtado.github.io/dress-code/gallery.html). It also has a page of its own, for showing people: https://emiliohurtado.github.io/dress-code/wear/$id/ Give both a few minutes to show up. Thank you for making it."
+          gh issue comment "$NUMBER" --repo "$REPO" --body "It's in [the gallery](https://emiliohurtado.github.io/dress-code/gallery.html). It also has a page of its own, for showing people: https://emiliohurtado.github.io/dress-code/wear/$id/ And this is your page, with everything you make: https://emiliohurtado.github.io/dress-code/by/$maker/ Give them a few minutes to show up. Thank you for making it."
           gh issue close "$NUMBER" --repo "$REPO"
