@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0"><dict>
+	<key>CFBundleDisplayName</key><string>Dress Code</string>
+	<key>ITSAppUsesNonExemptEncryption</key><false/>
+	<key>LSApplicationQueriesSchemes</key><array><string>x-safari-https</string></array>
+	<key>NSCameraUsageDescription</key><string>So you can take a photo to show Claude or ChatGPT.</string>
+	<key>NSMicrophoneUsageDescription</key><string>So you can talk to Claude or ChatGPT.</string>
+	<key>NSPhotoLibraryAddUsageDescription</key><string>So you can save a picture from a chat.</string>
+	<key>UIApplicationShortcutItems</key><array>
+		<dict><key>UIApplicationShortcutItemType</key><string>claude</string><key>UIApplicationShortcutItemTitle</key><string>Claude</string><key>UIApplicationShortcutItemIconSymbolName</key><string>bubble.left</string></dict>
+		<dict><key>UIApplicationShortcutItemType</key><string>chatgpt</string><key>UIApplicationShortcutItemTitle</key><string>ChatGPT</string><key>UIApplicationShortcutItemIconSymbolName</key><string>bubble.left</string></dict>
+		<dict><key>UIApplicationShortcutItemType</key><string>themes</string><key>UIApplicationShortcutItemTitle</key><string>Change the theme</string><key>UIApplicationShortcutItemIconSymbolName</key><string>paintbrush</string></dict>
+	</array>
+	<key>UILaunchScreen</key><dict><key>UIColorName</key><string>Launch</string></dict>
+	<key>UISupportedInterfaceOrientations</key><array><string>UIInterfaceOrientationPortrait</string></array>
+</dict></plist>

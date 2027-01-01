@@ -1,0 +1,15 @@
+/* What makes a page feel like an app under your thumb. It comes after the theme. */
+html{-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
+body{overscroll-behavior:none}
+@media (pointer:coarse){
+  /* taps answer at once, and a double tap never zooms the page by accident */
+  a,button,[role=button],[role=menuitem],[role=option],label,summary,input,textarea,[contenteditable]{touch-action:manipulation}
+  button,[role=button],[role=menuitem]{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+  /* Safari zooms in when you start writing in anything smaller than this */
+  input,textarea,select{font-size:max(16px,1rem)!important}
+}
+@media (pointer:coarse) and (prefers-reduced-motion:no-preference){
+  /* a button gives a little when you press it */
+  button,[role=button]{transition:scale .18s cubic-bezier(.3,1.4,.6,1),opacity .18s}
+  button:active,[role=button]:active{scale:.94;opacity:.8;transition-duration:.05s}
+}

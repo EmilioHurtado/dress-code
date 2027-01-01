@@ -1,0 +1,53 @@
+/* Only in the app, after everything else: the last few things that give a web page away. */
+/* up and down, never sideways. Code and tables still scroll inside their own box */
+html,body,[data-autoscroll-container],[data-app-action-timeline-scroll]{touch-action:pan-y!important}
+[data-autoscroll-container],[data-app-action-timeline-scroll]{overflow-x:hidden!important}
+header,nav,[role=navigation],[role=toolbar]{-webkit-user-select:none;user-select:none}
+img,svg{-webkit-user-drag:none}
+@media (prefers-reduced-motion:no-preference){
+  /* what you send rises out of the writing line */
+  html:has(#dock[data-busy=true]) :nth-last-child(1 of :has(>article[data-perf-row=human]))>article:nth-last-child(1 of article[data-perf-row=human]) .cds-message-bubble,
+  html:has([data-talvt-turn-state=in_progress]) :nth-last-child(1 of [data-virtualized-turn]) [data-user-message-bubble]{animation:dc-sent .44s cubic-bezier(.2,1,.3,1) both}
+  @keyframes dc-sent{from{translate:0 40px;opacity:0}}
+}
+/* scroll, and the writing line steps aside */
+main[data-holds-transcript] #dock,[data-thread-scroll-footer]{transition:translate .42s cubic-bezier(.3,.85,.3,1)}
+html[data-dc-away] main[data-holds-transcript] #dock,html[data-dc-away] [data-thread-scroll-footer]{translate:0 calc(100% + 52px)}
+/* its notices ride on top of it, so they go too */
+main[data-holds-transcript] #dock [data-cds=Banner]{transition:opacity .2s}
+html[data-dc-away] main[data-holds-transcript] #dock [data-cds=Banner]{opacity:0!important;pointer-events:none}
+/* and the button that takes you back down waits where the line was */
+html[data-dc-away] [data-turns]>div:has(>[data-jump-to-latest]){bottom:58px!important}
+/* the picture goes on behind the clock. Everything you can press starts under it */
+#root [data-stage]>[data-column]{padding-top:env(safe-area-inset-top)!important;box-sizing:border-box!important}
+aside>[data-testid=sidebar-compact-trigger]{margin-top:env(safe-area-inset-top)!important}
+[data-testid=chat-side-pane]{padding-top:env(safe-area-inset-top)!important;box-sizing:border-box!important}
+[data-command-palette]{top:calc(env(safe-area-inset-top) + 8px)!important}
+[data-testid=sidebar][role=dialog]{padding-top:env(safe-area-inset-top)!important}
+/* while you write, the greeting has been read */
+html [data-greets],html [data-quiet-greeting]{transition:opacity .22s}
+html[data-dc-write] [data-greets],html[data-dc-write] [data-quiet-greeting]{opacity:0!important}
+/* nothing makes the page wider than the glass */
+html,body{overflow-x:hidden!important}
+#root{max-width:100vw}
+nav[aria-label=Sidebar],[role=dialog]{max-width:100vw}
+html[data-dc-fits]{overflow:hidden!important}html[data-dc-fits] body{height:100%!important;overflow:clip!important}
+nav[aria-label=Sidebar] *{border-color:color-mix(in srgb,var(--dc-line) 38%,transparent)!important}
+/* words end before the title, in every theme: above it is the clock */
+main[data-holds-transcript] [data-autoscroll-container]{-webkit-mask-image:linear-gradient(transparent 38px,#000 52px);mask-image:linear-gradient(transparent 38px,#000 52px)}
+/* while you write there is no title to slip under, so words stay whole up to the clock */
+html[data-dc-up] main[data-holds-transcript] [data-autoscroll-container]{-webkit-mask-image:linear-gradient(transparent,#000 12px)!important;mask-image:linear-gradient(transparent,#000 12px)!important}
+[data-dc-solid]{color:var(--dc-a)!important;-webkit-text-fill-color:var(--dc-a)!important;background:none!important;animation:none!important}
+/* the app can see exactly how far down the words reach. Anything that would be behind them leaves */
+html[data-dc-full] :is(#root,[data-engine],[data-stage],[data-column])::before,html[data-dc-full] :is(#root,[data-engine],[data-stage],[data-column])::after{--dc-room:0!important}
+
+/* the answer gets the focus when it starts, for people who have it read to them. Nobody needs to see a box around it */
+article[data-perf-row]:focus,article[data-perf-row]:focus-visible,article[data-perf-row]:focus-visible::after{outline:none!important;box-shadow:none!important}
+
+/* the way down waits at the free end of the writing line, where it covers no words */
+html:not([data-dc-write],[data-dc-away]) main[data-holds-transcript] [data-jump-to-latest]{translate:calc(50vw - 36px) 74px;background:none!important;border-color:transparent!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;color:var(--dc-head)!important}
+html:not([data-dc-write],[data-dc-away]) main[data-holds-transcript] [data-jump-to-latest]::before,html:not([data-dc-write],[data-dc-away]) main[data-holds-transcript] [data-jump-to-latest]::after{background:none!important;border-color:transparent!important;box-shadow:none!important}
+html:not([data-dc-write],[data-dc-away]) main[data-holds-transcript] [data-turns]>div:has(>[data-jump-to-latest]){z-index:12!important}
+/* copy, edit and the rest wait under the newest answer. Tap any other message and its own come up */
+article[data-perf-row]:not([data-perf-row=assistant][data-perf-row-from-tail="0"]) [data-cds=MessageActions]{opacity:0;pointer-events:none;transition:opacity .3s}
+article[data-perf-row][data-dc-near] [data-cds=MessageActions]{opacity:1!important;pointer-events:auto!important}

@@ -34,6 +34,8 @@ It adds styling and pictures. It runs no code in your chats and collects nothing
 
 **On an iPhone,** it works in the Orion browser, which can run browser extensions.
 
+**As an app,** for iPhone and for Mac, it's in [`apps/`](apps/README.md). Neither is in the App Store yet, so you build it yourself in Xcode. A free Apple account is enough.
+
 ## Make one and share it
 
 1. Open the [theme maker](https://emiliohurtado.github.io/dress-code/make.html), or click the bow tie and then **Make a theme**.

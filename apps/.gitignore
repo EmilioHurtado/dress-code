@@ -1,0 +1,9 @@
+# made by tools/looks.mjs from the themes
+Looks/
+Shared/looks.json
+Mac/stage-mac.js
+Mac/pictures/
+# yours, not everyone's
+xcuserdata/
+build/
+.DS_Store

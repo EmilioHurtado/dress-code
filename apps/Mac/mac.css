@@ -1,0 +1,22 @@
+/* Only in the Mac app, after everything else. The picture goes on behind the three buttons of the window, and everything you can press starts under them. */
+html{--dc-brow:32px}
+#root [data-stage]>[data-column]{padding-top:var(--dc-brow)!important;box-sizing:border-box!important}
+aside>[data-testid=sidebar-compact-trigger]{margin-top:var(--dc-brow)!important}
+[data-testid=sidebar]{padding-top:var(--dc-brow)!important;box-sizing:border-box!important}
+[data-testid=chat-side-pane]{padding-top:var(--dc-brow)!important;box-sizing:border-box!important}
+[data-testid=activity-panel]{margin-top:var(--dc-brow)!important;max-height:calc(100% - var(--dc-brow) - 51px)!important}
+[data-command-palette]{margin-top:12px}
+[data-signin-logo],[data-signin-nav] nav{margin-top:var(--dc-brow)!important}
+/* ChatGPT */
+html.chatgpt-theme #root{padding-top:var(--dc-brow)!important;box-sizing:border-box!important}
+html:has(#web-mobile-root) [data-ds-top-chrome]{top:var(--dc-brow)!important}
+html:has(#web-mobile-root) :is([data-slot=sidebar-rail],#ds-sidebar){top:var(--dc-brow)!important}
+/* Gemini */
+html:has(chat-app) .side-nav-menu-button{top:calc(8px + var(--dc-brow))!important}
+html:has(chat-app) .sidenav-header-buttons{top:calc(8px + var(--dc-brow))!important}
+html:has(chat-app) bard-sidenav{padding-top:var(--dc-brow)!important;box-sizing:border-box!important}
+/* a page in an app is not a document: nothing to drag out or select by accident */
+header,nav,[role=toolbar],[role=navigation]{-webkit-user-select:none;user-select:none}
+img,svg{-webkit-user-drag:none}
+html,body{overscroll-behavior:none}
+article[data-perf-row]:focus,article[data-perf-row]:focus-visible,article[data-perf-row]:focus-visible::after{outline:none!important;box-shadow:none!important}

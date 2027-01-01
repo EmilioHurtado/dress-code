@@ -57,6 +57,7 @@ Offshore, Uphill and the others that come with Dress Code are CSS, and you can g
 | `shared/picture.css` | clears away the flat panels, so a picture reaches every edge. List it after `page.css` if your theme has one |
 | `shared/quiet.css` | hides Claude's tools until you reach for them |
 | `themes/offshore/theme.css` | copy the `html:has(…)` lines near the top to tell home, thinking and reading apart |
+| `apps/` | the iPhone and Mac apps. They pack the same themes, so a theme you write works there too |
 | `tools/` | the scripts that cut the figures out, gave them joints and raised the sea. `tools/pack.py` puts pictures inside a theme |
 
 **Two rules, because chats are private:** no scripts, and nothing loaded from other sites. Pictures go inside the theme.

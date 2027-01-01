@@ -1,0 +1,54 @@
+/* Only in the apps: the page where you sign in to Claude. The theme's own picture, the greeting in its lettering, and the form with no box around it.
+   Every word, button and link of the form stays as Claude wrote it. What is hidden is the advertising under it. */
+html:has([data-signin-column]){background:none!important}
+html:has([data-signin-column]) body{background:var(--dc-page)!important}
+html:has([data-signin-column]) :is(body>[data-platform],.root,.root>div){background:none!important;min-height:0!important}
+html:has([data-signin-column]) :is([data-signin-nav],[data-signin-hero-column],[data-signin-download],[data-signin-above-footer]~*,main>:not(:has([data-signin-column]))){display:none!important}
+html:has([data-signin-column]) .root>div>div~*{display:none!important}
+[data-signin-above-footer]{margin-bottom:0!important}
+html:has([data-signin-column]) .root{isolation:auto!important}
+[data-signin-heading]{font:400 clamp(36px,3.6vw,54px)/1.1 var(--dc-show)!important;letter-spacing:-.02em!important;color:var(--dc-q)!important;text-wrap:balance}
+[data-signin-subheading]{font:400 17px/1.5 var(--dc-read)!important;color:var(--dc-a)!important}
+[data-signin-column] .si-card{background:none!important;box-shadow:none!important;border:0!important}
+[data-signin-column] [data-cds-part=paint]{background:var(--dc-page)!important;box-shadow:inset 0 0 0 1px var(--dc-line)!important}
+[data-signin-column] button:hover [data-cds-part=paint]{background:color-mix(in srgb,var(--dc-page) 88%,var(--dc-a))!important}
+[data-signin-column] [data-variant=primary] [data-cds-part=paint]{background:var(--dc-head)!important;box-shadow:none!important}
+[data-signin-column] [data-variant=primary] [data-cds-button-label]{color:var(--dc-page)!important}
+[data-signin-column] [data-variant=secondary] [data-cds-button-label],[data-signin-column] .si-card :is(h1,h2,h3,label){color:var(--dc-a)!important}
+[data-signin-column] [data-cds=TextInput]{background:var(--dc-page)!important;box-shadow:inset 0 0 0 1px var(--dc-line)!important}
+[data-signin-column] [data-cds=TextInput]:focus-within{box-shadow:inset 0 0 0 1.5px var(--dc-head)!important}
+/* the same form also comes with plainer buttons */
+[data-signin-column] .si-card :is(cds-button,a)>button,[data-signin-column] .si-card .si-social button{background:var(--dc-page)!important;box-shadow:inset 0 0 0 1px var(--dc-line)!important;color:var(--dc-a)!important}
+[data-signin-column] .si-card .si-social button:hover{background:color-mix(in srgb,var(--dc-page) 88%,var(--dc-a))!important}
+[data-signin-column] .si-card .si-submit cds-button>button{background:var(--dc-head)!important;box-shadow:none!important;color:var(--dc-page)!important}
+[data-signin-column] .si-card .si-submit cds-button>button *{color:inherit!important}
+[data-signin-column] .si-card cds-text-input:not([data-cds])>input{background:var(--dc-page)!important;box-shadow:inset 0 0 0 1px var(--dc-line)!important;border-color:transparent!important}
+[data-signin-column] .si-card cds-text-input:not([data-cds])>input:focus{box-shadow:inset 0 0 0 1.5px var(--dc-head)!important;outline:0!important}
+[data-signin-column] input{color:var(--dc-q)!important;caret-color:var(--dc-head)!important}
+[data-signin-column] input::placeholder{color:color-mix(in srgb,var(--dc-mute) 50%,var(--dc-a))!important;opacity:1}
+[data-signin-column] :is(.si-or,.si-legal,.si-status,.si-card p){color:color-mix(in srgb,var(--dc-mute) 35%,var(--dc-a))!important}
+[data-signin-column] :is(.si-legal,.si-or),[data-signin-subheading]{text-shadow:0 0 2px var(--dc-page),0 0 6px var(--dc-page),0 0 12px var(--dc-page)}
+[data-signin-column] .si-card a{color:var(--dc-head)!important}
+[data-signin-logo] svg{color:var(--dc-a)!important}
+@media (min-width:900px){
+  /* on a computer the words stand at the left and the picture has the rest */
+  [data-signin-stack]{align-items:flex-start!important}
+  [data-signin-stack-middle],[data-signin-column] .si-card{width:min(400px,38vw)!important;max-width:none!important;box-sizing:border-box!important}
+  [data-signin-column] :is(claude-sign-in,.si-steps,.si-step){max-width:100%!important}
+  [data-signin-heading]{text-align:start!important;max-width:none}
+  [data-signin-subheading]{text-align:start!important;align-items:flex-start!important}
+  [data-signin-column] .si-card{padding-inline:0!important;margin-inline:0!important}
+  [data-signin-column] :is(.si-steps,.si-legal){padding-inline:0!important}
+  [data-signin-column] .si-legal{text-align:start!important}
+}
+/* and the words clear whatever hangs at the very edge */
+@media (min-width:900px){[data-signin-stack]{padding-inline-start:clamp(0px,5vw,90px)!important}[data-signin-logo]>div{padding-inline-start:clamp(0px,5vw,90px)!important}}
+@media (max-width:899px){
+  /* on a phone the form goes up and the picture has the floor */
+  html:has([data-signin-column]){--dc-desk:0px;--dc-foot:0px}
+  [data-signin-column]{min-height:0!important;align-items:flex-start!important;padding-block:0!important}
+  [data-signin-stack]{justify-content:flex-start!important}
+  [data-signin-heading]{margin-top:40px!important}
+  [data-signin-subheading]{margin-bottom:0!important}
+  [data-signin-column] .si-card{padding-top:18px!important;margin-top:0!important}
+}
